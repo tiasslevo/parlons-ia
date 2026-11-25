@@ -155,6 +155,30 @@
     }
   }
 
+  /* ---------- agents : messages qui arrivent, tâches qui se cochent ---------- */
+  async function chatLoop(el) {
+    const msgs = $$('.msg', el);
+    el.classList.add('anim');
+    for (;;) {
+      msgs.forEach((m) => m.classList.remove('show'));
+      await wait(400);
+      for (const m of msgs) { m.classList.add('show'); await wait(m.classList.contains('in') ? 1100 : 1500); }
+      await wait(3200);
+      while (!alive(el)) await wait(500);
+    }
+  }
+  async function todoLoop(el) {
+    const items = $$('li', el);
+    el.classList.add('anim');
+    for (;;) {
+      items.forEach((li) => li.classList.remove('done'));
+      await wait(700);
+      for (const li of items) { li.classList.add('done'); await wait(800); }
+      await wait(3000);
+      while (!alive(el)) await wait(500);
+    }
+  }
+
   const started = new Set();
   const once = (el, fn) => { if (started.has(el)) return; started.add(el); fn(el); };
   function onShow(el) {
@@ -165,6 +189,8 @@
       $$('.p-think p', el).forEach((p) => (p.className = 'done'));
       return;
     }
+    $$('[data-chat]', el).forEach((x) => once(x, chatLoop));
+    $$('[data-todo]', el).forEach((x) => once(x, todoLoop));
     $$('.p-think', el).forEach((x) => once(x, think));
     $$('.p-flow', el).forEach((x) => once(x, flow));
     $$('.p-gen', el).forEach((x) => once(x, gen));
@@ -181,19 +207,24 @@
   const DIFF = offsetOf('Europe/Paris') - offsetOf(TZ);
   const CITY = TZ.split('/').pop().replace(/_/g, ' ');
   const toParis = (txt) => (DIFF === 0 ? txt : txt.replace(/(\d{1,2}) h/g, (m, h) => `${(+h + DIFF + 24) % 24} h`));
+  const OFFRE = '500 € · 2 mois';
+  const WAIT_S = 15; // secondes de lecture avant de pouvoir confirmer
   const form = $('#form');
   if (form) {
     const err = $('.form-error', form), seg = $('.seg-form', form);
     const sync = () => {
       const cercle = form.intent.value === 'cercle';
-      $$('.cercle-only', form).forEach((el) => (el.style.display = cercle ? '' : 'none'));
+      $$('.cercle-only').forEach((el) => (el.style.display = cercle ? '' : 'none'));
+      $$('.decouverte-only').forEach((el) => (el.style.display = cercle ? 'none' : ''));
       placeInd(seg);
     };
-    $$('input[name="intent"]', form).forEach((r) => r.addEventListener('change', sync));
-    $$('[data-intent]').forEach((a) => a.addEventListener('click', () => {
-      const r = $(`input[name="intent"][value="${a.dataset.intent}"]`, form);
+    const setIntent = (val) => {
+      const r = $(`input[name="intent"][value="${val}"]`, form);
       if (r) { r.checked = true; sync(); }
-    }));
+    };
+    $$('input[name="intent"]', form).forEach((r) => r.addEventListener('change', sync));
+    $$('[data-intent]').forEach((a) => a.addEventListener('click', () => setIntent(a.dataset.intent)));
+    $$('[data-set-intent]', form).forEach((b) => b.addEventListener('click', () => setIntent(b.dataset.setIntent)));
     $$('select', form).forEach((s) => {
       const paint = () => (s.style.color = s.value ? '' : 'var(--ink3)');
       s.addEventListener('change', paint); paint();
@@ -205,51 +236,74 @@
       ev.preventDefault();
       const v = (n) => (form[n] && form[n].value ? form[n].value.trim() : '');
       const cercle = form.intent.value === 'cercle';
-      if (['nom', 'profil', 'activite', 'tache'].some((n) => !v(n))) {
-        err.textContent = 'Merci de remplir ton nom, ton profil, ton activité et ce que tu veux confier à l’IA.';
+      if (['nom', 'profil', 'activite', 'premier', 'tache'].some((n) => !v(n))) {
+        err.textContent = 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux automatiser en premier et ce qui te prend du temps.';
+        return;
+      }
+      if (cercle && !v('temps')) {
+        err.textContent = 'Dis-nous combien de temps tu peux y consacrer chaque semaine.';
         return;
       }
       const picked = (n) => $$(`input[name="${n}"]:checked`, form).map((i) => i.value);
       const sem = picked('semaine'), we = picked('weekend');
       if (!sem.length && !we.length) {
-        err.textContent = 'Coche au moins un créneau pour que je puisse t’appeler.';
+        err.textContent = 'Coche au moins un créneau pour qu’on puisse t’appeler.';
+        return;
+      }
+      if (cercle && !form.budget.checked) {
+        err.textContent = 'Le Cercle coûte 500 € pour 2 mois : coche la case pour confirmer que tu peux investir cette somme dès ton acceptation.';
         return;
       }
       if (cercle && !form.engage.checked) {
-        err.textContent = 'Pour rejoindre le Cercle, coche l’engagement à partager où tu en es.';
+        err.textContent = 'Pour rejoindre le Cercle, coche l’engagement à avancer chaque semaine.';
         return;
       }
       err.textContent = '';
       const to = form.to.value;
       const lines = [
-        `Bonjour ${NAMES[to]}, ${cercle ? 'je souhaite rejoindre le Cercle IA Business.' : 'je souhaite réserver un échange découverte.'}`,
+        `Bonjour ${NAMES[to]}, ${cercle ? 'je souhaite rejoindre le Cercle IA Business (500 € · 2 mois).' : 'je souhaite en parler pour mon entreprise (accompagnement sur mesure).'}`,
         '',
         `Nom : ${v('nom')}`,
         `Profil : ${v('profil')}`,
         `Activité / rôle : ${v('activite')}`,
-        cercle && v('equipe') ? `Équipe : ${v('equipe')}` : null,
-        `Ce que j’aimerais confier à l’IA : ${v('tache')}`,
+        v('equipe') ? `Équipe : ${v('equipe')}` : null,
+        `À automatiser en premier : ${v('premier')}`,
+        `Ce qui me prend le plus de temps : ${v('tache')}`,
+        cercle ? `Temps possible chaque semaine : ${v('temps')}` : null,
         cercle && v('invest') ? `Déjà investi dans un outil, une formation ou un prestataire : ${v('invest')}` : null,
-        cercle ? 'Je m’engage à partager où j’en suis dans le Cercle.' : null,
+        cercle ? 'Je confirme pouvoir investir 500 € dès mon acceptation.' : null,
+        cercle ? 'Je m’engage à avancer chaque semaine et à partager où j’en suis.' : null,
         '',
         `Disponible pour un appel (heure de ${CITY}) :`,
         sem.length ? `• En semaine : ${sem.join(', ')}` : null,
         we.length ? `• Le week-end : ${we.join(', ')}` : null,
         v('precision') ? `• Précision : ${v('precision')}` : null,
       ].filter((l) => l !== null);
-      // la ligne part dans le Sheet seulement quand WhatsApp s'ouvre (prix accepté pour le Cercle)
+      // la ligne part dans le Sheet seulement quand WhatsApp s'ouvre (récapitulatif confirmé pour le Cercle).
+      // L'Apps Script actuel ne lit que les anciennes clés : les nouvelles réponses partent sous leurs
+      // propres clés ET sont recopiées dans « tache » (colonne « Ce qui prend du temps ») pour être visibles.
       const toSheet = () => {
         if (!SHEET_URL) return;
-        const data = { nom: v('nom'), profil: v('profil'), activite: v('activite'), equipe: v('equipe'), invest: v('invest'), tache: v('tache'),
+        const extra = [
+          `À automatiser en premier : ${v('premier')}`,
+          cercle ? `Temps/semaine : ${v('temps')}` : '',
+          cercle ? `Confirme pouvoir investir 500 € : ${form.budget.checked ? 'oui' : 'non'}` : '',
+          cercle ? `Offre : ${OFFRE}` : 'Offre : entreprise sur devis',
+        ].filter(Boolean).join(' · ');
+        const data = { nom: v('nom'), profil: v('profil'), activite: v('activite'), equipe: v('equipe'), invest: v('invest'),
+          tache: `${v('tache')}\n— ${extra}`,
           semaine: sem.join(', '), weekend: we.join(', '), precision: v('precision'), fuseau: TZ,
           heureParis: [sem.length ? 'Semaine : ' + toParis(sem.join(', ')) : '', we.length ? 'Week-end : ' + toParis(we.join(', ')) : ''].filter(Boolean).join(' · '),
-          to: NAMES[to], intention: cercle ? 'Cercle' : 'Échange' };
+          to: NAMES[to], intention: cercle ? `Cercle ${OFFRE}` : 'Entreprise (sur devis)',
+          // nouvelles clés (à lire dans l'Apps Script quand il sera mis à jour)
+          tacheSeule: v('tache'), premier: v('premier'), temps: cercle ? v('temps') : '', budget500: cercle ? (form.budget.checked ? 'oui' : 'non') : '',
+          engage: cercle ? (form.engage.checked ? 'oui' : 'non') : '', offre: cercle ? OFFRE : 'Entreprise sur devis' };
         try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }); } catch (e) {}
       };
       const send = () => { toSheet(); window.open(`https://wa.me/${NUMBERS[to]}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener'); };
       if (!cercle) { send(); return; }
-      // Rejoindre le Cercle : on rappelle le prix et la durée avant d'ouvrir WhatsApp
-      lines.push('J’ai bien noté l’adhésion : 150 € pour 6 mois.');
+      // Rejoindre le Cercle : récapitulatif à lire avant d'ouvrir WhatsApp
+      lines.push('', 'J’ai bien noté : 500 € pour 2 mois.');
       confirmPrice(send);
     });
   }
@@ -261,24 +315,41 @@
     o.innerHTML = `
       <div class="cf-card">
         <div class="cf-art"><img src="./img/e-candidature.webp" alt=""></div>
-        <span class="cf-k" id="cf-title">Petit rappel</span>
-        <p class="cf-t">Tu as bien vu les infos ?</p>
-        <p class="cf-s">Le Cercle, c’est <b>150 € pour 6 mois</b>, renouvelable. Tu règles l’adhésion après ton échange avec Boris ou Kévin.</p>
+        <span class="cf-k" id="cf-title">Récapitulatif</span>
+        <p class="cf-t">Avant d’envoyer ta candidature</p>
+        <div class="cf-price"><b>500 €</b><span>pour 2 mois</span></div>
+        <p class="cf-s">Tu règles après ton appel avec Boris ou Kévin, si ta candidature est acceptée. Ensuite, tes 2 mois commencent.</p>
         <ul class="cf-r">
-          <li><svg><use href="#check"/></svg>Des réponses adaptées à tes questions</li>
-          <li><svg><use href="#check"/></svg>Un point chaque mois sur tes progrès</li>
-          <li><svg><use href="#check"/></svg>Deux formations incluses et des ressources exclusives</li>
+          <li><svg><use href="#check"/></svg>Créer ton agent clientèle et ton agent de gestion</li>
+          <li><svg><use href="#check"/></svg>3 appels individuels&nbsp;: diagnostic, mi-parcours, bilan</li>
+          <li><svg><use href="#check"/></svg>Un retour chaque semaine, en vocal ou en vidéo</li>
+          <li><svg><use href="#check"/></svg>Le groupe et toutes les formations Parlons IA</li>
         </ul>
-        <button type="button" class="btn btn-primary btn-wide" data-cf-ok>C’est bon, j’envoie ma candidature</button>
+        <p class="cf-wait" aria-live="polite"></p>
+        <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
         <button type="button" class="btn btn-ghost btn-wide cf-back" data-cf-back>Revenir</button>
       </div>`;
     document.body.appendChild(o);
     requestAnimationFrame(() => o.classList.add('on'));
-    const close = () => { o.classList.remove('on'); setTimeout(() => o.remove(), 250); };
-    o.querySelector('[data-cf-ok]').addEventListener('click', () => { onOk(); close(); });
+    const ok = o.querySelector('[data-cf-ok]'), lab = o.querySelector('.cf-lab'), note = o.querySelector('.cf-wait');
+    let left = WAIT_S, timer = 0;
+    const paint = () => {
+      if (left > 0) {
+        lab.textContent = `Lis le récapitulatif · ${left} s`;
+        note.innerHTML = `Le bouton s’active dans <b>${left} s</b>, le temps de tout lire.`;
+      } else {
+        ok.disabled = false;
+        lab.textContent = 'C’est bon, j’envoie ma candidature';
+        note.textContent = 'Tu peux envoyer ta candidature.';
+      }
+    };
+    paint();
+    timer = setInterval(() => { left--; paint(); if (left <= 0) { clearInterval(timer); ok.focus(); } }, 1000);
+    const close = () => { clearInterval(timer); o.classList.remove('on'); setTimeout(() => o.remove(), 250); };
+    ok.addEventListener('click', () => { if (ok.disabled) return; onOk(); close(); });
     o.querySelector('[data-cf-back]').addEventListener('click', close);
     o.addEventListener('click', (e) => { if (e.target === o) close(); });
     document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
-    o.querySelector('[data-cf-ok]').focus();
+    o.querySelector('[data-cf-back]').focus();
   }
 })();
