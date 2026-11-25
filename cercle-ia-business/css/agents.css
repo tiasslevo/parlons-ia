@@ -540,3 +540,14 @@ body[data-path="installer"] .deal6 .pl-k { color: #6a3fe0; background: #f1ecff; 
   .road li:not(:last-child)::after { content: ""; position: absolute; z-index: 0; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--accent); }
   .road-i li:not(:last-child)::after { background: #7c4dff; }
 }
+
+/* compteur de places : urgence légère, en rouge doux (offre uniquement) */
+.places-bar i { background: linear-gradient(90deg, #f6a3a5, #e5484d); }
+.places-t { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 4px 8px; font-size: 13.5px; }
+.places-t b { color: #c9363b; font-weight: 600; }
+.places-left { color: var(--ink2); }
+.places-dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; flex: none; animation: places-pulse 2.2s ease-out infinite; }
+@keyframes places-pulse { 0% { box-shadow: 0 0 0 0 rgba(229,72,77,.45); } 70% { box-shadow: 0 0 0 6px rgba(229,72,77,0); } 100% { box-shadow: 0 0 0 0 rgba(229,72,77,0); } }
+@media (prefers-reduced-motion: reduce) { .places-dot { animation: none; } }
+@media (max-width: 600px) { .hero6 .pswitch button { padding: 10px 13px; font-size: 13.5px; } }
+@media (max-width: 370px) { .hero6 .pswitch button { padding: 9px 10px; font-size: 13px; } .pswitch-nav button { padding: 6px 10px; font-size: 12.5px; } }

@@ -217,6 +217,7 @@
   };
   /* ---------- compteur de places (réglé par PLACES en haut du fichier) ---------- */
   $$('[data-places-text]').forEach((el) => (el.textContent = `${PLACES.reserved} places sur ${PLACES.total} déjà réservées`));
+  $$('[data-places-left]').forEach((el) => { const n = PLACES.total - PLACES.reserved; el.textContent = n > 1 ? `il reste ${n} places` : n === 1 ? 'il reste 1 place' : 'complet'; });
   $$('[data-places] .places-bar i').forEach((el) => (el.style.width = `${Math.round((PLACES.reserved / PLACES.total) * 100)}%`));
 
   /* ---------- parcours choisi : « apprendre » (défaut) ou « installer » ---------- */
@@ -319,7 +320,7 @@
         'Je confirme pouvoir investir 500 € dès mon acceptation.',
         'Je m’engage à avancer chaque semaine et à partager où j’en suis.',
       ] : [
-        `Bonjour ${NAMES[to]}, je souhaite que vous mettiez en place un agent IA pour moi (clé en main).`,
+        `Bonjour ${NAMES[to]}, je souhaite que vous créiez un agent IA pour moi.`,
         '',
         `Nom : ${v('nom')}`,
         `Activité / rôle : ${v('activite')}`,
@@ -383,7 +384,7 @@
       : `<div class="cfx-price"><div><span>à partir de</span><b>500 €</b><span>sur devis</span></div><em>Selon la complexité. Les frais de fonctionnement (hébergement, numéro WhatsApp, IA) sont détaillés au devis.</em></div>`;
     const intro = learn
       ? 'On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.'
-      : 'On construit ton agent et on l’installe dans tes outils, clé en main.';
+      : 'On crée ton agent et on l’installe dans tes outils.';
     const items = learn
       ? ['Créer tes agents IA, un par travail à déléguer', 'Un point individuel de 30 min chaque semaine', 'Des retours sur ton travail et le groupe', 'Accès illimité aux formations et ressources Parlons IA']
       : ['Un appel détaillé sur ton besoin', 'Un devis clair, selon la complexité', 'Ton agent construit et installé dans tes outils', 'La prise en main, puis un suivi des premiers jours'];
@@ -392,7 +393,7 @@
         <div class="cfx-body">
           <div class="cfx-head">
             <span class="cfx-art"><img src="./img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
-            <div><span class="cfx-k" id="cf-title">${learn ? 'Créer mes agents' : 'Clé en main'}</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
+            <div><span class="cfx-k" id="cf-title">${learn ? 'Créer mes agents' : 'On les crée pour moi'}</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
           </div>
           ${price}
           <p class="cfx-s">${intro}</p>
