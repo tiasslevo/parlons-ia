@@ -44,7 +44,7 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero hero6">
+    <section class="hero hero6" data-anchor>
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="floaters" aria-hidden="true">
         <span class="fl mz" data-m="m-spark" style="--x:7%;--y:18%;--s:110px;--d:0s"></span>
@@ -68,7 +68,7 @@
     </section>
 
     <!-- LES AGENTS -->
-    <section class="sec sec-tint" id="agents">
+    <section class="sec sec-tint" id="agents" data-anchor>
       <div class="sec-head">
         <h2 class="rv">Ce que tes agents font pour&nbsp;toi</h2>
         <p class="rv" style="--rd:.08s">Un agent par tâche. Pas un chatbot&nbsp;: il fait le travail, tu valides.</p>
@@ -118,7 +118,7 @@
     </section>
 
     <!-- QUEL QUE SOIT TON TRAVAIL -->
-    <section class="sec" id="metiers">
+    <section class="sec" id="metiers" data-anchor>
       <div class="sec-head">
         <h2 class="rv">Quel que soit ton travail</h2>
       </div>
@@ -147,7 +147,7 @@
     </section>
 
     <!-- LE PARCOURS CHOISI -->
-    <section class="sec sec-tint path6" id="parcours">
+    <section class="sec sec-tint path6" id="parcours" data-anchor>
       <div class="path-top">
         <div class="path-art rv">
           <img class="only-a" src="./img/porte-apprendre.webp" alt="" loading="lazy">
@@ -163,7 +163,7 @@
         </div>
       </div>
 
-      <h3 class="path-h rv">Comment ça se passe</h3>
+      <h3 class="path-h rv" data-anchor>Comment ça se passe</h3>
       <ol class="road road4 rv only-a">
         <li><span class="rd-dot">1</span><b>Tu choisis une tâche</b><p>Celle qui te prend le plus de temps.</p></li>
         <li><span class="rd-dot">2</span><b>Tu construis l’agent</b><p>Avec les formations et ressources Parlons IA.</p></li>
@@ -202,7 +202,7 @@
     </section>
 
     <!-- L'OFFRE -->
-    <section class="sec" id="offre">
+    <section class="sec" id="offre" data-anchor>
       <div class="deal6 rv">
         <div class="only-a">
           <span class="pl-k">L’accompagnement</span>
@@ -221,7 +221,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="sec sec-faq sec-tint" id="faq">
+    <section class="sec sec-faq sec-tint" id="faq" data-anchor>
       <span class="faq-m mz" data-m="m-spark" aria-hidden="true" style="--x:9%;--y:18%;--s:100px;--d:.2s"></span>
       <span class="faq-m mz" data-m="m-bloc" aria-hidden="true" style="--x:85%;--y:50%;--s:96px;--d:.8s"></span>
       <div class="sec-head"><h2 class="rv">Questions fréquentes</h2></div>
@@ -237,20 +237,17 @@
     </section>
 
     <!-- CANDIDATURE -->
-    <section class="sec" id="candidature">
+    <section class="sec" id="candidature" data-anchor>
       <div class="sec-head">
         <h2 class="rv">Candidate pour le Cercle</h2>
         <p class="rv" style="--rd:.08s">Quelques questions, puis dis-nous quand t’appeler.</p>
       </div>
       <form class="form rv" id="form" novalidate>
-        <div class="pathpick" role="radiogroup" aria-label="Ton parcours">
-          <label><input type="radio" name="intent" value="apprendre" checked><span><b>Je veux créer mes agents</b><small>Accompagnement de 2 mois</small></span></label>
-          <label><input type="radio" name="intent" value="installer"><span><b>Je veux qu’on les crée pour moi</b><small>Sur devis</small></span></label>
-        </div>
+        <p class="path-line" data-anchor><span>Tu candidates pour&nbsp;: <b data-path-name>Créer mes agents</b></span><button type="button" class="link" data-toggle-path>changer</button></p>
         <p class="recap6 path-apprendre"><b>500 €</b> · accompagnement de 2 mois · réglé après l’appel, si ta candidature est acceptée</p>
         <p class="recap6 path-installer"><b>À partir de 500 €</b> · sur devis · frais de fonctionnement détaillés au devis</p>
         <div class="fields">
-          <label class="f"><span>Prénom et nom</span><input name="nom" autocomplete="name"></label>
+          <label class="f" data-anchor><span>Prénom et nom</span><input name="nom" autocomplete="name"></label>
           <label class="f path-apprendre"><span>Aujourd’hui, tu es plutôt</span>
             <select name="profil"><option value="">Choisir</option><option>Entrepreneur ou indépendant</option><option>Dirigeant</option><option>Cadre ou manager</option><option>Salarié</option><option>Étudiant</option></select></label>
           <label class="f"><span>Ton activité ou ton rôle</span><input name="activite"></label>
@@ -258,7 +255,8 @@
             <select name="equipe"><option value="">Choisir</option><option>Je travaille seul</option><option>2 à 5</option><option>6 à 20</option><option>Plus de 20</option></select></label>
           <label class="f f-wide path-apprendre"><span>Ce que tu veux déléguer en premier</span>
             <select name="premier"><option value="">Choisir</option><option>Mes visuels (affiches, identité visuelle)</option><option>Mes vidéos animées (motion design)</option><option>Le montage de mes vidéos</option><option>Mes documents et présentations</option><option>Mes tâches, devis et relances</option><option>Ma veille</option><option>Mes contenus (posts, scripts, newsletter)</option><option>Répondre à mes clients</option><option>Autre chose (je précise plus bas)</option></select></label>
-          <label class="f path-apprendre"><span>Temps possible chaque semaine</span>
+          <label class="f f-wide path-apprendre"><span>Combien de temps peux-tu consacrer chaque semaine à construire tes agents&nbsp;?</span>
+            <small class="f-help">En dehors de ton point de 30 min avec nous.</small>
             <select name="temps"><option value="">Choisir</option><option>Moins d’1 h</option><option>1 à 2 h</option><option>2 à 4 h</option><option>Plus de 4 h</option></select></label>
           <label class="f path-apprendre"><span>Déjà investi en IA&nbsp;? <small>(outil, formation, prestataire)</small></span>
             <select name="invest"><option value="">Choisir</option><option>Oui</option><option>Non</option></select></label>
@@ -279,7 +277,7 @@
             <select name="volume"><option value="">Choisir</option><option>Moins de 10 par jour</option><option>10 à 50 par jour</option><option>50 à 200 par jour</option><option>Plus de 200 par jour</option><option>Je ne sais pas encore</option></select></label>
           <label class="f path-installer"><span>Délai souhaité</span>
             <select name="delai"><option value="">Choisir</option><option>Dès que possible</option><option>Dans le mois</option><option>Dans 2 à 3 mois</option><option>Pas pressé</option></select></label>
-          <div class="f f-wide dispo"><span>Quand est-ce qu’on peut t’appeler&nbsp;? <small class="path-apprendre">(10-15 min)</small><small class="path-installer">(appel détaillé, 20-30 min)</small></span>
+          <div class="f f-wide dispo" data-anchor><span>Quand est-ce qu’on peut t’appeler&nbsp;? <small class="path-apprendre">(10-15 min)</small><small class="path-installer">(appel détaillé, 20-30 min)</small></span>
             <p class="hint">Coche tous les créneaux qui t’arrangent&nbsp;: plus tu en coches, plus vite on t’appelle.</p>
             <div class="slot">
               <div class="slot-h"><b>En semaine</b><i>lundi → vendredi</i></div>
@@ -301,14 +299,14 @@
             <input class="slot-note" name="precision" placeholder="Une précision ? (facultatif)">
             <p class="tz"></p>
           </div>
-          <div class="f f-wide"><span>Envoyer à</span>
+          <div class="f f-wide"><span>Envoyer à</span data-anchor>
             <div class="to">
               <label><input type="radio" name="to" value="boris" checked><img src="./img/boris.jpg" alt=""><b>Boris</b></label>
               <label><input type="radio" name="to" value="kevin"><img src="./img/kevin.jpg" alt=""><b>Kévin</b></label>
             </div>
           </div>
         </div>
-        <label class="f-q" for="tache"><span class="path-apprendre">Qu’est-ce qui te prend le plus de temps chaque semaine&nbsp;?</span><span class="path-installer">Pour quelle tâche&nbsp;? Décris ce que l’agent doit faire</span></label>
+        <label class="f-q" for="tache" data-anchor><span class="path-apprendre">Qu’est-ce qui te prend le plus de temps chaque semaine&nbsp;?</span><span class="path-installer">Pour quelle tâche&nbsp;? Décris ce que l’agent doit faire</span></label>
         <div class="composer composer-form glow">
           <textarea id="tache" name="tache" rows="2" placeholder="Ex. : faire mes affiches, préparer les devis, répondre aux clients…"></textarea>
           <button class="c-send" type="submit" aria-label="Envoyer ma candidature"><svg viewBox="0 0 20 20"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -317,7 +315,7 @@
         <label class="engage path-apprendre"><input type="checkbox" name="engage"><i><svg><use href="#check"/></svg></i><span>Je m’engage à avancer chaque semaine et à partager où j’en suis.</span></label>
         <label class="engage path-installer"><input type="checkbox" name="budgetInstall"><i><svg><use href="#check"/></svg></i><span>Je confirme un budget <b>à partir de 500 €</b> pour la mise en place.</span></label>
         <p class="form-error" role="alert"></p>
-        <button class="btn btn-primary btn-wide" type="submit">Envoyer ma candidature</button>
+        <button class="btn btn-primary btn-wide" type="submit" data-anchor>Envoyer ma candidature</button>
         <p class="form-foot">Ta candidature s’ouvre ensuite dans WhatsApp, prête à envoyer.</p>
       </form>
     </section>

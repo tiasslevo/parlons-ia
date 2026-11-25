@@ -232,10 +232,28 @@
     ind.style.transform = `translateX(${on.offsetLeft}px)`;
   };
   const placeSwitches = () => $$('.pswitch').forEach(placeSwitch);
+  // Repère visible le plus proche du bas du menu : on mémorise sa position à l'écran avant la bascule,
+  // puis on recale le défilement d'autant après, pour que la page ne « saute » pas.
+  const navBottom = () => { const n = $('.nav'); return n ? n.getBoundingClientRect().bottom : 0; };
+  const pickAnchor = () => {
+    const nb = navBottom();
+    let best = null, bestD = Infinity;
+    $$('[data-anchor]').forEach((el) => {
+      if (!el.offsetParent && el.tagName !== 'SECTION') return;
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.bottom < nb) return;
+      const d = Math.abs(r.top - nb);
+      if (d < bestD) { best = el; bestD = d; }
+    });
+    return best;
+  };
   function setPath(p, first) {
     p = validPath(p) || 'apprendre';
     const changed = document.body.dataset.path !== p;
+    const anchor = changed && !first ? pickAnchor() : null;
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
     document.body.dataset.path = p;
+    $$('[data-path-name]').forEach((el) => (el.textContent = p === 'apprendre' ? 'Créer mes agents' : 'On les crée pour moi'));
     $$('[data-set-path]').forEach((b) => b.setAttribute('aria-checked', b.dataset.setPath === p));
     placeSwitches();
     try { localStorage.setItem(PATH_KEY, p); } catch (e) {}
@@ -243,11 +261,16 @@
     if (p === 'apprendre') u.searchParams.delete('parcours'); else u.searchParams.set('parcours', p);
     history.replaceState(null, '', u);
     if (formSync) formSync(p);
+    if (anchor) {
+      const delta = anchor.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 1) scrollTo({ top: scrollY + delta, behavior: 'instant' });
+    }
     if (changed && !first && !reduce) {
       $$(p === 'apprendre' ? '.only-a' : '.only-i').forEach((el) => { el.classList.remove('swap-in'); void el.offsetWidth; el.classList.add('swap-in'); });
     }
   }
   $$('[data-set-path]').forEach((b) => b.addEventListener('click', () => setPath(b.dataset.setPath)));
+  $$('[data-toggle-path]').forEach((b) => b.addEventListener('click', () => setPath(document.body.dataset.path === 'apprendre' ? 'installer' : 'apprendre')));
   addEventListener('resize', placeSwitches);
   document.fonts?.ready.then(placeSwitches);
   let stored = null; try { stored = localStorage.getItem(PATH_KEY); } catch (e) {}
@@ -264,25 +287,20 @@
   const form = $('#form');
   if (form) {
     const err = $('.form-error', form);
-    const path = () => (form.intent.value === 'installer' ? 'installer' : 'apprendre');
+    const path = () => (document.body.dataset.path === 'installer' ? 'installer' : 'apprendre');
     const sync = () => {
       const p = path();
       $$('.path-apprendre', form).forEach((el) => (el.style.display = p === 'apprendre' ? '' : 'none'));
       $$('.path-installer', form).forEach((el) => (el.style.display = p === 'installer' ? '' : 'none'));
-      $('#tache').placeholder = p === 'apprendre' ? 'Ex. : faire mes affiches, préparer les devis, répondre aux clients…' : 'Ex. : répondre aux questions des clients sur WhatsApp et prendre les rendez-vous…';
+      $('#tache').placeholder = p === 'apprendre' ? 'Ex. : faire mes affiches, préparer les devis, répondre aux clients…' : 'Ex. : répondre aux clients sur WhatsApp, prendre les rendez-vous';
       err.textContent = '';
     };
-    const setIntent = (val) => {
-      const r = $(`input[name="intent"][value="${val}"]`, form);
-      if (r) { r.checked = true; sync(); }
-    };
-    $$('input[name="intent"]', form).forEach((r) => r.addEventListener('change', () => setPath(path())));
-    formSync = (p) => setIntent(p);
+    formSync = () => sync();
     $$('select', form).forEach((s) => {
       const paint = () => (s.style.color = s.value ? '' : 'var(--ink3)');
       s.addEventListener('change', paint); paint();
     });
-    setIntent(document.body.dataset.path);
+    sync();
     const tz = $('.dispo .tz', form);
     if (tz) tz.textContent = DIFF === 0 ? `Heures de ${CITY}, là où tu es.` : `Heures de ${CITY}, là où tu es (${DIFF > 0 ? '+' : '−'}${Math.abs(DIFF)} h à Paris).`;
     form.addEventListener('submit', (ev) => {
@@ -293,7 +311,7 @@
       const need = learn ? ['nom', 'profil', 'activite', 'premier', 'temps', 'tache'] : ['nom', 'activite', 'agent', 'volume', 'delai', 'tache'];
       if (need.some((n) => !v(n))) {
         err.textContent = learn
-          ? 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux déléguer en premier, ton temps par semaine et ce qui te prend du temps.'
+          ? 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux déléguer en premier, le temps que tu peux y consacrer et ce qui te prend du temps.'
           : 'Merci de remplir ton nom, ton activité, l’agent voulu, le volume, le délai et la tâche à confier.';
         return;
       }
@@ -315,7 +333,7 @@
         v('equipe') ? `Équipe : ${v('equipe')}` : null,
         `À déléguer en premier : ${v('premier')}`,
         `Ce qui me prend le plus de temps : ${v('tache')}`,
-        `Temps possible chaque semaine : ${v('temps')}`,
+        `Temps que je peux consacrer chaque semaine à construire mes agents (en dehors du point de 30 min) : ${v('temps')}`,
         v('invest') ? `Déjà investi dans un outil, une formation ou un prestataire : ${v('invest')}` : null,
         'Je confirme pouvoir investir 500 € dès mon acceptation.',
         'Je m’engage à avancer chaque semaine et à partager où j’en suis.',
@@ -347,7 +365,7 @@
         const extra = (learn ? [
           `Parcours : apprendre`,
           `À déléguer en premier : ${v('premier')}`,
-          `Temps/semaine : ${v('temps')}`,
+          `Temps/semaine pour construire ses agents (hors point de 30 min) : ${v('temps')}`,
           `Confirme pouvoir investir 500 € : ${form.budget.checked ? 'oui' : 'non'}`,
         ] : [
           `Parcours : mise en place`,
