@@ -8,7 +8,7 @@
 .hero-price { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 26px; padding: 10px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 30px -18px rgba(20,20,60,.35); font-size: 16px; font-weight: 600; color: var(--ink2); }
 .hero-price b { font-size: 24px; letter-spacing: -.03em; color: var(--ink); }
 .hero-price i { width: 5px; height: 5px; border-radius: 50%; background: #c9c9d1; }
-.hero-ctas { margin-top: 24px; }
+.hero-ctas { margin-top: 32px; }
 
 /* deux agents au travail */
 .duo { position: relative; max-width: 900px; margin: 56px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
@@ -31,6 +31,12 @@
 .todo li.done i, .todo:not(.anim) li i { border: 0; background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%; }
 .todo li.done i { animation: pop2 .35s var(--spring); }
 .ag-biz .todo { min-height: 236px; align-content: start; }
+
+/* d'autres agents : liste ouverte */
+.more-agents { position: relative; max-width: 900px; margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.more-agents span { font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink2); }
+.more-agents .ma-k { background: none; border: 0; padding: 7px 4px; color: var(--ink); }
+.more-agents .ma-you { color: var(--accent); background: var(--accent-soft); border: 1px dashed #9cc4ff; }
 
 /* ---------- cartes agents (pile) ---------- */
 .chan { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
@@ -146,12 +152,26 @@
 @media (min-width: 861px) { .dispo { grid-template-columns: 1fr 1fr; column-gap: 12px; } .dispo > span, .dispo .hint, .dispo .slot-note, .dispo .tz { grid-column: 1 / -1; } }
 @media (min-width: 861px) { .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; } .steps4 li { align-items: flex-start; } }
 
+/* boucle agent par agent (4 étapes, sans appels) */
+.road4 { grid-template-columns: repeat(4, 1fr); max-width: 1000px; }
+.road4::before, .road4::after { left: 12.5%; right: 12.5%; }
+.road4 .rd-dot { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; font-size: 16px; box-shadow: 0 8px 18px -8px rgba(29,107,255,.8); }
+.road4 .rd-loop { background: #fff; color: var(--accent); }
+.road4 .rd-loop svg { stroke: var(--accent); }
+.road4 b { margin-top: 0; }
+.incl3 { grid-template-columns: repeat(3, 1fr); max-width: 1040px; }
+
+/* fenêtre : le montant en rouge, seulement ici */
+.cf-price b { color: #e5484d; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1060px) {
   .incl { grid-template-columns: repeat(2, 1fr); }
+  .incl3 { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 860px) {
-  .hero { padding-bottom: 40px; }
+  .hero { padding-top: 164px; padding-bottom: 40px; }
+  .fl:nth-child(1), .fl:nth-child(2) { top: 92px; }
   .hero-k { font-size: 12.5px; margin-bottom: 18px; }
   .hero-price { gap: 9px; padding: 9px 14px; font-size: 14px; }
   .hero-price b { font-size: 20px; }
@@ -166,7 +186,13 @@
   .rd-dot { grid-row: 1 / span 3; margin: 0; }
   .road p { margin: 0; max-width: none; }
   .road b { font-size: 17px; }
-  .incl { grid-template-columns: 1fr; margin-top: 26px; }
+  .incl, .incl3 { grid-template-columns: 1fr; margin-top: 26px; }
+  .road4 { grid-template-columns: 1fr; }
+  .road4::before, .road4::after { left: 21px; right: auto; }
+  .road li { grid-template-rows: auto auto; }
+  .road4 .rd-dot { grid-row: 1 / span 2; }
+  .more-agents { max-width: 420px; gap: 6px; }
+  .more-agents span { font-size: 13px; padding: 6px 11px; }
   .incl .bx { display: grid; grid-template-columns: 96px 1fr; grid-template-rows: auto auto; align-content: center; column-gap: 6px; padding: 8px; }
   .incl .bx-art { grid-row: 1 / span 2; width: 96px; min-height: 96px; height: 96px; }
   .incl .bx-art img { max-height: 88px; max-width: 90%; }

@@ -208,7 +208,7 @@
   const CITY = TZ.split('/').pop().replace(/_/g, ' ');
   const toParis = (txt) => (DIFF === 0 ? txt : txt.replace(/(\d{1,2}) h/g, (m, h) => `${(+h + DIFF + 24) % 24} h`));
   const OFFRE = '500 € · 2 mois';
-  const WAIT_S = 15; // secondes de lecture avant de pouvoir confirmer
+  const WAIT_S = 10; // secondes de lecture avant de pouvoir confirmer
   const form = $('#form');
   if (form) {
     const err = $('.form-error', form), seg = $('.seg-form', form);
@@ -318,12 +318,12 @@
         <span class="cf-k" id="cf-title">Récapitulatif</span>
         <p class="cf-t">Avant d’envoyer ta candidature</p>
         <div class="cf-price"><b>500 €</b><span>pour 2 mois</span></div>
-        <p class="cf-s">Tu règles après ton appel avec Boris ou Kévin, si ta candidature est acceptée. Ensuite, tes 2 mois commencent.</p>
+        <p class="cf-s">Tu règles après ton appel avec Boris ou Kévin, si ta candidature est acceptée. Ensuite, tes 2 mois d’accompagnement commencent.</p>
         <ul class="cf-r">
-          <li><svg><use href="#check"/></svg>Créer ton agent clientèle et ton agent de gestion</li>
-          <li><svg><use href="#check"/></svg>3 appels individuels&nbsp;: diagnostic, mi-parcours, bilan</li>
-          <li><svg><use href="#check"/></svg>Un retour chaque semaine, en vocal ou en vidéo</li>
-          <li><svg><use href="#check"/></svg>Le groupe et toutes les formations Parlons IA</li>
+          <li><svg><use href="#check"/></svg>Créer tes agents IA, un par besoin</li>
+          <li><svg><use href="#check"/></svg>Tes contenus, visuels et documents avec l’IA</li>
+          <li><svg><use href="#check"/></svg>Des retours réguliers et le groupe au quotidien</li>
+          <li><svg><use href="#check"/></svg>Toutes les formations et ressources Parlons IA</li>
         </ul>
         <p class="cf-wait" aria-live="polite"></p>
         <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
