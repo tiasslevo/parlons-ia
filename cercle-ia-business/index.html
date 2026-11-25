@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="./css/simple.css?v=4">
   <link rel="stylesheet" href="./css/stack.css?v=4">
   <link rel="stylesheet" href="./css/offers.css?v=4">
-  <link rel="stylesheet" href="./css/agents.css?v=2">
+  <link rel="stylesheet" href="./css/agents.css?v=3">
 </head>
-<body>
+<body data-path="apprendre">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="seuil" viewBox="14 12 40 46">
       <path fill="none" stroke="currentColor" stroke-width="7.2" d="M18.10 54.00V30.00A16.40 16.40 0 0 1 50.90 30.00V54.00"/>
@@ -34,143 +34,93 @@
       <span class="brand-tile"><svg><use href="#seuil"/></svg></span>
       <span class="brand-name">Le Cercle <em>IA Business</em></span>
     </a>
-    <nav class="nav-links">
-      <a href="#agents">Les agents</a>
-      <a href="#apprendre">Apprendre</a>
-      <a href="#installer">Clé en main</a>
-      <a href="#offre">Offres</a>
-    </nav>
+    <div class="pswitch pswitch-nav" role="radiogroup" aria-label="Ton parcours">
+      <button type="button" role="radio" data-set-path="apprendre">Créer mes agents</button>
+      <button type="button" role="radio" data-set-path="installer">Clé en main</button>
+      <i class="pswitch-ind" aria-hidden="true"></i>
+    </div>
     <a class="btn btn-primary btn-sm" href="#candidature">Candidater</a>
   </header>
 
   <main id="top">
-    <!-- HERO : deux portes -->
-    <section class="hero hero5">
+    <!-- HERO -->
+    <section class="hero hero6">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="floaters" aria-hidden="true">
         <span class="fl mz" data-m="m-spark" style="--x:7%;--y:18%;--s:110px;--d:0s"></span>
         <span class="fl mz" data-m="m-fleur" style="--x:84%;--y:12%;--s:104px;--d:.5s"></span>
       </div>
-
       <h1 class="hero-title rv">Des agents IA qui travaillent <span class="hl">pour toi</span></h1>
-      <p class="hero-sub rv" style="--rd:.08s">Affiches, vidéos, documents, devis, réponses aux clients&nbsp;: une partie de ton travail peut être confiée à des agents IA, quel que soit ton métier. Tu choisis comment.</p>
-
-      <div class="doors2 rv" style="--rd:.14s">
-        <a class="door2 door2-a" href="#apprendre">
-          <span class="door2-k">Parcours 1</span>
-          <b>Apprends à créer tes agents</b>
-          <span class="door2-p">On t’accompagne personnellement, agent par agent, jusqu’à ce qu’ils tournent.</span>
-          <span class="door2-go">Découvrir <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-        </a>
-        <span class="doors2-or" aria-hidden="true">ou</span>
-        <a class="door2 door2-b" href="#installer">
-          <span class="door2-k">Parcours 2</span>
-          <b>On les met en place pour toi</b>
-          <span class="door2-p">Clé en main&nbsp;: on construit et on installe les agents dont ton activité a besoin.</span>
-          <span class="door2-go">Découvrir <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-        </a>
+      <div class="pswitch rv" style="--rd:.06s" role="radiogroup" aria-label="Ce que tu veux">
+        <button type="button" role="radio" data-set-path="apprendre"><span class="sw-l">Je veux créer mes agents</span><span class="sw-s">Créer mes agents</span></button>
+        <button type="button" role="radio" data-set-path="installer"><span class="sw-l">Je veux qu’on les mette en place</span><span class="sw-s">Clé en main</span></button>
+        <i class="pswitch-ind" aria-hidden="true"></i>
       </div>
-
-      <div class="hero-art rv" style="--rd:.22s" aria-hidden="true"><img src="./img/hero-agents.webp" alt=""></div>
+      <p class="hero-sub rv" style="--rd:.1s">
+        <span class="only-a">Affiches, vidéos, documents, devis, clients&nbsp;: apprends à créer tes propres agents IA, avec un accompagnement personnel.</span>
+        <span class="only-i">Affiches, vidéos, documents, devis, clients&nbsp;: on crée et on installe pour toi les agents IA dont ton activité a besoin.</span>
+      </p>
+      <div class="hero-ctas rv" style="--rd:.14s">
+        <a class="btn btn-primary btn-lg" href="#candidature">Candidater</a>
+        <a class="btn btn-ghost btn-lg" href="#parcours">Comment ça se passe</a>
+      </div>
+      <div class="hero-art rv" style="--rd:.2s" aria-hidden="true"><img src="./img/hero-agents.webp" alt=""></div>
     </section>
 
-    <!-- CE QUE TES AGENTS FONT -->
+    <!-- LES AGENTS -->
     <section class="sec sec-tint" id="agents">
-      <div class="composer-wrap rv">
-        <div class="composer glow">
-          <span class="c-plus">+</span>
-          <span class="c-text"><span class="c-typed"></span><span class="c-caret"></span></span>
-          <span class="c-model">Ton agent</span>
-          <span class="c-send"><svg viewBox="0 0 20 20"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-      </div>
       <div class="sec-head">
         <h2 class="rv">Ce que tes agents font pour&nbsp;toi</h2>
-        <p class="rv" style="--rd:.08s">Pas des chatbots&nbsp;: des agents qui font le travail. Un agent par tâche, selon ce dont ton activité a besoin.</p>
+        <p class="rv" style="--rd:.08s">Un agent par tâche. Pas un chatbot&nbsp;: il fait le travail, tu valides.</p>
       </div>
       <div class="agents agents5">
         <article class="agc rv" style="--c:#c98a00">
           <div class="agc-art"><img src="./img/agent-visuels.webp" alt="" loading="lazy"></div>
-          <h3>L’agent visuels</h3>
-          <p>Il crée tes affiches, tes flyers et ton identité visuelle, dans ta charte.</p>
-          <div class="agc-t"><span>Affiche de promo</span><span>Logo et couleurs</span><span>Photo produit</span></div>
+          <h3>Visuels</h3>
+          <p>Affiches, flyers, identité visuelle, dans ta charte.</p>
         </article>
         <article class="agc rv" style="--c:#e0448a;--rd:.04s">
           <div class="agc-art"><img src="./img/agent-videos.webp" alt="" loading="lazy"></div>
-          <h3>L’agent vidéos</h3>
-          <p>Il anime tes offres en motion design et monte tes vidéos filmées.</p>
-          <div class="agc-t"><span>Présentation animée</span><span>Montage</span><span>Sous-titres</span></div>
+          <h3>Vidéos</h3>
+          <p>Motion design, montage, sous-titres.</p>
         </article>
         <article class="agc rv" style="--c:#7c4dff;--rd:.08s">
           <div class="agc-art"><img src="./img/agent-documents.webp" alt="" loading="lazy"></div>
-          <h3>L’agent documents</h3>
-          <p>Il transforme tes notes et tes chiffres en documents prêts à envoyer.</p>
-          <div class="agc-t"><span>Présentation client</span><span>Rapport</span><span>Tableau</span></div>
+          <h3>Documents</h3>
+          <p>Présentations, rapports, tableaux.</p>
         </article>
         <article class="agc rv" style="--c:#0aa58b">
           <div class="agc-art"><img src="./img/agent-gestion.webp" alt="" loading="lazy"></div>
-          <h3>L’agent gestion</h3>
-          <p>Il suit tes tâches, prépare tes devis et pense aux relances.</p>
-          <div class="agc-t"><span>Devis</span><span>Factures</span><span>Relances</span></div>
+          <h3>Gestion</h3>
+          <p>Tâches, devis, factures, relances.</p>
         </article>
         <article class="agc rv" style="--c:#1d6bff;--rd:.04s">
           <div class="agc-art"><img src="./img/agent-clientele.webp" alt="" loading="lazy"></div>
-          <h3>L’agent clientèle</h3>
-          <p>Il répond à tes clients et gère ta clientèle, sur WhatsApp ou ton site.</p>
-          <div class="agc-t"><span>Questions fréquentes</span><span>Rendez-vous</span><span>Commandes</span></div>
+          <h3>Clientèle</h3>
+          <p>Réponses aux clients sur WhatsApp ou ton site, rendez-vous.</p>
         </article>
         <article class="agc rv" style="--c:#4a4a55;--rd:.08s">
           <div class="agc-art"><img src="./img/learn-veille.webp" alt="" loading="lazy"></div>
-          <h3>L’agent veille</h3>
-          <p>Il surveille ton secteur et te résume ce qui compte.</p>
-          <div class="agc-t"><span>Nouveautés</span><span>Concurrents</span><span>Appels d’offres</span></div>
+          <h3>Veille</h3>
+          <p>Ton secteur et tes concurrents, résumés pour toi.</p>
         </article>
         <article class="agc rv" style="--c:#f59e0b">
           <div class="agc-art"><img src="./img/learn-assist.webp" alt="" loading="lazy"></div>
-          <h3>L’agent contenus</h3>
-          <p>Il t’aide à écrire tes publications, dans ton ton.</p>
-          <div class="agc-t"><span>Posts</span><span>Scripts</span><span>Newsletter</span></div>
+          <h3>Contenus</h3>
+          <p>Posts, scripts, newsletters, dans ton ton.</p>
         </article>
         <article class="agc agc-you rv" style="--c:#1d6bff;--rd:.04s">
           <div class="agc-art agc-art-you"><span>+</span></div>
-          <h3>Et le tien</h3>
-          <p>Ton métier a ses propres tâches&nbsp;: on part d’elles pour créer l’agent qui va avec.</p>
-          <div class="agc-t"><span>Fiches produits</span><span>Réservations</span><span>Dossiers</span></div>
+          <h3>Le tien</h3>
+          <p>Une tâche propre à ton métier&nbsp;? Elle peut avoir son agent.</p>
         </article>
       </div>
     </section>
 
-    <!-- UN AGENT, C'EST QUOI -->
-    <section class="sec" id="comment">
-      <div class="sec-head">
-        <h2 class="rv">Un agent, comment ça marche&nbsp;?</h2>
-        <p class="rv" style="--rd:.08s">Au départ, une IA généraliste comme Claude. On lui donne les compétences d’un travail précis. Elle devient un agent.</p>
-      </div>
-      <div class="how">
-        <ol class="how-steps rv">
-          <li><i>1</i><div><b>Un travail à déléguer</b><span>Des affiches, des devis, une veille… ce qui prend du temps.</span></div></li>
-          <li><i>2</i><div><b>Des compétences</b><span>Tes modèles, tes règles, ta charte, ta façon de faire.</span></div></li>
-          <li><i>3</i><div><b>Il prépare, tu valides</b><span>Tu demandes, l’agent prépare. C’est toi qui décides.</span></div></li>
-        </ol>
-        <div class="agent-card rv" style="--rd:.1s" aria-hidden="true">
-          <div class="vc-top"><span class="ag-av mz" data-m="m-spark" style="--d:.4s"></span><b>Agent visuels</b><em>prêt</em></div>
-          <p class="ac-k">Ses compétences</p>
-          <ul class="ac-skills" data-todo>
-            <li><i></i><span>La charte&nbsp;: bleu nuit, blanc, une seule police</span></li>
-            <li><i></i><span>Les formats&nbsp;: affiche A4, story, carré</span></li>
-            <li><i></i><span>Les règles&nbsp;: le prix toujours visible</span></li>
-          </ul>
-          <p class="msg in ac-ask">Une affiche pour la soirée de vendredi</p>
-          <div class="poster"><em>Vendredi · 20 h</em><b>Soirée jazz</b><span>Réservation conseillée</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- QUEL QUE SOIT TON MÉTIER -->
-    <section class="sec sec-tint" id="metiers">
+    <!-- QUEL QUE SOIT TON TRAVAIL -->
+    <section class="sec" id="metiers">
       <div class="sec-head">
         <h2 class="rv">Quel que soit ton travail</h2>
-        <p class="rv" style="--rd:.08s">Quelques exemples de ce que des agents peuvent faire, selon ton activité.</p>
       </div>
       <div class="jobs">
         <article class="job rv">
@@ -196,108 +146,77 @@
       </div>
     </section>
 
-    <!-- PARCOURS 1 : APPRENDRE -->
-    <section class="sec path" id="apprendre">
+    <!-- LE PARCOURS CHOISI -->
+    <section class="sec sec-tint path6" id="parcours">
       <div class="path-top">
-        <div class="path-art rv"><img src="./img/porte-apprendre.webp" alt="" loading="lazy"></div>
+        <div class="path-art rv">
+          <img class="only-a" src="./img/porte-apprendre.webp" alt="" loading="lazy">
+          <img class="only-i" src="./img/porte-installer.webp" alt="" loading="lazy">
+        </div>
         <div class="path-txt">
-          <span class="path-k rv">Parcours 1 · Apprendre</span>
-          <h2 class="rv">Apprends à créer tes agents</h2>
-          <p class="path-lead rv">Pendant 2 mois, tu construis tes propres agents, un par travail à déléguer. Boris et Kévin te suivent personnellement jusqu’à ce qu’ils tournent.</p>
-          <ul class="path-pts rv">
-            <li><svg><use href="#check"/></svg>Créer un agent et lui donner ses compétences</li>
-            <li><svg><use href="#check"/></svg>Le tester, l’ajuster, le faire évoluer</li>
-            <li><svg><use href="#check"/></svg>Passer au suivant, à ton rythme</li>
-          </ul>
+          <h2 class="rv"><span class="only-a">Tu crées tes agents, on t’accompagne</span><span class="only-i">On crée et on installe tes agents</span></h2>
+          <p class="path-lead rv">
+            <span class="only-a">Pendant 2 mois, tu construis tes agents un par un. Boris et Kévin te suivent personnellement jusqu’à ce qu’ils tournent.</span>
+            <span class="only-i">On part de ton activité, on construit les agents dont tu as besoin et on les branche à tes outils&nbsp;: WhatsApp, site, e-mail…</span>
+          </p>
+          <div class="path-tags only-i rv"><span>Agent clientèle sur WhatsApp</span><span>Tout agent présenté plus haut</span><span>Automatisations entre tes outils</span><span>Outils IA pour ton équipe</span><span>Ateliers</span></div>
         </div>
       </div>
+
       <h3 class="path-h rv">Comment ça se passe</h3>
-      <ol class="road road4 rv">
-        <li><span class="rd-dot">1</span><b>Tu choisis un travail</b><p>Celui qui te prend le plus de temps en ce moment.</p></li>
-        <li><span class="rd-dot">2</span><b>Tu construis ton agent</b><p>Avec les formations et ressources Parlons IA.</p></li>
-        <li><span class="rd-dot">3</span><b>On l’ajuste avec toi</b><p>Pendant ton point de la semaine et dans nos retours.</p></li>
+      <ol class="road road4 rv only-a">
+        <li><span class="rd-dot">1</span><b>Tu choisis une tâche</b><p>Celle qui te prend le plus de temps.</p></li>
+        <li><span class="rd-dot">2</span><b>Tu construis l’agent</b><p>Avec les formations et ressources Parlons IA.</p></li>
+        <li><span class="rd-dot">3</span><b>On l’ajuste avec toi</b><p>Pendant ton point de la semaine.</p></li>
         <li><span class="rd-dot rd-loop"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></span><b>Agent suivant</b><p>Jusqu’à ce que tes agents tournent.</p></li>
       </ol>
-      <div class="incl">
+      <ol class="road road4 road-i rv only-i">
+        <li><span class="rd-dot">1</span><b>Appel détaillé</b><p>Ta tâche, tes outils, ton volume.</p></li>
+        <li><span class="rd-dot">2</span><b>Devis</b><p>Selon la complexité de l’agent.</p></li>
+        <li><span class="rd-dot">3</span><b>Mise en place</b><p>L’agent est construit et branché à tes outils.</p></li>
+        <li><span class="rd-dot">4</span><b>Prise en main</b><p>On te montre, puis on suit les premiers jours.</p></li>
+      </ol>
+
+      <div class="incl only-a">
         <article class="bx rv">
           <div class="bx-art"><img src="./img/accompagnement.webp" alt="" loading="lazy"></div>
-          <h3>Un point individuel chaque semaine</h3>
-          <p>30 minutes avec Boris ou Kévin pour avancer sur tes agents.</p>
+          <h3>Un point chaque semaine</h3>
+          <p>30 min avec Boris ou Kévin.</p>
         </article>
         <article class="bx rv" style="--rd:.05s">
           <div class="bx-art"><div class="vo" aria-hidden="true"><span class="vo-play"></span><span class="vo-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em>1:42</em></div></div>
-          <h3>Des retours sur ton travail</h3>
-          <p>Par vocal ou en vidéo sur WhatsApp, sur ce que tu construis.</p>
+          <h3>Des retours</h3>
+          <p>En vocal ou en vidéo sur WhatsApp.</p>
         </article>
         <article class="bx rv" style="--rd:.1s">
           <div class="bx-art"><img src="./img/q-communaute.webp" alt="" loading="lazy"></div>
-          <h3>Le groupe, au quotidien</h3>
-          <p>Tes questions et tes blocages, avec les autres membres et avec nous.</p>
+          <h3>Le groupe</h3>
+          <p>Tes questions, au quotidien.</p>
         </article>
         <article class="bx rv" style="--rd:.15s">
           <div class="bx-art"><img src="./img/offre-formation.webp" alt="" loading="lazy"></div>
           <h3>Accès illimité</h3>
-          <p>À toutes les formations et ressources Parlons IA.</p>
+          <p>Toutes les formations et ressources Parlons IA.</p>
         </article>
       </div>
     </section>
 
-    <!-- PARCOURS 2 : MISE EN PLACE -->
-    <section class="sec sec-tint path path-b" id="installer">
-      <div class="path-top">
-        <div class="path-art rv"><img src="./img/porte-installer.webp" alt="" loading="lazy"></div>
-        <div class="path-txt">
-          <span class="path-k rv">Parcours 2 · Clé en main</span>
-          <h2 class="rv">On les met en place pour toi</h2>
-          <p class="path-lead rv">Tu n’as pas le temps de les construire&nbsp;? On part de ton activité, on crée les agents dont tu as besoin et on les installe dans tes outils.</p>
-          <ul class="path-pts rv">
-            <li><svg><use href="#check"/></svg>Un agent clientèle sur WhatsApp ou ton site</li>
-            <li><svg><use href="#check"/></svg>N’importe quel agent présenté plus haut</li>
-            <li><svg><use href="#check"/></svg>Des automatisations entre tes outils</li>
-            <li><svg><use href="#check"/></svg>Tes outils IA configurés pour ton équipe, et des ateliers</li>
-          </ul>
-        </div>
-      </div>
-      <h3 class="path-h rv">Comment ça se passe</h3>
-      <ol class="steps5 rv">
-        <li><i>1</i><b>Un appel détaillé</b><p>On comprend ta tâche, tes outils et ton volume.</p></li>
-        <li><i>2</i><b>Un devis clair</b><p>Selon la complexité, avec les frais de fonctionnement détaillés.</p></li>
-        <li><i>3</i><b>La mise en place</b><p>On construit l’agent et on le branche à tes outils.</p></li>
-        <li><i>4</i><b>La prise en main</b><p>On te montre comment l’utiliser, puis on suit les premiers jours.</p></li>
-      </ol>
-    </section>
-
-    <!-- OFFRES -->
+    <!-- L'OFFRE -->
     <section class="sec" id="offre">
-      <div class="sec-head">
-        <h2 class="rv">Les deux offres</h2>
-        <p class="rv" style="--rd:.08s">Sur candidature, pour qu’on puisse bien s’occuper de chaque personne.</p>
-      </div>
-      <div class="plans2">
-        <article class="pl pl-a rv">
-          <span class="pl-k">Parcours 1 · Apprendre</span>
-          <p class="pl-p">500 €<small>accompagnement de 2 mois</small></p>
+      <div class="deal6 rv">
+        <div class="only-a">
+          <span class="pl-k">L’accompagnement</span>
+          <p class="pl-p">500 €<small>pour 2 mois</small></p>
           <div class="places" data-places><div class="places-bar"><i></i></div><span><b data-places-text>3 places sur 5 déjà réservées</b> · 5 places maximum</span></div>
-          <ul>
-            <li><svg><use href="#check"/></svg>Un point individuel de 30 min chaque semaine</li>
-            <li><svg><use href="#check"/></svg>Des retours sur ce que tu construis</li>
-            <li><svg><use href="#check"/></svg>Le groupe pour tes questions au quotidien</li>
-            <li><svg><use href="#check"/></svg>Accès illimité à toutes les formations et ressources Parlons IA</li>
-          </ul>
-          <p class="pl-n">Prochaine cohorte&nbsp;: janvier 2027.</p>
-          <a class="btn btn-primary btn-lg" href="#candidature" data-intent="apprendre">Je veux apprendre</a>
-        </article>
-        <article class="pl pl-b rv" style="--rd:.08s">
-          <span class="pl-k">Parcours 2 · Clé en main</span>
+          <p class="deal6-n">Prochaine cohorte en janvier 2027. Tu règles après l’appel, si ta candidature est acceptée.</p>
+          <a class="btn btn-primary btn-lg" href="#candidature">Candidater</a>
+        </div>
+        <div class="only-i">
+          <span class="pl-k">La mise en place</span>
           <p class="pl-p"><small class="pl-from">à partir de</small>500 €<small>sur devis, selon la complexité</small></p>
-          <ul>
-            <li><svg><use href="#check"/></svg>Un appel détaillé sur ton besoin</li>
-            <li><svg><use href="#check"/></svg>Ton agent construit et installé dans tes outils</li>
-            <li><svg><use href="#check"/></svg>La prise en main, puis un suivi des premiers jours</li>
-          </ul>
-          <p class="pl-n">Un agent a aussi des frais de fonctionnement (hébergement, numéro WhatsApp, IA)&nbsp;: on les détaille avec toi au devis.</p>
-          <a class="btn btn-ghost btn-lg" href="#candidature" data-intent="installer">Je veux qu’on me le mette en place</a>
-        </article>
+          <p class="deal6-n">Un agent a aussi des frais de fonctionnement (hébergement, numéro WhatsApp, IA)&nbsp;: on les détaille au devis.</p>
+          <a class="btn btn-primary btn-lg" href="#candidature">Demander un devis</a>
+        </div>
       </div>
     </section>
 
@@ -307,14 +226,13 @@
       <span class="faq-m mz" data-m="m-bloc" aria-hidden="true" style="--x:85%;--y:50%;--s:96px;--d:.8s"></span>
       <div class="sec-head"><h2 class="rv">Questions fréquentes</h2></div>
       <div class="faq rv" style="--rd:.08s">
-        <details><summary>C’est quoi, un agent IA&nbsp;?</summary><p>Une IA à qui on a donné les compétences d’un travail précis&nbsp;: tes modèles, tes règles, ta façon de faire. Tu lui demandes, il prépare, tu valides.</p></details>
-        <details><summary>Quel parcours choisir&nbsp;?</summary><p>Si tu veux savoir créer et faire évoluer tes agents toi-même, choisis «&nbsp;Apprendre&nbsp;». Si tu préfères un agent prêt à l’emploi, choisis la mise en place clé en main.</p></details>
-        <details><summary>Faut-il savoir coder&nbsp;?</summary><p>Non. Dans le parcours «&nbsp;Apprendre&nbsp;», on te montre la méthode pas à pas et on avance avec toi chaque semaine. Il faut surtout de la régularité.</p></details>
+        <details><summary>C’est quoi, un agent IA&nbsp;?</summary><p>Une IA à qui on a donné les compétences d’une tâche précise&nbsp;: tes modèles, tes règles, ta façon de faire. Elle prépare, tu valides.</p></details>
         <details><summary>Avec quels outils&nbsp;?</summary><p>On part de Claude, une IA généraliste, et on y ajoute ce dont chaque agent a besoin.</p></details>
-        <details><summary>Combien coûte une mise en place&nbsp;?</summary><p>À partir de 500 €, sur devis selon la complexité de l’agent. Un agent a aussi des frais de fonctionnement (hébergement, numéro WhatsApp, IA)&nbsp;: on en parle au moment du devis.</p></details>
-        <details><summary>Et après les 2 mois d’accompagnement&nbsp;?</summary><p>Tes agents restent à toi. Si tu veux continuer avec nous, c’est possible&nbsp;: on en parle à la fin de tes 2 mois.</p></details>
-        <details><summary>Pourquoi 5 places maximum&nbsp;?</summary><p>Parce que chaque personne a un point individuel chaque semaine et des retours personnels. Au-delà, on ne pourrait pas le faire correctement.</p></details>
-        <details><summary>Quand est-ce que je paie&nbsp;?</summary><p>Après l’appel avec Boris ou Kévin, si on décide ensemble d’y aller.</p></details>
+        <details class="only-a"><summary>Faut-il savoir coder&nbsp;?</summary><p>Non. On avance pas à pas, avec toi, chaque semaine.</p></details>
+        <details class="only-a"><summary>Et après les 2 mois&nbsp;?</summary><p>Tes agents restent à toi. Pour continuer avec nous, on en parle au dernier point.</p></details>
+        <details class="only-a"><summary>Pourquoi 5 places maximum&nbsp;?</summary><p>Pour garder un vrai suivi individuel chaque semaine.</p></details>
+        <details class="only-i"><summary>Quand est-ce que je paie&nbsp;?</summary><p>Une fois le devis accepté, après l’appel détaillé.</p></details>
+        <details class="only-i"><summary>Et si je veux apprendre à le faire moi-même&nbsp;?</summary><p>Choisis «&nbsp;Je veux créer mes agents&nbsp;» en haut de la page.</p></details>
       </div>
     </section>
 
@@ -322,28 +240,15 @@
     <section class="sec" id="candidature">
       <div class="sec-head">
         <h2 class="rv">Candidate pour le Cercle</h2>
-        <p class="rv" style="--rd:.08s">Choisis ton parcours, réponds à quelques questions, puis dis-nous quand t’appeler.</p>
+        <p class="rv" style="--rd:.08s">Quelques questions, puis dis-nous quand t’appeler.</p>
       </div>
       <form class="form rv" id="form" novalidate>
         <div class="pathpick" role="radiogroup" aria-label="Ton parcours">
-          <label><input type="radio" name="intent" value="apprendre" checked><span><b>Je veux apprendre</b><small>Accompagnement de 2 mois · 500 €</small></span></label>
-          <label><input type="radio" name="intent" value="installer"><span><b>Je veux qu’on me le mette en place</b><small>Clé en main · à partir de 500 €, sur devis</small></span></label>
+          <label><input type="radio" name="intent" value="apprendre" checked><span><b>Je veux créer mes agents</b><small>Accompagnement de 2 mois</small></span></label>
+          <label><input type="radio" name="intent" value="installer"><span><b>Je veux qu’on les mette en place</b><small>Clé en main, sur devis</small></span></label>
         </div>
-        <div class="recap recap-in path-apprendre">
-          <div class="recap-p"><b>500 €</b><span>2 mois d’accompagnement</span></div>
-          <ul>
-            <li><svg><use href="#check"/></svg>Un point individuel de 30 min chaque semaine</li>
-            <li><svg><use href="#check"/></svg>Retours, groupe et accès illimité</li>
-          </ul>
-          <em><span data-places-text>3 places sur 5 déjà réservées</span> · janvier 2027</em>
-        </div>
-        <div class="recap recap-in path-installer">
-          <div class="recap-p"><b>dès 500 €</b><span>sur devis, selon la complexité</span></div>
-          <ul>
-            <li><svg><use href="#check"/></svg>Appel détaillé, devis, mise en place</li>
-            <li><svg><use href="#check"/></svg>Frais de fonctionnement détaillés au devis</li>
-          </ul>
-        </div>
+        <p class="recap6 path-apprendre"><b>500 €</b> · accompagnement de 2 mois · réglé après l’appel, si ta candidature est acceptée</p>
+        <p class="recap6 path-installer"><b>À partir de 500 €</b> · sur devis · frais de fonctionnement détaillés au devis</p>
         <div class="fields">
           <label class="f"><span>Prénom et nom</span><input name="nom" autocomplete="name"></label>
           <label class="f path-apprendre"><span>Aujourd’hui, tu es plutôt</span>
@@ -430,7 +335,7 @@
 
   <script src="./js/mascots.js?v=1"></script>
   <script src="./js/mascots-render.js?v=1"></script>
-  <script src="./js/page.js?v=14"></script>
+  <script src="./js/page.js?v=15"></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
   <script type="module" src="./footer-logo.js?v=2"></script>
   <script src="./inapp.js"></script>

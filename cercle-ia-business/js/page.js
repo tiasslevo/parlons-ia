@@ -219,6 +219,47 @@
   $$('[data-places-text]').forEach((el) => (el.textContent = `${PLACES.reserved} places sur ${PLACES.total} déjà réservées`));
   $$('[data-places] .places-bar i').forEach((el) => (el.style.width = `${Math.round((PLACES.reserved / PLACES.total) * 100)}%`));
 
+  /* ---------- parcours choisi : « apprendre » (défaut) ou « installer » ---------- */
+  // mémorisé dans l'URL (?parcours=installer) et dans localStorage
+  let formSync = null;
+  const PATH_KEY = 'cercle-parcours';
+  const validPath = (p) => (p === 'installer' || p === 'apprendre' ? p : null);
+  const placeSwitch = (sw) => {
+    const on = $('[aria-checked="true"]', sw), ind = $('.pswitch-ind', sw);
+    if (!on || !ind) return;
+    ind.style.width = on.offsetWidth + 'px';
+    ind.style.transform = `translateX(${on.offsetLeft}px)`;
+  };
+  const placeSwitches = () => $$('.pswitch').forEach(placeSwitch);
+  function setPath(p, first) {
+    p = validPath(p) || 'apprendre';
+    const changed = document.body.dataset.path !== p;
+    document.body.dataset.path = p;
+    $$('[data-set-path]').forEach((b) => b.setAttribute('aria-checked', b.dataset.setPath === p));
+    placeSwitches();
+    try { localStorage.setItem(PATH_KEY, p); } catch (e) {}
+    const u = new URL(location.href);
+    if (p === 'apprendre') u.searchParams.delete('parcours'); else u.searchParams.set('parcours', p);
+    history.replaceState(null, '', u);
+    if (formSync) formSync(p);
+    if (changed && !first && !reduce) {
+      $$(p === 'apprendre' ? '.only-a' : '.only-i').forEach((el) => { el.classList.remove('swap-in'); void el.offsetWidth; el.classList.add('swap-in'); });
+    }
+  }
+  $$('[data-set-path]').forEach((b) => b.addEventListener('click', () => setPath(b.dataset.setPath)));
+  addEventListener('resize', placeSwitches);
+  document.fonts?.ready.then(placeSwitches);
+  let stored = null; try { stored = localStorage.getItem(PATH_KEY); } catch (e) {}
+  setPath(validPath(new URLSearchParams(location.search).get('parcours')) || validPath(stored) || 'apprendre', true);
+  // l'interrupteur du menu apparaît une fois celui du hero dépassé
+  const heroSwitch = $('.hero .pswitch');
+  const navTick = () => {
+    if (!heroSwitch) return;
+    const past = heroSwitch.getBoundingClientRect().bottom < 70;
+    if (past !== document.body.classList.contains('past-switch')) { document.body.classList.toggle('past-switch', past); placeSwitches(); }
+  };
+  addEventListener('scroll', navTick, { passive: true }); navTick();
+
   const form = $('#form');
   if (form) {
     const err = $('.form-error', form);
@@ -234,13 +275,13 @@
       const r = $(`input[name="intent"][value="${val}"]`, form);
       if (r) { r.checked = true; sync(); }
     };
-    $$('input[name="intent"]', form).forEach((r) => r.addEventListener('change', sync));
-    $$('[data-intent]').forEach((a) => a.addEventListener('click', () => setIntent(a.dataset.intent)));
+    $$('input[name="intent"]', form).forEach((r) => r.addEventListener('change', () => setPath(path())));
+    formSync = (p) => setIntent(p);
     $$('select', form).forEach((s) => {
       const paint = () => (s.style.color = s.value ? '' : 'var(--ink3)');
       s.addEventListener('change', paint); paint();
     });
-    sync();
+    setIntent(document.body.dataset.path);
     const tz = $('.dispo .tz', form);
     if (tz) tz.textContent = DIFF === 0 ? `Heures de ${CITY}, là où tu es.` : `Heures de ${CITY}, là où tu es (${DIFF > 0 ? '+' : '−'}${Math.abs(DIFF)} h à Paris).`;
     form.addEventListener('submit', (ev) => {
@@ -338,7 +379,7 @@
     o.className = 'cf-overlay';
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'cf-title');
     const price = learn
-      ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>${PLACES.reserved} places sur ${PLACES.total} déjà réservées · réglé après l’appel, si ta candidature est acceptée</em></div>`
+      ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>Réglé après l’appel, si ta candidature est acceptée</em></div>`
       : `<div class="cfx-price"><div><span>à partir de</span><b>500 €</b><span>sur devis</span></div><em>Selon la complexité. Les frais de fonctionnement (hébergement, numéro WhatsApp, IA) sont détaillés au devis.</em></div>`;
     const intro = learn
       ? 'On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.'
@@ -351,7 +392,7 @@
         <div class="cfx-body">
           <div class="cfx-head">
             <span class="cfx-art"><img src="./img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
-            <div><span class="cfx-k" id="cf-title">${learn ? 'Parcours 1 · Apprendre' : 'Parcours 2 · Clé en main'}</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
+            <div><span class="cfx-k" id="cf-title">${learn ? 'Créer mes agents' : 'Clé en main'}</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
           </div>
           ${price}
           <p class="cfx-s">${intro}</p>

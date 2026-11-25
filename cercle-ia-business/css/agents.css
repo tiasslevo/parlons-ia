@@ -474,3 +474,69 @@ html.intro-on .metier-ill, html.intro-run .metier-ill { visibility: hidden; }
   .pathpick span { padding: 12px 14px; }
   .chips.tools b { font-size: 13.5px; padding: 8px 12px; }
 }
+
+/* ---------- v6 : un seul parcours affiché à la fois ---------- */
+body[data-path="apprendre"] .only-i, body[data-path="installer"] .only-a { display: none !important; }
+.swap-in { animation: swap-in .45s var(--ease) both; }
+@keyframes swap-in { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } }
+
+/* interrupteur pilule */
+.pswitch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: auto; padding: 4px; border-radius: 999px; background: rgba(245,245,247,.92); border: 1px solid var(--line); box-shadow: inset 0 1px 2px rgba(11,11,15,.04); }
+.pswitch button { position: relative; z-index: 1; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--ink2); white-space: nowrap; transition: color .3s; }
+.pswitch button[aria-checked="true"] { color: var(--ink); }
+.pswitch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pswitch-ind { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 6px 16px -10px rgba(29,107,255,.6); transition: transform .45s var(--ease), width .45s var(--ease); }
+.hero6 .pswitch { margin: 6px auto 22px; }
+.hero6 .hero-title { max-width: 900px; margin-bottom: 26px; }
+.hero6 .hero-sub { min-height: 3em; }
+.hero6 { padding-bottom: 50px; }
+/* interrupteur du menu : visible une fois celui du hero dépassé */
+.pswitch-nav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.pswitch-nav button { padding: 7px 13px; font-size: 13.5px; }
+body.past-switch .pswitch-nav { opacity: 1; visibility: visible; }
+
+/* frise : le trait passe derrière les pastilles */
+.road::before, .road::after { z-index: 0; }
+.road li { z-index: 1; }
+.road .rd-dot { z-index: 2; }
+.road-i .rd-dot { background: #7c4dff; border-color: #7c4dff; box-shadow: 0 8px 18px -8px rgba(124,77,255,.8); }
+
+.path6 .path-art { background: var(--accent-soft); }
+body[data-path="installer"] .path6 .path-art { background: #f1ecff; }
+.path6 .path-txt h2 { margin-top: 0; }
+.path-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.path-tags span { font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid #e3dcfb; color: #5b3bc4; }
+.agents5 .agc p { margin-bottom: 0; }
+
+.deal6 { max-width: 560px; margin: 0 auto; text-align: center; background: #fff; border: 2px solid var(--accent); border-radius: 28px; padding: 30px 28px; box-shadow: 0 30px 70px -46px rgba(20,20,60,.45); }
+body[data-path="installer"] .deal6 { border-color: #b9a4ff; }
+.deal6 .pl-k { margin: 0 auto; display: inline-block; }
+body[data-path="installer"] .deal6 .pl-k { color: #6a3fe0; background: #f1ecff; }
+.deal6 .pl-p { margin: 14px 0 16px; }
+.deal6 .places { max-width: 360px; margin: 0 auto 14px; }
+.deal6-n { color: var(--ink2); font-size: 15px; line-height: 1.5; max-width: 420px; margin: 0 auto 20px; }
+.deal6 .btn { min-width: 220px; }
+.recap6 { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: var(--accent-soft); color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
+.recap6 b { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .hero6 { padding-bottom: 30px; }
+  .hero6 .pswitch { order: 2; margin: 0 auto 18px; }
+  .hero6 .hero-title { order: 1; margin-bottom: 18px; }
+  .hero6 .hero-sub { order: 3; } .hero6 .hero-ctas { order: 4; } .hero6 .hero-art { order: 5; }
+  .pswitch button { padding: 9px 12px; font-size: 13.5px; }
+  /* menu mobile : l'interrupteur se place sous la barre */
+  .pswitch-nav { top: calc(100% + 8px); transform: translateX(-50%); background: rgba(255,255,255,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 24px -14px rgba(10,10,20,.35); }
+  .pswitch-nav button { padding: 6px 12px; font-size: 13px; }
+  .deal6 { padding: 24px 18px; }
+  .deal6 .btn { width: 100%; }
+}
+.sw-s { display: none; }
+@media (max-width: 600px) { .hero6 .sw-l { display: none; } .hero6 .sw-s { display: inline; } .hero6 .pswitch button { padding: 10px 16px; font-size: 14.5px; } }
+.road-i::after { background: #7c4dff; }
+@media (max-width: 860px) {
+  /* mobile : un trait entre chaque pastille, jamais au-delà de la dernière */
+  .road::before, .road::after { display: none; }
+  .road li:not(:last-child)::after { content: ""; position: absolute; z-index: 0; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--accent); }
+  .road-i li:not(:last-child)::after { background: #7c4dff; }
+}
