@@ -37,7 +37,7 @@ html.intro-on .metier-ill, html.intro-run .metier-ill { visibility: hidden; }
 .metier-ill { position: relative; width: min(440px, 82vw); aspect-ratio: 4/3; margin: 30px auto 0; }
 .metier-ill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1); }
 .metier-ill img.on { opacity: 1; transform: none; }
-.hero-dom { position: relative; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 860px; margin: 26px auto 0; }
+.hero-dom { position: relative; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1100px; margin: 26px auto 0; }
 .hero-dom a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); box-shadow: 0 6px 16px -12px rgba(20,20,60,.35); transition: transform .25s var(--spring), border-color .2s; }
 .hero-dom a:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 40%, #fff); }
 .hero-dom i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 55%, white), var(--c)); }
@@ -247,4 +247,71 @@ html.intro-on .metier-ill, html.intro-run .metier-ill { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .road::after { transform: none !important; }
   .chat.anim .msg { opacity: 1; transform: none; }
+}
+
+/* ---------- v4 : un agent par travail ---------- */
+.agents { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.agc { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(11,11,15,.04); transition: transform .3s var(--ease), box-shadow .3s; }
+.agc:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(20,20,60,.3); }
+.agc-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.agc-ic { width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 13%, #fff); }
+.agc-ic svg { width: 22px; height: 22px; fill: none; stroke: var(--c); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.agc h3 { font-size: 19px; letter-spacing: -.02em; }
+.agc p { color: var(--ink2); font-size: 15px; line-height: 1.45; margin-bottom: 14px; }
+.agc-t { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.agc-t span { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 9%, #fff); color: color-mix(in srgb, var(--c) 78%, #0b0b0f); }
+.agc-plus { border: 2px solid var(--accent); }
+.agc-flag { position: absolute; top: -12px; right: 18px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+.agc-you { border: 1.5px dashed #9cc4ff; background: #fbfcff; box-shadow: none; }
+
+.how { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.how-steps { list-style: none; display: grid; gap: 12px; }
+.how-steps li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+.how-steps i { font-style: normal; width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 600; }
+.how-steps b { display: block; font-size: 17px; letter-spacing: -.01em; }
+.how-steps span { display: block; color: var(--ink2); font-size: 15px; margin-top: 2px; }
+.agent-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 12px; box-shadow: 0 30px 70px -40px rgba(20,20,60,.45); max-width: 440px; width: 100%; justify-self: center; }
+.agent-card .vc-top .ag-av { width: 34px; }
+.ac-k { font-size: 12.5px; font-weight: 600; color: var(--ink3); margin: 4px 8px 8px; text-transform: none; }
+.ac-skills { list-style: none; display: grid; gap: 6px; background: var(--s1); border-radius: 16px; padding: 7px; }
+.ac-skills li { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 11px; padding: 10px 12px; font-size: 14px; font-weight: 500; }
+.ac-skills i { width: 20px; height: 20px; border-radius: 50%; flex: none; border: 1.6px dashed #c9c9d1; }
+.ac-skills li.done i, .ac-skills:not(.anim) li i { border: 0; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%; }
+.agent-card .ac-ask { display: block; width: fit-content; margin: 12px 4px 10px auto; background: var(--accent); color: #fff; border-bottom-right-radius: 5px; }
+.poster { position: relative; overflow: hidden; border-radius: 16px; padding: 22px 20px; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: radial-gradient(circle at 85% 15%, rgba(106,163,255,.65), transparent 45%), radial-gradient(circle at 10% 90%, rgba(185,164,255,.45), transparent 50%), #101a3a; }
+.poster em { font-style: normal; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+.poster b { font-size: 34px; letter-spacing: -.03em; line-height: 1.05; margin: 4px 0 6px; }
+.poster span { font-size: 13px; opacity: .85; }
+.agent-card.in .poster { animation: cell-pop .6s var(--spring) 1.2s both; }
+
+.jobs { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.job { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 8px 8px 18px; }
+.job-art { height: 150px; border-radius: 16px; background: var(--s1); display: grid; place-items: center; overflow: hidden; }
+.job-art img { max-height: 132px; max-width: 86%; }
+.job h3 { font-size: 19px; letter-spacing: -.02em; margin: 16px 12px 2px; }
+.job small { display: block; font-size: 13.5px; color: var(--ink2); margin: 0 12px 12px; }
+.job ul { list-style: none; display: grid; gap: 6px; margin: 0 10px; }
+.job li { position: relative; padding-left: 18px; font-size: 14.5px; font-weight: 500; }
+.job li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+.meet { display: flex; align-items: center; gap: 0; padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: 0 10px 24px -14px rgba(20,20,60,.4); }
+.meet-av { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; flex: none; }
+.meet-av + .meet-av { margin-left: -10px; }
+.meet-av img { width: 100%; height: 100%; object-fit: cover; }
+.meet div { margin-left: 10px; }
+.meet b { display: block; font-size: 13.5px; }
+.meet em { font-style: normal; font-size: 12.5px; color: var(--accent); font-weight: 600; }
+
+@media (max-width: 1060px) { .agents { grid-template-columns: repeat(2, 1fr); } .jobs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .agents { grid-template-columns: 1fr; max-width: 520px; gap: 12px; }
+  .agc { padding: 16px; } .agc h3 { font-size: 18px; } .agc p { font-size: 14.5px; margin-bottom: 12px; }
+  .agc-ic { width: 40px; height: 40px; }
+  .how { grid-template-columns: 1fr; gap: 22px; max-width: 520px; }
+  .jobs { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .job-art { height: 100px; } .job-art img { max-height: 88px; }
+  .job h3 { font-size: 16.5px; margin: 12px 8px 2px; } .job small { font-size: 12.5px; margin: 0 8px 10px; }
+  .job ul { margin: 0 6px; } .job li { font-size: 13px; padding-left: 14px; } .job li::before { left: 1px; width: 6px; height: 6px; }
+  .meet { padding: 6px; } .meet div { display: none; } .meet-av { width: 30px; height: 30px; }
+  .poster b { font-size: 28px; }
 }

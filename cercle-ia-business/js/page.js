@@ -112,7 +112,7 @@
 
   /* ---------- composer ---------- */
   const typed = $('.c-typed');
-  const prompts = ['Réponds aux questions de mes clients', 'Crée l’affiche de ma promo du mois', 'Transforme mes notes en présentation', 'Monte ma vidéo avec des sous-titres', 'Prépare mes posts de la semaine', 'Relance les devis restés sans réponse'];
+  const prompts = ['Fais l’affiche de ma promo du mois', 'Anime la présentation de ma nouvelle offre', 'Monte ma vidéo avec des sous-titres', 'Transforme mes notes en présentation client', 'Prépare le devis pour ce client', 'Fais ma veille de la semaine', 'Écris mes posts de la semaine', 'Réponds aux questions de mes clients'];
   async function typeLoop() {
     let i = 0;
     for (;;) {
@@ -237,7 +237,7 @@
       const v = (n) => (form[n] && form[n].value ? form[n].value.trim() : '');
       const cercle = form.intent.value === 'cercle';
       if (['nom', 'profil', 'activite', 'premier', 'tache'].some((n) => !v(n))) {
-        err.textContent = 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux automatiser en premier et ce qui te prend du temps.';
+        err.textContent = 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux déléguer en premier et ce qui te prend du temps.';
         return;
       }
       if (cercle && !v('temps')) {
@@ -267,7 +267,7 @@
         `Profil : ${v('profil')}`,
         `Activité / rôle : ${v('activite')}`,
         v('equipe') ? `Équipe : ${v('equipe')}` : null,
-        `À automatiser en premier : ${v('premier')}`,
+        `À déléguer en premier : ${v('premier')}`,
         `Ce qui me prend le plus de temps : ${v('tache')}`,
         cercle ? `Temps possible chaque semaine : ${v('temps')}` : null,
         cercle && v('invest') ? `Déjà investi dans un outil, une formation ou un prestataire : ${v('invest')}` : null,
@@ -285,7 +285,7 @@
       const toSheet = () => {
         if (!SHEET_URL) return;
         const extra = [
-          `À automatiser en premier : ${v('premier')}`,
+          `À déléguer en premier : ${v('premier')}`,
           cercle ? `Temps/semaine : ${v('temps')}` : '',
           cercle ? `Confirme pouvoir investir 500 € : ${form.budget.checked ? 'oui' : 'non'}` : '',
           cercle ? `Offre : ${OFFRE}` : 'Offre : entreprise sur devis',
@@ -318,12 +318,12 @@
         <span class="cf-k" id="cf-title">Récapitulatif</span>
         <p class="cf-t">Avant d’envoyer ta candidature</p>
         <div class="cf-price"><b>500 €</b><span>pour 2 mois</span></div>
-        <p class="cf-s">Tu règles après ton appel avec Boris ou Kévin, si ta candidature est acceptée. Ensuite, tes 2 mois d’accompagnement commencent.</p>
+        <p class="cf-s">On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent. Tu règles après ton appel avec Boris ou Kévin, si ta candidature est acceptée.</p>
         <ul class="cf-r">
-          <li><svg><use href="#check"/></svg>Créer tes agents IA, un par besoin</li>
-          <li><svg><use href="#check"/></svg>Tes contenus, visuels et documents avec l’IA</li>
-          <li><svg><use href="#check"/></svg>Des retours réguliers et le groupe au quotidien</li>
-          <li><svg><use href="#check"/></svg>Accès illimité à toutes les formations et ressources Parlons IA</li>
+          <li><svg><use href="#check"/></svg>Créer tes agents IA, un par travail à déléguer</li>
+          <li><svg><use href="#check"/></svg>Un point individuel de 30 min chaque semaine</li>
+          <li><svg><use href="#check"/></svg>Des retours sur ton travail et le groupe</li>
+          <li><svg><use href="#check"/></svg>Accès illimité aux formations et ressources Parlons IA</li>
         </ul>
         <p class="cf-wait" aria-live="polite"></p>
         <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
