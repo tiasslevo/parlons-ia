@@ -1,4 +1,7 @@
 (() => {
+  /* ---------- PLACES : modifier ici le compteur (« 3 places sur 5 déjà réservées ») ---------- */
+  const PLACES = { total: 5, reserved: 3 };
+
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -207,16 +210,25 @@
   const DIFF = offsetOf('Europe/Paris') - offsetOf(TZ);
   const CITY = TZ.split('/').pop().replace(/_/g, ' ');
   const toParis = (txt) => (DIFF === 0 ? txt : txt.replace(/(\d{1,2}) h/g, (m, h) => `${(+h + DIFF + 24) % 24} h`));
-  const OFFRE = '500 € · 2 mois';
   const WAIT_S = 10; // secondes de lecture avant de pouvoir confirmer
+  const PATHS = {
+    apprendre: { label: 'Cercle – apprendre', offre: '500 € · accompagnement de 2 mois' },
+    installer: { label: 'Cercle – mise en place', offre: 'Mise en place à partir de 500 €, sur devis' },
+  };
+  /* ---------- compteur de places (réglé par PLACES en haut du fichier) ---------- */
+  $$('[data-places-text]').forEach((el) => (el.textContent = `${PLACES.reserved} places sur ${PLACES.total} déjà réservées`));
+  $$('[data-places] .places-bar i').forEach((el) => (el.style.width = `${Math.round((PLACES.reserved / PLACES.total) * 100)}%`));
+
   const form = $('#form');
   if (form) {
-    const err = $('.form-error', form), seg = $('.seg-form', form);
+    const err = $('.form-error', form);
+    const path = () => (form.intent.value === 'installer' ? 'installer' : 'apprendre');
     const sync = () => {
-      const cercle = form.intent.value === 'cercle';
-      $$('.cercle-only').forEach((el) => (el.style.display = cercle ? '' : 'none'));
-      $$('.decouverte-only').forEach((el) => (el.style.display = cercle ? 'none' : ''));
-      placeInd(seg);
+      const p = path();
+      $$('.path-apprendre', form).forEach((el) => (el.style.display = p === 'apprendre' ? '' : 'none'));
+      $$('.path-installer', form).forEach((el) => (el.style.display = p === 'installer' ? '' : 'none'));
+      $('#tache').placeholder = p === 'apprendre' ? 'Ex. : faire mes affiches, préparer les devis, répondre aux clients…' : 'Ex. : répondre aux questions des clients sur WhatsApp et prendre les rendez-vous…';
+      err.textContent = '';
     };
     const setIntent = (val) => {
       const r = $(`input[name="intent"][value="${val}"]`, form);
@@ -224,7 +236,6 @@
     };
     $$('input[name="intent"]', form).forEach((r) => r.addEventListener('change', sync));
     $$('[data-intent]').forEach((a) => a.addEventListener('click', () => setIntent(a.dataset.intent)));
-    $$('[data-set-intent]', form).forEach((b) => b.addEventListener('click', () => setIntent(b.dataset.setIntent)));
     $$('select', form).forEach((s) => {
       const paint = () => (s.style.color = s.value ? '' : 'var(--ink3)');
       s.addEventListener('change', paint); paint();
@@ -235,33 +246,26 @@
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const v = (n) => (form[n] && form[n].value ? form[n].value.trim() : '');
-      const cercle = form.intent.value === 'cercle';
-      if (['nom', 'profil', 'activite', 'premier', 'tache'].some((n) => !v(n))) {
-        err.textContent = 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux déléguer en premier et ce qui te prend du temps.';
-        return;
-      }
-      if (cercle && !v('temps')) {
-        err.textContent = 'Dis-nous combien de temps tu peux y consacrer chaque semaine.';
-        return;
-      }
+      const p = path(), learn = p === 'apprendre';
       const picked = (n) => $$(`input[name="${n}"]:checked`, form).map((i) => i.value);
+      const need = learn ? ['nom', 'profil', 'activite', 'premier', 'temps', 'tache'] : ['nom', 'activite', 'agent', 'volume', 'delai', 'tache'];
+      if (need.some((n) => !v(n))) {
+        err.textContent = learn
+          ? 'Merci de remplir ton nom, ton profil, ton activité, ce que tu veux déléguer en premier, ton temps par semaine et ce qui te prend du temps.'
+          : 'Merci de remplir ton nom, ton activité, l’agent voulu, le volume, le délai et la tâche à confier.';
+        return;
+      }
+      const outils = picked('outils');
+      if (!learn && !outils.length) { err.textContent = 'Coche au moins un de tes outils actuels.'; return; }
       const sem = picked('semaine'), we = picked('weekend');
-      if (!sem.length && !we.length) {
-        err.textContent = 'Coche au moins un créneau pour qu’on puisse t’appeler.';
-        return;
-      }
-      if (cercle && !form.budget.checked) {
-        err.textContent = 'Le Cercle coûte 500 € pour 2 mois : coche la case pour confirmer que tu peux investir cette somme dès ton acceptation.';
-        return;
-      }
-      if (cercle && !form.engage.checked) {
-        err.textContent = 'Pour rejoindre le Cercle, coche l’engagement à avancer chaque semaine.';
-        return;
-      }
+      if (!sem.length && !we.length) { err.textContent = 'Coche au moins un créneau pour qu’on puisse t’appeler.'; return; }
+      if (learn && !form.budget.checked) { err.textContent = 'L’accompagnement coûte 500 € : coche la case pour confirmer que tu peux investir cette somme dès ton acceptation.'; return; }
+      if (learn && !form.engage.checked) { err.textContent = 'Coche l’engagement à avancer chaque semaine.'; return; }
+      if (!learn && !form.budgetInstall.checked) { err.textContent = 'Une mise en place commence à 500 € : coche la case pour confirmer ce budget.'; return; }
       err.textContent = '';
       const to = form.to.value;
-      const lines = [
-        `Bonjour ${NAMES[to]}, ${cercle ? 'je souhaite rejoindre le Cercle IA Business (500 € · 2 mois).' : 'je souhaite en parler pour mon entreprise (accompagnement sur mesure).'}`,
+      const lines = (learn ? [
+        `Bonjour ${NAMES[to]}, je souhaite rejoindre le Cercle IA Business pour apprendre à créer mes agents IA (accompagnement de 2 mois).`,
         '',
         `Nom : ${v('nom')}`,
         `Profil : ${v('profil')}`,
@@ -269,64 +273,89 @@
         v('equipe') ? `Équipe : ${v('equipe')}` : null,
         `À déléguer en premier : ${v('premier')}`,
         `Ce qui me prend le plus de temps : ${v('tache')}`,
-        cercle ? `Temps possible chaque semaine : ${v('temps')}` : null,
-        cercle && v('invest') ? `Déjà investi dans un outil, une formation ou un prestataire : ${v('invest')}` : null,
-        cercle ? 'Je confirme pouvoir investir 500 € dès mon acceptation.' : null,
-        cercle ? 'Je m’engage à avancer chaque semaine et à partager où j’en suis.' : null,
+        `Temps possible chaque semaine : ${v('temps')}`,
+        v('invest') ? `Déjà investi dans un outil, une formation ou un prestataire : ${v('invest')}` : null,
+        'Je confirme pouvoir investir 500 € dès mon acceptation.',
+        'Je m’engage à avancer chaque semaine et à partager où j’en suis.',
+      ] : [
+        `Bonjour ${NAMES[to]}, je souhaite que vous mettiez en place un agent IA pour moi (clé en main).`,
+        '',
+        `Nom : ${v('nom')}`,
+        `Activité / rôle : ${v('activite')}`,
+        v('equipe') ? `Équipe : ${v('equipe')}` : null,
+        `Agent voulu : ${v('agent')}`,
+        `Tâche : ${v('tache')}`,
+        `Mes outils : ${outils.join(', ')}`,
+        `Volume : ${v('volume')}`,
+        `Délai souhaité : ${v('delai')}`,
+        'Je confirme un budget à partir de 500 € pour la mise en place.',
+      ]).concat([
         '',
         `Disponible pour un appel (heure de ${CITY}) :`,
         sem.length ? `• En semaine : ${sem.join(', ')}` : null,
         we.length ? `• Le week-end : ${we.join(', ')}` : null,
         v('precision') ? `• Précision : ${v('precision')}` : null,
-      ].filter((l) => l !== null);
-      // la ligne part dans le Sheet seulement quand WhatsApp s'ouvre (récapitulatif confirmé pour le Cercle).
-      // L'Apps Script actuel ne lit que les anciennes clés : les nouvelles réponses partent sous leurs
-      // propres clés ET sont recopiées dans « tache » (colonne « Ce qui prend du temps ») pour être visibles.
+        '',
+        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai bien noté : à partir de 500 €, sur devis, avec des frais de fonctionnement à prévoir.',
+      ]).filter((l) => l !== null);
+      // Le Sheet ne lit que les anciennes clés : les réponses propres au parcours partent sous leurs clés
+      // ET sont recopiées dans « tache » (colonne « Ce qui prend du temps »).
       const toSheet = () => {
         if (!SHEET_URL) return;
-        const extra = [
+        const extra = (learn ? [
+          `Parcours : apprendre`,
           `À déléguer en premier : ${v('premier')}`,
-          cercle ? `Temps/semaine : ${v('temps')}` : '',
-          cercle ? `Confirme pouvoir investir 500 € : ${form.budget.checked ? 'oui' : 'non'}` : '',
-          cercle ? `Offre : ${OFFRE}` : 'Offre : entreprise sur devis',
-        ].filter(Boolean).join(' · ');
-        const data = { nom: v('nom'), profil: v('profil'), activite: v('activite'), equipe: v('equipe'), invest: v('invest'),
+          `Temps/semaine : ${v('temps')}`,
+          `Confirme pouvoir investir 500 € : ${form.budget.checked ? 'oui' : 'non'}`,
+        ] : [
+          `Parcours : mise en place`,
+          `Agent : ${v('agent')}`,
+          `Outils : ${outils.join(', ')}`,
+          `Volume : ${v('volume')}`,
+          `Délai : ${v('delai')}`,
+          `Confirme budget à partir de 500 € : ${form.budgetInstall.checked ? 'oui' : 'non'}`,
+        ]).join(' · ');
+        const data = { nom: v('nom'), profil: learn ? v('profil') : '', activite: v('activite'), equipe: v('equipe'), invest: learn ? v('invest') : '',
           tache: `${v('tache')}\n— ${extra}`,
           semaine: sem.join(', '), weekend: we.join(', '), precision: v('precision'), fuseau: TZ,
           heureParis: [sem.length ? 'Semaine : ' + toParis(sem.join(', ')) : '', we.length ? 'Week-end : ' + toParis(we.join(', ')) : ''].filter(Boolean).join(' · '),
-          to: NAMES[to], intention: cercle ? `Cercle ${OFFRE}` : 'Entreprise (sur devis)',
+          to: NAMES[to], intention: PATHS[p].label,
           // nouvelles clés (à lire dans l'Apps Script quand il sera mis à jour)
-          tacheSeule: v('tache'), premier: v('premier'), temps: cercle ? v('temps') : '', budget500: cercle ? (form.budget.checked ? 'oui' : 'non') : '',
-          engage: cercle ? (form.engage.checked ? 'oui' : 'non') : '', offre: cercle ? OFFRE : 'Entreprise sur devis' };
+          parcours: p, offre: PATHS[p].offre, tacheSeule: v('tache'),
+          premier: learn ? v('premier') : '', temps: learn ? v('temps') : '', budget500: learn ? (form.budget.checked ? 'oui' : 'non') : '', engage: learn ? (form.engage.checked ? 'oui' : 'non') : '',
+          agent: learn ? '' : v('agent'), outils: learn ? '' : outils.join(', '), volume: learn ? '' : v('volume'), delai: learn ? '' : v('delai'),
+          budgetMiseEnPlace: learn ? '' : (form.budgetInstall.checked ? 'oui' : 'non') };
         try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }); } catch (e) {}
       };
       const send = () => { toSheet(); window.open(`https://wa.me/${NUMBERS[to]}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener'); };
-      if (!cercle) { send(); return; }
-      // Rejoindre le Cercle : récapitulatif à lire avant d'ouvrir WhatsApp
-      lines.push('', 'J’ai bien noté : 500 € pour 2 mois.');
-      confirmPrice(send);
+      confirmPrice(p, send);
     });
   }
-  function confirmPrice(onOk) {
+  function confirmPrice(p, onOk) {
     const old = document.querySelector('.cf-overlay'); if (old) old.remove();
+    const learn = p === 'apprendre';
     const o = document.createElement('div');
     o.className = 'cf-overlay';
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'cf-title');
+    const price = learn
+      ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>${PLACES.reserved} places sur ${PLACES.total} déjà réservées · réglé après l’appel, si ta candidature est acceptée</em></div>`
+      : `<div class="cfx-price"><div><span>à partir de</span><b>500 €</b><span>sur devis</span></div><em>Selon la complexité. Les frais de fonctionnement (hébergement, numéro WhatsApp, IA) sont détaillés au devis.</em></div>`;
+    const intro = learn
+      ? 'On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.'
+      : 'On construit ton agent et on l’installe dans tes outils, clé en main.';
+    const items = learn
+      ? ['Créer tes agents IA, un par travail à déléguer', 'Un point individuel de 30 min chaque semaine', 'Des retours sur ton travail et le groupe', 'Accès illimité aux formations et ressources Parlons IA']
+      : ['Un appel détaillé sur ton besoin', 'Un devis clair, selon la complexité', 'Ton agent construit et installé dans tes outils', 'La prise en main, puis un suivi des premiers jours'];
     o.innerHTML = `
       <div class="cf-card cfx">
         <div class="cfx-body">
           <div class="cfx-head">
-            <span class="cfx-art"><img src="./img/e-candidature.webp" alt=""></span>
-            <div><span class="cfx-k" id="cf-title">Récapitulatif</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
+            <span class="cfx-art"><img src="./img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
+            <div><span class="cfx-k" id="cf-title">${learn ? 'Parcours 1 · Apprendre' : 'Parcours 2 · Clé en main'}</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
           </div>
-          <div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>Réglé après l’appel, si ta candidature est acceptée</em></div>
-          <p class="cfx-s">On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.</p>
-          <ul class="cfx-r">
-            <li><svg><use href="#check"/></svg>Créer tes agents IA, un par travail à déléguer</li>
-            <li><svg><use href="#check"/></svg>Un point individuel de 30 min chaque semaine</li>
-            <li><svg><use href="#check"/></svg>Des retours sur ton travail et le groupe</li>
-            <li><svg><use href="#check"/></svg>Accès illimité aux formations et ressources Parlons IA</li>
-          </ul>
+          ${price}
+          <p class="cfx-s">${intro}</p>
+          <ul class="cfx-r">${items.map((t) => `<li><svg><use href="#check"/></svg>${t}</li>`).join('')}</ul>
         </div>
         <div class="cfx-foot">
           <p class="cf-wait" aria-live="polite"></p>
