@@ -323,7 +323,7 @@
           <li><svg><use href="#check"/></svg>Créer tes agents IA, un par besoin</li>
           <li><svg><use href="#check"/></svg>Tes contenus, visuels et documents avec l’IA</li>
           <li><svg><use href="#check"/></svg>Des retours réguliers et le groupe au quotidien</li>
-          <li><svg><use href="#check"/></svg>Toutes les formations et ressources Parlons IA</li>
+          <li><svg><use href="#check"/></svg>Accès illimité à toutes les formations et ressources Parlons IA</li>
         </ul>
         <p class="cf-wait" aria-live="polite"></p>
         <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
