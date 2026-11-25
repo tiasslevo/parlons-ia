@@ -36,7 +36,7 @@
   /* ---------- hero : mot qui bascule lettre à lettre ---------- */
   const fw = $('.flip-word');
   if (fw && !reduce) {
-    const words = ['ton restaurant', 'ta boutique', 'ton cabinet', 'ton entreprise', 'ton équipe', 'ton agence'];
+    const words = ['ton restaurant', 'ta boutique', 'ton cabinet', 'ton agence', 'ton entreprise', 'ton activité'];
     const set = (w, cls) => {
       fw.textContent = '';
       [...w].forEach((c, i) => {
@@ -112,7 +112,7 @@
 
   /* ---------- composer ---------- */
   const typed = $('.c-typed');
-  const prompts = ['Réponds aux avis Google de mon restaurant', 'Relance les devis restés sans réponse', 'Prépare mes posts de la semaine', 'Résume la réunion de ce matin', 'Trie mes mails clients par urgence'];
+  const prompts = ['Réponds aux questions de mes clients', 'Crée l’affiche de ma promo du mois', 'Transforme mes notes en présentation', 'Monte ma vidéo avec des sous-titres', 'Prépare mes posts de la semaine', 'Relance les devis restés sans réponse'];
   async function typeLoop() {
     let i = 0;
     for (;;) {

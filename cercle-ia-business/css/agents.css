@@ -32,6 +32,41 @@
 .todo li.done i { animation: pop2 .35s var(--spring); }
 .ag-biz .todo { min-height: 236px; align-content: start; }
 
+/* hero : métiers qui changent + domaines */
+html.intro-on .metier-ill, html.intro-run .metier-ill { visibility: hidden; }
+.metier-ill { position: relative; width: min(440px, 82vw); aspect-ratio: 4/3; margin: 30px auto 0; }
+.metier-ill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: translateY(14px) scale(.96); transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1); }
+.metier-ill img.on { opacity: 1; transform: none; }
+.hero-dom { position: relative; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 860px; margin: 26px auto 0; }
+.hero-dom a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); box-shadow: 0 6px 16px -12px rgba(20,20,60,.35); transition: transform .25s var(--spring), border-color .2s; }
+.hero-dom a:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 40%, #fff); }
+.hero-dom i { width: 18px; height: 18px; border-radius: 6px; background: linear-gradient(150deg, color-mix(in srgb, var(--c) 55%, white), var(--c)); }
+.hero-note { margin-top: 16px; color: var(--ink2); }
+.sc { scroll-margin-top: 100px; }
+.vis-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 4px 2px; }
+.vis-tags span { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--s1); color: var(--ink2); }
+.vis-tags .you { background: var(--accent-soft); color: var(--accent); border: 1px dashed #9cc4ff; }
+.plan-wk { list-style: none; display: grid; gap: 7px; background: var(--s1); border-radius: 16px; padding: 8px; }
+.plan-wk li { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 11px; padding: 11px 12px; font-size: 14px; font-weight: 500; }
+.plan-wk em { font-style: normal; width: 38px; flex: none; font-size: 12.5px; font-weight: 600; color: #0a8f7b; }
+.plan-wk span { flex: 1; }
+.plan-wk i { width: 20px; height: 20px; border-radius: 50%; flex: none; border: 1.6px dashed #c9c9d1; }
+.plan-wk li.done i, .plan-wk:not(.anim) li i { border: 0; background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%; }
+.lib { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 84%; }
+.lib span { font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 9px; background: #fff; color: var(--c); box-shadow: 0 1px 2px rgba(0,0,0,.05); border-left: 3px solid var(--c); }
+.lib b { width: 100%; text-align: center; margin-top: 6px; font-size: 13px; color: var(--accent); }
+@media (max-width: 860px) {
+  .hero { display: flex; flex-direction: column; padding-top: 150px; }
+  .fl:nth-child(1), .fl:nth-child(2) { top: 82px; }
+  .hero-title { order: 1; } .metier-ill { order: 2; width: min(250px, 64vw); margin: 4px auto 2px; }
+  .hero-sub { order: 3; } .hero-dom { order: 4; gap: 6px; margin-top: 18px; } .hero-ctas { order: 5; } .hero-note { order: 6; }
+  .hero-dom a { font-size: 13.5px; padding: 6px 11px 6px 8px; } .hero-dom i { width: 14px; height: 14px; border-radius: 5px; }
+  .hero .aurora, .hero .floaters { order: 0; }
+  .hero-title br { display: none; }
+  .hero-ctas { width: 100%; max-width: 340px; }
+  .lib { width: 92%; gap: 3px; } .lib span { font-size: 10px; padding: 3px 5px; } .lib b { display: none; }
+}
+
 /* d'autres agents : liste ouverte */
 .more-agents { position: relative; max-width: 900px; margin: 18px auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
 .more-agents span { font-size: 14px; font-weight: 600; padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink2); }
@@ -170,8 +205,6 @@
   .incl3 { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 860px) {
-  .hero { padding-top: 164px; padding-bottom: 40px; }
-  .fl:nth-child(1), .fl:nth-child(2) { top: 92px; }
   .hero-k { font-size: 12.5px; margin-bottom: 18px; }
   .hero-price { gap: 9px; padding: 9px 14px; font-size: 14px; }
   .hero-price b { font-size: 20px; }
