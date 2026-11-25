@@ -313,21 +313,26 @@
     o.className = 'cf-overlay';
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'cf-title');
     o.innerHTML = `
-      <div class="cf-card">
-        <div class="cf-art"><img src="./img/e-candidature.webp" alt=""></div>
-        <span class="cf-k" id="cf-title">Récapitulatif</span>
-        <p class="cf-t">Avant d’envoyer ta candidature</p>
-        <div class="cf-price"><b>500 €</b><span>pour 2 mois</span></div>
-        <p class="cf-s">On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent. Tu règles après ton appel avec Boris ou Kévin, si ta candidature est acceptée.</p>
-        <ul class="cf-r">
-          <li><svg><use href="#check"/></svg>Créer tes agents IA, un par travail à déléguer</li>
-          <li><svg><use href="#check"/></svg>Un point individuel de 30 min chaque semaine</li>
-          <li><svg><use href="#check"/></svg>Des retours sur ton travail et le groupe</li>
-          <li><svg><use href="#check"/></svg>Accès illimité aux formations et ressources Parlons IA</li>
-        </ul>
-        <p class="cf-wait" aria-live="polite"></p>
-        <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
-        <button type="button" class="btn btn-ghost btn-wide cf-back" data-cf-back>Revenir</button>
+      <div class="cf-card cfx">
+        <div class="cfx-body">
+          <div class="cfx-head">
+            <span class="cfx-art"><img src="./img/e-candidature.webp" alt=""></span>
+            <div><span class="cfx-k" id="cf-title">Récapitulatif</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
+          </div>
+          <div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>Réglé après l’appel, si ta candidature est acceptée</em></div>
+          <p class="cfx-s">On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.</p>
+          <ul class="cfx-r">
+            <li><svg><use href="#check"/></svg>Créer tes agents IA, un par travail à déléguer</li>
+            <li><svg><use href="#check"/></svg>Un point individuel de 30 min chaque semaine</li>
+            <li><svg><use href="#check"/></svg>Des retours sur ton travail et le groupe</li>
+            <li><svg><use href="#check"/></svg>Accès illimité aux formations et ressources Parlons IA</li>
+          </ul>
+        </div>
+        <div class="cfx-foot">
+          <p class="cf-wait" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
+          <button type="button" class="btn btn-ghost btn-wide cfx-back" data-cf-back>Revenir</button>
+        </div>
       </div>`;
     document.body.appendChild(o);
     requestAnimationFrame(() => o.classList.add('on'));
