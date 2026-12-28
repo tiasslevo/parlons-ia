@@ -3,199 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ressources — Parlons IA</title>
-  <meta name="description" content="Les prompts, guides et skills de Parlons IA : affiches, photos, vidéos et skills Claude en français. Tout ce qu'on partage dans les vidéos, au même endroit.">
-  <meta name="theme-color" content="#0b100e">
+  <title>Ressources · Parlons IA</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://letsdiscuss-ai.com/ressources/">
+  <meta property="og:title" content="Les ressources de Parlons IA">
+  <meta property="og:description" content="Les prompts, guides et skills montrés dans les vidéos, au même endroit.">
+  <meta property="og:image" content="https://letsdiscuss-ai.com/accueil/f/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Les prompts, guides et skills montrés dans les vidéos de Parlons IA : affiches, portraits, logos, décisions et skills Claude en français.">
+  <meta name="theme-color" content="#ffffff">
   <script>document.documentElement.classList.add("js");</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', "sans-serif"],
-            serif: ['"Playfair Display"', "serif"]
-          }
-        }
-      }
-    };
-  </script>
+  <script src="../da.js?v=1"></script>
   <link rel="stylesheet" href="../styles.css">
-  <style>
-    .res-filter { border: 1px solid #e4e4e7; background: #fff; color: #3f3f46; font-size: .8rem; font-weight: 600; padding: .5rem 1rem; border-radius: 999px; transition: all .2s; }
-    .res-filter:hover { border-color: #a7f3d0; }
-    .res-filter.is-active { background: #09090b; border-color: #09090b; color: #fff; }
-    .res-badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .68rem; font-weight: 700; letter-spacing: .02em; padding: .25rem .6rem; border-radius: 999px; }
-    .res-badge.free { background: #ecfdf5; color: #047857; }
-    .res-badge.full { background: #fef3c7; color: #92400e; }
-    .res-badge.soon { background: #f4f4f5; color: #52525b; }
-    .sk { aspect-ratio: 4 / 5; position: relative; display: flex; flex-direction: column; padding: 2.6rem 1.1rem 1.1rem; background: #F2EDE4; overflow: hidden; }
-    .sk .sk-name { margin-top: auto; font-family: "Playfair Display", serif; font-size: 1.45rem; line-height: 1.1; color: #18181b; }
-    .sk .sk-kind { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #047857; margin-bottom: .3rem; }
-    .sk .paper { background: #fff; border: 1px solid #e7e1d6; border-radius: .75rem; padding: .75rem; box-shadow: 0 8px 24px -14px rgba(0,0,0,.25); font-size: .72rem; line-height: 1.45; color: #3f3f46; }
-    .sk .strike { text-decoration: line-through; text-decoration-color: #e11d48; text-decoration-thickness: 2px; color: #a1a1aa; }
-    .sk .ok { background: #d1fae5; color: #065f46; border-radius: .25rem; padding: 0 .2rem; }
-    .sk .bubble { border-radius: .9rem; padding: .45rem .7rem; font-size: .7rem; line-height: 1.35; max-width: 85%; }
-    .sk .bubble.me { background: #fff; border: 1px solid #e7e1d6; align-self: flex-end; }
-    .sk .bubble.ai { background: #0b100e; color: #ecfdf5; align-self: flex-start; }
-    .sk .bar { height: .4rem; border-radius: 99px; background: #d4d4d8; margin-top: .3rem; }
-    .sk .chip { display: inline-flex; align-items: center; justify-content: center; width: 3.1rem; height: 3.8rem; border-radius: .5rem; font-size: .68rem; font-weight: 800; color: #fff; box-shadow: 0 8px 18px -10px rgba(0,0,0,.4); }
-    @media (max-width: 639px) {
-      .res-card .drop-tag { font-size: .58rem; letter-spacing: .08em; }
-      .res-card .res-badge { font-size: .56rem; padding: .18rem .45rem; }
-      .res-card .absolute.top-3 { top: .4rem; } .res-card .left-3 { left: .4rem; } .res-card .right-3 { right: .4rem; }
-      .sk { padding: 1.9rem .55rem .6rem; }
-      .sk .paper { padding: .45rem; font-size: .52rem; border-radius: .5rem; }
-      .sk .bubble { font-size: .5rem; padding: .3rem .45rem; }
-      .sk .bar { height: .25rem; margin-top: .2rem; }
-      .sk .chip { width: 2.1rem; height: 2.6rem; font-size: .5rem; }
-      .sk .sk-name { font-size: 1rem; } .sk .sk-kind { display: none; } .sk .pt-4 { padding-top: .5rem; } .sk .bar:nth-child(n+5) { display: none; }
-      .sk .text-\[10px\], .sk .\!text-\[10px\] { font-size: .45rem !important; }
-      .sk .text-base { font-size: .75rem; }
-    }
-    .res-group[hidden] { display: none; }
-  </style>
+  <link rel="stylesheet" href="./liste.css?v=1">
+  <link rel="stylesheet" href="../da.css?v=1">
 </head>
-<body class="min-h-screen flex flex-col antialiased">
-  <header class="site-header sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="header-inner flex h-16 items-center justify-between">
-        <a href="../parlons-ia/" class="flex items-center gap-2.5 group">
-          <span class="brand-mark h-8 w-8 text-lg">P</span>
-          <span class="text-sm font-semibold tracking-tight text-zinc-900 brand-word">Parlons <b>IA</b></span>
-        </a>
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="../parlons-ia/" class="nav-link">Accueil</a>
-          <a href="./" class="nav-link text-zinc-900">Ressources</a>
-          <a href="../formation/" class="nav-link">Formation</a>
-        </nav>
-        <a data-channel-url target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-lg text-xs font-semibold px-4 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white transition">
-          Suivre la chaîne
-        </a>
-      </div>
-    </div>
-  </header>
+<body class="da min-h-screen flex flex-col antialiased">
+  <!-- entete -->
+  <header class="tete"><nav>
+    <a class="lg" href="../"><img src="../assets/brand/parlons-ia-icon.svg" alt=""><span>Parlons <b>IA</b></span></a>
+    <div class="nl"><a href="../ressources/" aria-current="page">Ressources</a><a class="ma" href="../#agents">Un agent pour toi</a><a class="ma" href="../#chaine">La chaîne</a></div>
+    <a class="bt" href="../cercle-ia-business/">Le Cercle</a>
+  </nav></header>
+  <!-- /entete -->
 
   <main class="flex-grow">
-    <section class="section-compact section-wash">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <span class="kicker">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
-          Ressources
-        </span>
-        <h1 class="display-section text-zinc-900 mt-3 max-w-2xl">Tout ce qu'on partage dans les vidéos</h1>
-        <p class="lead mt-4 max-w-2xl">Les prompts, les guides et les skills, au même endroit. Tu choisis une ressource, tu suis la page, tu obtiens le résultat.</p>
-
-        <div class="flex flex-wrap gap-2 mt-8" role="tablist" aria-label="Filtrer les ressources">
-          <button class="res-filter is-active" data-filter="all">Tout</button>
-          <button class="res-filter" data-filter="business">Business</button>
-          <button class="res-filter" data-filter="images">Images et affiches</button>
-          <button class="res-filter" data-filter="video">Vidéo</button>
-          <button class="res-filter" data-filter="skills">Skills</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 mt-5 text-xs text-zinc-500">
-          <span class="res-badge free">Gratuit</span> tout est sur la page
-          <span class="res-badge full ml-2">Gratuit + pack</span> la méthode est gratuite, le pack complet se débloque
-        </div>
+    <section class="section-compact">
+      <div class="mx-auto max-w-4xl px-4 text-center">
+        <h1 class="editorial-title">Tout ce qu’on montre <em>dans les vidéos.</em></h1>
+        <p class="mt-4">Tu ouvres la page, tu copies, tu obtiens ton résultat. Tout est gratuit, sauf les quatre packs.</p>
+        <div class="rf"><button type="button" data-vers="images">Tes images</button><button type="button" data-vers="decisions">Tes décisions</button><button type="button" data-vers="packs">Les packs</button><button type="button" data-vers="claude">Ton Claude</button></div>
       </div>
     </section>
 
-    <section class="pb-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" id="res-root"></div>
-    </section>
+    <!-- Tout le contenu vient de liste.js : une ligne par ressource, la plus récente en premier -->
+    <div class="rs">
+      <a class="ve" data-vedette href="./manuel-avion/"></a>
+      <section id="images"><h2>Tes images</h2><p>Affiches, photos, portraits et logos, à partir de ce que tu as déjà.</p><div class="ri" data-liste="images"></div></section>
+      <section id="decisions"><h2>Tes décisions</h2><p>Pour trouver ce qui cloche avant de te lancer.</p><div class="rl" data-liste="decisions"></div></section>
+      <section id="packs"><h2>Les packs</h2><p>La méthode complète, le guide PDF et les messages à copier. Tu paies une seule fois.</p><div class="pk" data-liste="packs"></div></section>
+      <section id="claude"><h2>Ton Claude</h2><p>Des skills à installer une fois. Ensuite, il sait faire.</p><div class="rl" data-liste="claude"></div></section>
+    </div>
   </main>
 
-  <footer class="bg-zinc-950 text-zinc-400 pt-12 pb-8 border-t border-zinc-900 text-sm">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-900">
-        <a href="../parlons-ia/" class="flex items-center gap-2.5 group">
-          <span class="brand-mark h-7 w-7 text-sm !bg-white !text-zinc-950">P</span>
-          <span class="font-semibold text-white brand-word">Parlons <b>IA</b></span>
-        </a>
-        <nav class="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs">
-          <a href="../parlons-ia/" class="footer-link">Accueil</a>
-          <a href="./" class="footer-link">Ressources</a>
-          <a href="../formation/" class="footer-link">Formation</a>
-          <a data-channel-url target="_blank" rel="noopener" class="footer-link">La chaîne</a>
-          <a data-community-url target="_blank" rel="noopener" class="footer-link">La communauté</a>
-        </nav>
-      </div>
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-7 text-xs text-zinc-600">
-        <span>© <span data-year>2026</span> Parlons IA. Tous droits réservés.</span>
-        <span>Chaîne pour recevoir. Communauté pour échanger.</span>
-      </div>
-    </div>
-  </footer>
+  <!-- fin -->
+  <aside class="suite">
+    <div><h2>Reçois la prochaine ressource <em>dès sa sortie.</em></h2><p>La chaîne WhatsApp est gratuite. Un message par ressource, avec le lien.</p><a class="bt" href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">Suivre la chaîne</a></div>
+    <div class="su2"><h2>Et si un agent IA <em>s’en occupait&nbsp;?</em></h2><p>Au Cercle, on crée l’agent de ton activité. Ou on t’apprend à le créer.</p><a class="bt" href="../cercle-ia-business/">Voir le Cercle</a></div>
+  </aside>
+  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../ressources/">Ressources</a><a href="../cercle-ia-business/">Le Cercle</a><a href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
+  <!-- /fin -->
 
-  <script>
-    // Une entrée par ressource. access : "free" ou "full" (gratuit + version complète). soon : pas encore publiée.
-    const RESOURCES = [
-      { cat: "business", href: "manuel-avion/", skill: "1 ligne", kind: "ChatGPT · Claude", tag: "1 ligne · 2 min", title: "Écris comme un manuel d'avion", text: "Une ligne dans tes instructions, et ton IA répond court et clair.", access: "free" },
-      { cat: "images", href: "portraits-ia/", skill: "MeiGen + prompt", kind: "ChatGPT · images", tag: "2 prompts · 3 min", title: "Tes portraits de studio, sans studio", text: "Un prompt pris sur MeiGen, ta photo, et le petit prompt qui garde ton visage.", access: "free" },
-      { cat: "business", href: "decider-avec-ia/", skill: "Red Team + OODA", kind: "ChatGPT · Claude", tag: "2 prompts · 3 min", title: "Décider avec l'IA : Red Team, puis OODA", text: "Ton IA cherche la faille de ton projet, puis te donne le plan de la semaine.", access: "free" },
-      { cat: "images", href: "commandes-chatgpt-images/", skill: "301 commandes", kind: "ChatGPT · images", tag: "Liste + PDF · 2 min", title: "301 commandes ChatGPT pour tes images", text: "Tu importes ta photo, tu tapes la commande : packshot, affiche, mannequin, illustration.", access: "free" },
-      { cat: "images", href: "../articles/branding-chatgpt/", img: "../articles/branding-chatgpt/affiche-serum.jpg", tag: "Guide · 5 min", title: "Ton branding et tes affiches avec ChatGPT", text: "Ta charte graphique à partir de tes photos, puis des affiches à ta marque.", access: "full" },
-      { cat: "images", href: "../articles/logo-sans-cliches/", img: "../articles/logo-sans-cliches/situation-ori-pot.jpg", tag: "Skill + prompt · 4 min", title: "Des logos de pro sans les clichés de l'IA", text: "Le skill qui fait de vrais logos avec Claude, puis ton logo mis en situation.", access: "free" },
-      { cat: "images", href: "../articles/affiche-pinterest/", img: "../articles/affiche-pinterest/affiche-canard.jpg", tag: "Prompt · 4 min", title: "Ton affiche pro à partir de Pinterest", text: "Tu choisis une affiche qui te plaît, ChatGPT la refait avec tes infos et ton produit.", access: "free" },
-      { cat: "images", href: "../articles/photos-stylees/", img: "../articles/photos-stylees/resultat-foule.jpg", tag: "Prompt · 3 min", title: "Tes photos stylées sans studio", text: "Une photo Pinterest, ton selfie, et tu es dans la même scène.", access: "free" },
-      { cat: "images", href: "../articles/product-photo-prompt/", img: "../articles/product-photo-prompt/hero-after.jpg", tag: "Kit de prompts · 4 min", title: "Product Shoot : ta photo produit en visuel pub", text: "Une photo au téléphone devient un visuel de campagne, étiquette intacte.", access: "free" },
-      { cat: "images", href: "../articles/poster-prompt/", img: "../articles/poster-prompt/after-epices.jpg", tag: "Kit de prompts · 3 min", title: "Poster : des affiches propres et lisibles", text: "Un modèle à remplir pour des affiches qui tiennent la route.", access: "free" },
-      { cat: "video", href: "../articles/pub-motion-design-claude/", img: "../articles/pub-motion-design-claude/parlons-ia-poster.jpg", tag: "Skill · 5 min", title: "Skill Motion Design : un vrai film animé avec Claude", text: "Présente ton produit, ton app ou ton commerce avec une vidéo animée de studio.", access: "full" },
-      { cat: "video", href: "../articles/skill-montage/", img: "../articles/skill-montage/montage-poster.jpg", tag: "Skill · 5 min", title: "Tes vidéos face caméra montées par Claude", text: "Tu te filmes, Claude coupe, remplace ton décor, ajoute titres et illustrations.", access: "full" },
-      { cat: "video", href: "../articles/video-faceless/", img: "../articles/video-faceless/mot-de-passe-poster.jpg", tag: "Skill · 5 min", title: "Ta série faceless avec ton personnage", text: "Un personnage à toi qui explique ou fait la pub de ton business, monté par Claude.", access: "full" },
-      // en pause (retravail) : { cat: "video", href: "../articles/video-dessinee-claude/", img: "../articles/video-dessinee-claude/whatsapp-poster.jpg", tag: "Skill · 5 min", title: "Ta vidéo dessinée à la main avec Claude", text: "Une main dessine chaque idée au moment où la voix la dit, en grande fresque.", access: "full" },
-      { cat: "skills", href: "../skills/nuit/", skill: "Relecture du soir", kind: "Tâche planifiée", tag: "Guide · mémoire", title: "Faire apprendre Claude pendant que tu dors", text: "Chaque soir, Claude relit ta journée et te propose de nouvelles règles. Tu valides le matin.", access: "free" },
-      { cat: "skills", href: "../skills/no-slop-fr/", skill: "NoSlop FR", file: "no-slop-fr.skill", tag: "Skill · écriture", title: "Écrire sans les tics de l'IA", text: "Retire les tournures qui trahissent ChatGPT, sans changer le fond.", access: "free" },
-      { cat: "skills", href: "../skills/humanizer-fr/", skill: "Humanizer FR", file: "humanizer-fr.skill", tag: "Skill · écriture", title: "Des textes qui sonnent humains", text: "Claude réécrit tes textes comme une vraie personne.", access: "free" },
-      { cat: "skills", href: "../skills/caveman/", skill: "Caveman", file: "caveman.skill", tag: "Skill · quota", title: "Utiliser Claude plus longtemps", text: "Des réponses courtes qui consomment moins de ton quota.", access: "free" },
-      { cat: "skills", href: "../skills/apple-design/", skill: "Apple Design", file: "apple-design.skill", tag: "Skill · sites", title: "Des sites qui ne font plus « faits par IA »", text: "Les règles de design d'Apple dans Claude, et l'audit de ton site.", access: "free" },
-      { cat: "skills", href: "../skills/instagram-agent/", skill: "Instagram Agent", file: "GitHub", tag: "Skill · Instagram", title: "Claude gère ton compte Instagram", text: "13 skills pour tes idées, Reels, légendes, profil, planning, commentaires et DM.", access: "free" },
-      { cat: "skills", href: "../skills/conseil/", skill: "Conseil des 5", file: "conseil.skill", tag: "Skill · décisions", title: "Cinq conseillers qui challengent ton idée", text: "Ils se disputent, se relisent à l'aveugle, et un président tranche.", access: "free" },
-      { cat: "skills", href: "../skills/ambition/", skill: "Ambition", file: "ambition.skill", tag: "Skill · prompts", title: "Les 4 questions qui poussent Claude au niveau pro", text: "Fini « agis comme un expert » : Claude relit son travail comme un pro et le refait.", access: "free" },
-      { cat: "skills", href: "../skills/grill-me/", skill: "Grill Me", file: "grill-me.skill", tag: "Skill · projets", title: "Un vrai plan avant de lancer ton projet", text: "L'IA t'interroge une question à la fois, avec une réponse déjà proposée.", access: "free" },
-      { cat: "skills", href: "../skills/brainstorming-fr/", skill: "Brainstorming FR", file: "brainstorming-fr.skill", tag: "Skill · idées", title: "Challenger une idée avant de te lancer", text: "Claude te pose les bonnes questions avant d'écrire quoi que ce soit.", access: "free" },
-      { cat: "skills", href: "../skills/tailored-resume-generator/", skill: "Tailored Resume", file: "tailored-resume.skill", tag: "Skill · CV", title: "Un CV adapté à chaque offre", text: "Ton CV réécrit pour l'offre que tu vises.", access: "free" },
-      { cat: "skills", href: "../skills/frontend-design/", skill: "Frontend Design", file: "frontend-design.skill", tag: "Skill · sites", title: "Des sites qui n'ont pas l'air faits par IA", text: "Le skill d'Anthropic pour des pages plus soignées.", access: "free" },
-      { cat: "skills", href: "../skills/doc-coauthoring/", skill: "Doc Co-Authoring", file: "doc-coauthoring.skill", tag: "Skill · documents", title: "Écrire un document à deux avec Claude", text: "Propositions, comptes rendus, guides : Claude structure avec toi.", access: "free" },
-      { cat: "skills", href: "../skills/file-skills/", skill: "File Skills", file: "pdf · word · excel · pptx", tag: "Skill · fichiers", title: "Claude crée tes PDF, Word, Excel et PowerPoint", text: "Le pack pour que Claude te rende de vrais fichiers.", access: "free" }
-    ];
-    const SKILL_VIZ = {"1 ligne": "<div class=\"flex flex-col gap-1.5\"><div class=\"bubble me\">Comment relancer un client qui ne m'a pas payé ?</div><div class=\"bubble ai\">1. Rappel poli aujourd'hui.<br>2. Date limite : 7 jours.<br>3. Sans réponse, appelle.</div></div>", "MeiGen + prompt": "<div class=\"paper\"><div class=\"text-[10px] font-bold text-zinc-400 mb-1\">TA PHOTO +</div><div class=\"text-zinc-800 text-xs leading-snug\">Garde mon visage.</div><div class=\"text-zinc-500 text-[10px] leading-snug mt-1\">Prompt : <span class=\"ok\">prompt de MeiGen</span></div><div class=\"mt-2 inline-block text-[10px] font-bold text-emerald-700 border border-emerald-200 rounded-full px-2 py-0.5\">Copier</div></div>", "Red Team + OODA": "<div class=\"flex flex-col gap-1.5\"><div class=\"bubble me\">J'ouvre ma 2e boutique ?</div><div class=\"bubble ai\">Faille 1 : le loyer est trop cher.</div><div class=\"bubble ai\">Décision : go si loyer -20 %.</div></div>", "301 commandes": "<div class=\"paper\"><div class=\"text-[10px] font-bold text-zinc-400 mb-1\">TA PHOTO +</div><div class=\"flex flex-col gap-1 font-mono text-xs font-bold text-emerald-800\"><span>/packshot</span><span>/fashionmodel</span><span>/minimalposter</span></div><div class=\"mt-2 inline-block text-[10px] font-bold text-emerald-700 border border-emerald-200 rounded-full px-2 py-0.5\">Copier</div></div>", "Relecture du soir": "<div class=\"paper\"><div class=\"text-[10px] font-bold text-zinc-400 mb-1\">CETTE NUIT · 23 H</div><div class=\"text-zinc-800 text-xs leading-snug\">Ne mets plus d'emojis.</div><div class=\"mt-2 inline-block text-[10px] font-bold text-emerald-700 border border-emerald-200 rounded-full px-2 py-0.5\">Retiens</div></div>", "Instagram Agent": "<div class=\"paper\"><div class=\"text-[10px] font-bold text-zinc-400 mb-1\">HOOK NOTÉ</div><div class=\"text-zinc-800 text-xs leading-snug\">Ton profil perd des abonnés ici.</div><div class=\"mt-2 inline-block text-[10px] font-bold text-emerald-700 border border-emerald-200 rounded-full px-2 py-0.5\">85 / 100</div></div>", "Apple Design": "<div class=\"paper !p-0 overflow-hidden\"><div class=\"flex gap-1 px-2 py-1.5 border-b border-zinc-100\"><i class=\"w-1.5 h-1.5 rounded-full bg-zinc-300\"></i><i class=\"w-1.5 h-1.5 rounded-full bg-zinc-300\"></i><i class=\"w-1.5 h-1.5 rounded-full bg-zinc-300\"></i></div><div class=\"p-3 bg-white text-center\"><div class=\"text-zinc-900 text-base font-semibold tracking-tight leading-tight\">Volta Studio.</div><div class=\"mt-1 h-1.5 w-2/3 mx-auto rounded bg-zinc-200\"></div><div class=\"mt-2 inline-block rounded-full bg-blue-600 text-white text-[9px] font-bold px-2.5 py-1\">Acheter</div></div></div>", "Conseil des 5": "<div class=\"flex flex-col gap-1.5\"><div class=\"bubble me\">Je lance ma 2e boutique ?</div><div class=\"bubble ai\">Pessimiste : le loyer va te tuer.</div><div class=\"bubble ai\">Exécutant : teste un pop-up d'abord.</div></div>", "Ambition": "<div class=\"paper\"><span class=\"strike\">Agis comme un expert…</span><div class=\"mt-2 text-[10px] leading-snug text-zinc-700\">1. Qu'aurait ajouté le meilleur pro ?<br>2. De quoi serait-il parti ?<br>3. Avec quelle méthode ?<br>4. Comment savoir si c'est bon ?</div></div>", "Grill Me": "<div class=\"flex flex-col gap-1.5\"><div class=\"bubble ai\">Q1 · Qui prend les rendez-vous ?</div><div class=\"bubble ai\">➡️ Toi, depuis ton téléphone</div><div class=\"bubble me\">Oui</div></div>", "NoSlop FR": "<div class=\"paper\"><span class=\"strike\">Dans un monde en constante évolution,</span> l'IA change <span class=\"strike\">profondément</span> notre façon de travailler. <span class=\"strike\">En somme, il est crucial de</span> <span class=\"ok\">Il faut</span> s'y mettre.</div>", "Humanizer FR": "<div class=\"flex flex-col gap-2\"><div class=\"paper\"><span class=\"strike\">Je me permets de revenir vers vous afin de faire suite à notre échange.</span></div><div class=\"paper\"><span class=\"ok\">Je reviens vers toi après notre appel d'hier.</span></div></div>", "Caveman": "<div class=\"flex flex-col gap-2\"><div class=\"paper\"><div class=\"text-[10px] font-bold text-zinc-400 mb-1\">SANS</div><div class=\"bar w-full\"></div><div class=\"bar w-11/12\"></div><div class=\"bar w-full\"></div><div class=\"bar w-10/12\"></div><div class=\"bar w-full\"></div><div class=\"bar w-9/12\"></div></div><div class=\"paper\"><div class=\"text-[10px] font-bold text-emerald-700 mb-1\">AVEC</div><div class=\"bar w-7/12\" style=\"background:#10b981\"></div></div></div>", "Brainstorming FR": "<div class=\"flex flex-col gap-1.5\"><div class=\"bubble me\">J'ai une idée de business…</div><div class=\"bubble ai\">Pour qui, exactement ?</div><div class=\"bubble ai\">Ils paient quoi aujourd'hui ?</div></div>", "Tailored Resume": "<div class=\"paper\"><div class=\"h-2 w-1/2 rounded bg-zinc-800 mb-2\"></div><div class=\"bar w-full\"></div><div class=\"mt-1.5\"><span class=\"ok\">Gestion de projet · 3 ans</span></div><div class=\"bar w-10/12\"></div><div class=\"mt-1.5\"><span class=\"ok\">Excel, Power BI</span></div><div class=\"bar w-9/12\"></div><div class=\"mt-2 inline-block text-[10px] font-bold text-emerald-700 border border-emerald-200 rounded-full px-2 py-0.5\">Adapté à l'offre</div></div>", "Frontend Design": "<div class=\"paper !p-0 overflow-hidden\"><div class=\"flex gap-1 px-2 py-1.5 border-b border-zinc-100\"><i class=\"w-1.5 h-1.5 rounded-full bg-rose-400\"></i><i class=\"w-1.5 h-1.5 rounded-full bg-amber-400\"></i><i class=\"w-1.5 h-1.5 rounded-full bg-emerald-400\"></i></div><div class=\"p-3\" style=\"background:#0b100e\"><div class=\"font-serif text-white text-base leading-tight\">Le café<br><em>Cosy</em></div><div class=\"mt-2 h-1.5 w-1/2 rounded bg-emerald-300/60\"></div><div class=\"mt-3 inline-block rounded-md bg-white text-[9px] font-bold px-2 py-1\">Réserver</div></div></div>", "Doc Co-Authoring": "<div class=\"paper relative\"><div class=\"h-2 w-2/3 rounded bg-zinc-800 mb-2\"></div><div class=\"bar w-full\"></div><div class=\"bar w-11/12\"></div><div class=\"bar w-full\"></div><div class=\"flex items-center gap-1 mt-1\"><div class=\"bar w-5/12\" style=\"margin:0\"></div><i class=\"inline-block w-0.5 h-3 bg-emerald-600\"></i></div><div class=\"absolute -right-1 bottom-3 bubble ai !text-[10px]\">Et si on ajoutait le budget ?</div></div>", "File Skills": "<div class=\"flex flex-wrap gap-2 justify-center pt-2\"><span class=\"chip\" style=\"background:#dc2626\">PDF</span><span class=\"chip\" style=\"background:#2563eb\">DOCX</span><span class=\"chip\" style=\"background:#16a34a\">XLSX</span><span class=\"chip\" style=\"background:#ea580c\">PPTX</span></div>"};
-    const GROUPS = [
-      { cat: "business", title: "Business" },
-      { cat: "images", title: "Images et affiches" },
-      { cat: "video", title: "Vidéo" },
-      { cat: "skills", title: "Skills" }
-    ];
-    const badge = (r) => r.soon ? '<span class="res-badge soon">Bientôt</span>'
-      : r.access === "full" ? '<span class="res-badge full"><i data-lucide="lock" class="w-3 h-3"></i>Gratuit + pack</span>'
-      : '<span class="res-badge free">Gratuit</span>';
-    const visual = (r) => r.img
-      ? `<div class="card-zoom rounded-xl overflow-hidden mb-3 sm:mb-5 relative border border-zinc-200 bg-[#F2EDE4]"><img class="w-full aspect-[4/5] object-cover" src="${r.img}" alt="${r.title}" loading="lazy"><span class="absolute top-3 left-3">${badge(r)}</span></div>`
-      : `<div class="card-zoom rounded-xl overflow-hidden mb-3 sm:mb-5 relative border border-zinc-200"><div class="sk">${SKILL_VIZ[r.skill] || ""}<div class="pt-4"><div class="sk-kind">${r.kind || "Skill"}</div><div class="sk-name">${r.skill}</div></div></div><span class="absolute top-3 right-3">${badge(r)}</span></div>`;
-    const card = (r) => `
-      <a href="${r.href}" class="landing-card res-card group block rounded-2xl border border-zinc-200 bg-white p-2 sm:p-3 hover:border-emerald-200${r.soon ? " pointer-events-none opacity-80" : ""}">
-        ${visual(r)}
-        <div class="px-1 sm:px-1.5 pb-1 sm:pb-1.5">
-          <span class="drop-tag">${r.tag}</span>
-          <h3 class="font-serif text-[15px] leading-snug sm:text-xl text-zinc-900 mt-1.5 sm:mt-2 mb-1 sm:mb-2.5 group-hover:text-emerald-800 transition-colors">${r.title}</h3>
-          <p class="hidden sm:block text-sm text-zinc-500 leading-relaxed">${r.text}</p>
-          <span class="hidden sm:inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-zinc-900">${r.soon ? "Bientôt en ligne" : "Voir la ressource"}<i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"></i></span>
-        </div>
-      </a>`;
-    document.getElementById("res-root").innerHTML = GROUPS.map((g) => `
-      <div class="res-group pt-8 sm:pt-12" data-group="${g.cat}">
-        <h2 class="font-serif text-2xl sm:text-3xl text-zinc-900 mb-4 sm:mb-7">${g.title}</h2>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-7">${RESOURCES.filter((r) => r.cat === g.cat).map(card).join("")}</div>
-      </div>`).join("");
-    document.querySelectorAll(".res-filter").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".res-filter").forEach((x) => x.classList.toggle("is-active", x === b));
-      document.querySelectorAll(".res-group").forEach((g) => { g.hidden = b.dataset.filter !== "all" && g.dataset.group !== b.dataset.filter; });
-    }));
-  </script>
+  <script src="./liste.js?v=1"></script>
   <script src="../script.js"></script>
 </body>
 </html>

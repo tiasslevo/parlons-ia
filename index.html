@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parlons IA · Avance avec l’IA</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://letsdiscuss-ai.com/">
+  <meta property="og:title" content="Parlons IA · Avance avec l’IA">
+  <meta property="og:description" content="Des ressources gratuites pour te mettre à l’IA aujourd’hui, et des agents IA créés pour ton activité.">
+  <meta property="og:image" content="https://letsdiscuss-ai.com/accueil/f/partage.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Des ressources gratuites pour te mettre à l’IA aujourd’hui, et des agents IA créés pour ton activité.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="./assets/brand/parlons-ia-icon.svg">
@@ -11,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&family=Montserrat:wght@400;700&display=swap">
   <link rel="stylesheet" href="./accueil/accueil.css?v=3">
+  <link rel="stylesheet" href="./ressources/liste.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -20,8 +27,8 @@
     <a class="bt" href="./cercle-ia-business/">Le Cercle</a>
   </nav>
   <div class="w hero">
-    <!-- RESSOURCE DU MOMENT : changer le lien et le nom à chaque nouvelle vidéo -->
-    <a class="pi" href="./articles/pub-motion-design-claude/"><i></i><span>Vu en vidéo&nbsp;: <b>Skill Motion Design</b></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <!-- la dernière ressource : vient de ressources/liste.js -->
+    <a class="pi" data-derniere href="./ressources/manuel-avion/"><i></i><span>Vu en vidéo&nbsp;: <b>Le manuel d’avion</b></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <h1>Avance avec l’IA, <em>pas tout seul.</em></h1>
     <p>Des ressources gratuites pour t’y mettre aujourd’hui. Et des agents IA créés pour ton activité.</p>
     <div class="cta"><a class="bt" href="./ressources/">Voir les ressources</a><a class="bt s" href="./cercle-ia-business/">Un agent pour mon activité</a></div>
@@ -47,19 +54,21 @@
   </div></section>
 
   <section class="w" id="ressources">
-    <div class="hd2"><h2>Tu repars avec <em>un vrai savoir-faire.</em></h2><p>Choisis ce que tu veux faire. La méthode est gratuite, tu l’utilises tout de suite.</p></div>
+    <div class="hd2"><h2>Tu repars avec <em>un vrai savoir-faire.</em></h2><p>Choisis ce que tu veux faire. Ces ressources sont gratuites, tu les utilises tout de suite.</p></div>
     <div class="gr">
-      <a class="k k1" href="./articles/branding-chatgpt/"><div class="i ob3"><img class="l" src="./accueil/f/krok3.jpg" alt="" loading="lazy"><img class="r" src="./accueil/f/krok1.jpg" alt="" loading="lazy"><img class="m" src="./accueil/f/krok2.jpg" alt="Trois affiches de la même marque, KROK" loading="lazy"></div><div class="b"><h3>Donner un visage à ta marque</h3><p>Une charte, des affiches, et le même style partout, à partir de quelques photos.</p><b>Voir la méthode</b></div></a>
-      <a class="k k2" href="./articles/pub-motion-design-claude/"><div class="i ob3"><video class="v v1" data-v src="./accueil/f/ourle.mp4" poster="./accueil/f/ourle.jpg" muted loop playsinline preload="none"></video><video class="v v2" data-v src="./accueil/f/koya.mp4" poster="./accueil/f/koya.jpg" muted loop playsinline preload="none"></video></div><div class="b"><h3>Animer ton produit</h3><p>Le film d’un produit, d’un concert ou d’un service, sans logiciel de montage.</p><b>Voir la méthode</b></div></a>
-      <a class="k k3" href="./articles/skill-montage/"><div class="i ob3"><video class="v v3" data-v src="./accueil/f/montage.mp4" poster="./accueil/f/montage.jpg" muted loop playsinline preload="none"></video></div><div class="b"><h3>Monter tes vidéos</h3><p>Tu te filmes simplement, puis l’IA coupe, habille et rythme.</p><b>Voir la méthode</b></div></a>
-      <a class="k k4" href="./articles/video-faceless/"><div class="i ob3"><video class="v v1" data-v src="./accueil/f/faceless.mp4" poster="./accueil/f/faceless.jpg" muted loop playsinline preload="none"></video><img class="v v2" src="./accueil/f/perroquet.jpg" alt="" loading="lazy"></div><div class="b"><h3>Raconter sans te montrer</h3><p>Un personnage dessiné qui porte tes messages, d’une vidéo à l’autre.</p><b>Voir la méthode</b></div></a>
+      <a class="k k4" href="./articles/affiche-pinterest/"><div class="i ob3"><img class="l" src="./ressources/vignettes/boeuf.webp" alt="" loading="lazy"><img class="r" src="./ressources/vignettes/plat.webp" alt="" loading="lazy"><img class="m" src="./ressources/vignettes/canard.webp" alt="Affiche d’un restaurant refaite à partir d’un modèle" loading="lazy"></div><div class="b"><h3>Refaire une affiche qui te plaît</h3><p>Une affiche vue sur Pinterest, ton produit, et ChatGPT en fait la tienne.</p><b>Voir la ressource</b></div></a>
+      <a class="k k3" href="./ressources/portraits-ia/"><div class="i ob3"><img class="l" src="./ressources/vignettes/portrait-nb.webp" alt="" loading="lazy"><img class="r" src="./ressources/vignettes/portrait-rue.webp" alt="" loading="lazy"><img class="m" src="./ressources/vignettes/portrait-rouge.webp" alt="Trois portraits de studio faits avec l’IA" loading="lazy"></div><div class="b"><h3>Tes portraits de studio</h3><p>Ta photo de téléphone et un prompt suffisent. Ton visage reste le tien.</p><b>Voir la ressource</b></div></a>
+      <a class="k k1" href="./articles/logo-sans-cliches/"><div class="i ob3"><img class="l" src="./ressources/vignettes/camion.webp" alt="" loading="lazy"><img class="r" src="./ressources/vignettes/trame.webp" alt="" loading="lazy"><img class="m" src="./ressources/vignettes/devanture.webp" alt="Logo Créneau sur une devanture" loading="lazy"></div><div class="b"><h3>Un logo sans les clichés de l’IA</h3><p>Le skill dessine ton logo, puis te le montre sur ta vitrine ou ton produit.</p><b>Voir la ressource</b></div></a>
+      <a class="k k2" href="./articles/product-photo-prompt/"><div class="i ob3"><img class="l" src="./ressources/vignettes/karite-avant.webp" alt="" loading="lazy"><img class="r" src="./ressources/vignettes/miel.webp" alt="" loading="lazy"><img class="m" src="./ressources/vignettes/karite.webp" alt="Photo produit transformée en visuel publicitaire" loading="lazy"></div><div class="b"><h3>Ta photo produit en pub</h3><p>Une photo prise au téléphone devient un visuel de campagne, étiquette intacte.</p><b>Voir la ressource</b></div></a>
     </div>
-    <div class="us">
-      <div><h3>Tes images</h3><ul><li><a href="./ressources/commandes-chatgpt-images/">301 commandes ChatGPT</a></li><li><a href="./ressources/portraits-ia/">Tes portraits de studio</a></li><li><a href="./articles/affiche-pinterest/">Une affiche depuis Pinterest</a></li><li><a href="./articles/product-photo-prompt/">Ta photo de produit</a></li><li><a href="./articles/logo-sans-cliches/">Un logo sans clichés</a></li></ul></div>
-      <div><h3>Tes décisions</h3><ul><li><a href="./ressources/decider-avec-ia/">Trouver la faille d’un projet</a></li><li><a href="./skills/conseil/">Le conseil des 5</a></li><li><a href="./skills/grill-me/">Un vrai plan avant de te lancer</a></li><li><a href="./ressources/manuel-avion/">Des réponses courtes et claires</a></li></ul></div>
-      <div><h3>Ton Claude</h3><ul><li><a href="./skills/humanizer-fr/">Des textes qui sonnent humains</a></li><li><a href="./skills/apple-design/">Des sites plus soignés</a></li><li><a href="./skills/file-skills/">Tes PDF, Word et Excel</a></li><li><a href="./skills/nuit/">Il apprend pendant que tu dors</a></li></ul></div>
-    </div>
+    <div class="us"><div><h3>Et aussi, en accès libre</h3><ul><li><a href="./ressources/commandes-chatgpt-images/">301 commandes pour tes images</a></li><li><a href="./ressources/decider-avec-ia/">Trouver la faille de ton projet</a></li><li><a href="./skills/conseil/">Cinq conseillers pour ton idée</a></li><li><a href="./skills/humanizer-fr/">Des textes qui sonnent humains</a></li><li><a href="./skills/file-skills/">Tes PDF, Word et Excel</a></li><li><a href="./skills/nuit/">Claude apprend pendant que tu dors</a></li></ul></div></div>
     <p class="nx"><a class="bt" href="./ressources/">Toutes les ressources</a></p>
+  </section>
+
+  <section class="w sec" id="packs">
+    <div class="hd2"><h2>Quatre packs <em>pour aller plus loin.</em></h2><p>La méthode complète, le guide PDF et les messages à copier. Tu paies une seule fois.</p></div>
+    <!-- les packs et leurs prix viennent de ressources/liste.js -->
+    <div class="pk" data-liste="packs" data-anime></div>
   </section>
 
   <section class="w sec" id="agents"><div class="ag" data-a="0">
@@ -74,8 +83,8 @@
 
   <section class="w sec" id="chaine"><div class="pn a1">
     <div class="x">
-      <h2>Sois prévenu <em>à chaque ressource.</em></h2>
-      <p>La chaîne WhatsApp est gratuite. Tu reçois le lien dès qu’une nouvelle ressource sort.</p>
+      <h2>Reçois chaque ressource <em>dès sa sortie.</em></h2>
+      <p>La chaîne WhatsApp est gratuite. Un message par ressource, avec le lien.</p>
       <ul class="ok"><li>Les prompts et les guides des vidéos</li><li>Les outils qui valent vraiment le coup</li><li>L’actualité de l’IA, expliquée simplement</li></ul>
       <a class="bt" href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">Suivre la chaîne</a>
     </div>
@@ -83,7 +92,7 @@
   </div></section>
 
   <section class="w sec qu"><h2>Avant <em>de commencer.</em></h2><div>
-    <details open><summary>C’est vraiment gratuit&nbsp;?</summary><p>Oui. Les méthodes et les prompts sont en accès libre. Quelques packs complets sont payants, et c’est écrit sur la page.</p></details>
+    <details open><summary>C’est vraiment gratuit&nbsp;?</summary><p>Les ressources, oui : les prompts et les guides sont en accès libre. Seuls les quatre packs sont payants, et leur prix est affiché.</p></details>
     <details><summary>Je débute. C’est pour moi&nbsp;?</summary><p>Oui. Chaque ressource s’explique pas à pas. Commence par celle qui répond à ton besoin du moment.</p></details>
     <details><summary>C’est quoi, le Cercle&nbsp;?</summary><p>C’est là qu’on crée un agent IA pour ton activité, ou qu’on t’apprend à le créer. <a href="./cercle-ia-business/">Voir le Cercle</a></p></details>
   </div></section>
@@ -92,6 +101,7 @@
 </main>
 
 <footer><div class="w"><span>© 2026 Parlons IA · Boris &amp; Kévin</span><span><a href="./ressources/">Ressources</a><a href="./cercle-ia-business/">Le Cercle</a><a href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">La chaîne</a></span></div></footer>
+<script src="./ressources/liste.js?v=1"></script>
 <script src="./accueil/page.js?v=1"></script>
 <script src="./accueil/accueil.js?v=2"></script>
 </body>
