@@ -75,11 +75,11 @@
   const WAIT_S = 10; // secondes de lecture avant de pouvoir confirmer
   const PATHS = {
     apprendre: { label: 'Cercle – apprendre', offre: '500 € · accompagnement de 2 mois' },
-    installer: { label: 'Cercle – mise en place', offre: 'Mise en place, sur devis' },
+    installer: { label: 'Cercle – mise en place', offre: 'Mise en place, sur devis, 500 € minimum' },
   };
   /* ---------- compteur de places (réglé par PLACES en haut du fichier) ---------- */
-  $$('[data-places-text]').forEach((el) => (el.textContent = `${PLACES.reserved} places sur ${PLACES.total} déjà réservées`));
-  $$('[data-places-left]').forEach((el) => { const n = PLACES.total - PLACES.reserved; el.textContent = n > 1 ? `il reste ${n} places` : n === 1 ? 'il reste 1 place' : 'complet'; });
+  $$('[data-places-text]').forEach((el) => (el.textContent = `${PLACES.reserved} places prises sur ${PLACES.total}`));
+  $$('[data-places-left]').forEach((el) => { const n = PLACES.total - PLACES.reserved; el.textContent = n > 0 ? `il en reste ${n}` : 'complet'; });
   $$('[data-places] .places-bar i').forEach((el) => (el.style.width = `${Math.round((PLACES.reserved / PLACES.total) * 100)}%`));
 
   // anciens liens : le parcours « installer » du Cercle est devenu la page des agents
@@ -109,7 +109,7 @@
       if (!sem.length && !we.length) { err.textContent = 'Coche au moins un créneau pour qu’on puisse t’appeler.'; return; }
       if (learn && !form.budget.checked) { err.textContent = 'L’accompagnement coûte 500 € : coche la case pour confirmer que tu peux investir cette somme dès ton acceptation.'; return; }
       if (learn && !form.engage.checked) { err.textContent = 'Coche l’engagement à avancer chaque semaine.'; return; }
-      if (!learn && !form.budgetInstall.checked) { err.textContent = 'La création d’un agent est payante, sur devis : coche la case pour confirmer que c’est noté.'; return; }
+      if (!learn && !form.budgetInstall.checked) { err.textContent = 'Un agent coûte 500 € minimum : coche la case pour confirmer que tu as ce budget.'; return; }
       err.textContent = '';
       const to = form.to.value;
       const lines = (learn ? [
@@ -133,7 +133,7 @@
         sem.length ? `• En semaine : ${sem.join(', ')}` : null,
         we.length ? `• Le week-end : ${we.join(', ')}` : null,
         '',
-        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai bien noté : c’est payant, sur devis, avec des frais de fonctionnement à prévoir.',
+        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai un budget d’au moins 500 €. J’ai noté que le prix peut monter selon la complexité, avec des frais de fonctionnement en plus.',
       ]).filter((l) => l !== null);
       // Le Sheet ne lit que les anciennes clés : les réponses propres au parcours partent sous leurs clés
       // ET sont recopiées dans « tache » (colonne « Ce qui prend du temps »).
@@ -145,7 +145,7 @@
           `Confirme pouvoir investir 500 € : ${form.elements.budget.checked ? 'oui' : 'non'}`,
         ] : [
           `Parcours : mise en place`,
-          `A noté que c’est payant, sur devis : ${form.budgetInstall.checked ? 'oui' : 'non'}`,
+          `Confirme un budget d’au moins 500 € : ${form.budgetInstall.checked ? 'oui' : 'non'}`,
         ]).join(' · ');
         const data = { nom: v('nom'), profil: learn ? v('profil') : '', activite: v('activite'), equipe: v('equipe'), invest: learn ? v('invest') : '',
           tache: `${v('tache')}\n— ${extra}`,
@@ -169,21 +169,20 @@
     const o = document.createElement('div');
     o.className = 'cf-overlay';
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'cf-title');
+    const titre = learn ? 'Es-tu sûr de vouloir candidater ?' : 'Es-tu sûr de vouloir demander un devis ?';
     const price = learn
-      ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>Réglé après l’appel, si ta candidature est acceptée</em></div>`
-      : `<div class="cfx-price"><div><b>Sur devis</b></div><em>Selon la complexité. Les frais de fonctionnement (hébergement, numéro WhatsApp, IA) sont détaillés au devis.</em></div>`;
-    const intro = learn
-      ? 'On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.'
-      : 'On crée ton agent et on l’installe dans tes outils.';
+      ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois</span></div><em>À régler après l’appel, si on accepte ta candidature.</em></div>`
+      : `<div class="cfx-price"><div><b>500 €</b><span>minimum</span></div><em>Selon la complexité, un agent peut coûter bien plus cher. Il y a aussi des frais de fonctionnement : hébergement, numéro WhatsApp, IA.</em></div>`;
+    const intro = `N’envoie ta ${learn ? 'candidature' : 'demande'} que si :`;
     const items = learn
-      ? ['Créer tes agents IA, un par travail à déléguer', 'Un point individuel de 30 min chaque semaine', 'Des retours sur ton travail et le groupe', 'Toutes les ressources Parlons IA, et les formations dès leur sortie']
-      : ['Un appel détaillé sur ton besoin', 'Un devis clair, selon la complexité', 'Ton agent construit et installé dans tes outils', 'La prise en main, puis un suivi des premiers jours'];
+      ? ['tu peux payer 500 € dès ton acceptation', 'tu as du temps chaque semaine, en plus du point de 30 min', 'tu veux construire tes agents toi-même', 'tu sais déjà quelle tâche tu veux déléguer']
+      : ['tu as une entreprise ou un commerce', 'tu peux mettre au moins 500 €', 'tu sais quelle tâche tu veux confier à l’agent', 'tu seras disponible pour l’appel'];
     o.innerHTML = `
       <div class="cf-card cfx">
         <div class="cfx-body">
           <div class="cfx-head">
             <span class="cfx-art"><img src="${learn ? './' : '../cercle-ia-business/'}img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
-            <div><span class="cfx-k" id="cf-title">${learn ? 'Le Cercle' : 'Ton agent IA'}</span><p class="cfx-t">Avant d’envoyer ${learn ? 'ta candidature' : 'ta demande'}</p></div>
+<p class="cfx-t" id="cf-title">${titre}</p>
           </div>
           ${price}
           <p class="cfx-s">${intro}</p>
@@ -192,7 +191,7 @@
         <div class="cfx-foot">
           <p class="cf-wait" aria-live="polite"></p>
           <button type="button" class="btn btn-primary btn-wide cf-ok" data-cf-ok disabled><span class="cf-lab"></span><i class="cf-bar" style="--cf-d:${WAIT_S}s"></i></button>
-          <button type="button" class="btn btn-ghost btn-wide cfx-back" data-cf-back>Revenir</button>
+          <button type="button" class="btn btn-ghost btn-wide cfx-back" data-cf-back>Non, pas maintenant</button>
         </div>
       </div>`;
     document.body.appendChild(o);
@@ -201,12 +200,12 @@
     let left = WAIT_S, timer = 0;
     const paint = () => {
       if (left > 0) {
-        lab.textContent = `Lis le récapitulatif · ${left} s`;
-        note.innerHTML = `Le bouton s’active dans <b>${left} s</b>, le temps de tout lire.`;
+        lab.textContent = `Lis avant d’envoyer · ${left} s`;
+        note.textContent = '';
       } else {
         ok.disabled = false;
-        lab.textContent = `C’est bon, j’envoie ma ${learn ? 'candidature' : 'demande'}`;
-        note.textContent = `Tu peux envoyer ta ${learn ? 'candidature' : 'demande'}.`;
+        lab.textContent = learn ? 'Oui, j’envoie ma candidature' : 'Oui, j’ai le budget, j’envoie';
+        note.textContent = 'Ton message va s’ouvrir dans WhatsApp.';
       }
     };
     paint();
