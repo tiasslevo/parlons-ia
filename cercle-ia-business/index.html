@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Le Cercle IA Business</title>
-  <meta name="description" content="Le Cercle IA Business : des agents IA qui font une partie de ton travail (visuels, vidéos, documents, devis, clients). On les crée et on les installe pour toi, ou tu apprends à les créer avec un accompagnement personnel.">
+  <title>Un agent IA dans ton entreprise · Boris &amp; Kévin</title>
+  <meta name="description" content="On crée un agent IA et on l’installe dans ton entreprise. Il répond à tes clients, prépare tes devis et relance tes factures.">
+  <meta property="og:title" content="On installe un agent IA dans ton entreprise">
+  <meta property="og:description" content="Il répond à tes clients, prépare tes devis et relance tes factures. Sur devis.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="./brand/logos/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/page.css?v=10">
   <link rel="stylesheet" href="./css/simple.css?v=4">
-  <link rel="stylesheet" href="./css/stack.css?v=4">
-  <link rel="stylesheet" href="./css/offers.css?v=4">
   <link rel="stylesheet" href="./css/agents.css?v=3">
+  <link rel="stylesheet" href="./css/court.css?v=1">
 </head>
 <body data-path="installer">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -28,259 +30,60 @@
     <symbol id="cross" viewBox="0 0 16 16"><path d="m5 5 6 6M11 5l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
 
-  <i class="progress" aria-hidden="true"></i>
-  <header class="nav">
-    <a class="brand" href="#top" aria-label="Le Cercle IA Business">
-      <span class="brand-tile"><svg><use href="#seuil"/></svg></span>
-      <span class="brand-name">Le Cercle <em>IA Business</em></span>
-    </a>
-    <div class="pswitch pswitch-nav" role="radiogroup" aria-label="Ton parcours">
-      <button type="button" role="radio" data-set-path="installer">On les crée pour moi</button>
-      <button type="button" role="radio" data-set-path="apprendre">Créer mes agents</button>
-      <i class="pswitch-ind" aria-hidden="true"></i>
-    </div>
-    <a class="btn btn-primary btn-sm" href="#candidature"><span class="only-i">Demander un devis</span><span class="only-a">Candidater</span></a>
+  <header class="tt">
+    <a class="qui" href="#top"><img src="./img/boris.jpg" alt=""><img src="./img/kevin.jpg" alt=""><span>Boris &amp; Kévin</span></a>
+    <a class="btn btn-primary" href="#demande" data-va="installer">Demander un devis</a>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero hero6" data-anchor>
+    <section class="he">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="floaters" aria-hidden="true">
-        <span class="fl mz" data-m="m-spark" style="--x:7%;--y:18%;--s:110px;--d:0s"></span>
-        <span class="fl mz" data-m="m-fleur" style="--x:84%;--y:12%;--s:104px;--d:.5s"></span>
-      </div>
-      <h1 class="hero-title rv">Des agents IA qui travaillent <span class="hl">pour toi</span></h1>
-      <div class="pswitch rv" style="--rd:.06s" role="radiogroup" aria-label="Ce que tu veux">
-        <button type="button" role="radio" data-set-path="installer"><span class="sw-l">Je veux qu’on les crée pour moi</span><span class="sw-s">On les crée pour moi</span></button>
-        <button type="button" role="radio" data-set-path="apprendre"><span class="sw-l">Je veux créer mes agents</span><span class="sw-s">Créer mes agents</span></button>
-        <i class="pswitch-ind" aria-hidden="true"></i>
-      </div>
-      <p class="hero-sub rv" style="--rd:.1s">
-        <span class="only-a">Affiches, vidéos, documents, devis, clients&nbsp;: apprends à créer tes propres agents IA, avec un accompagnement personnel.</span>
-        <span class="only-i">Affiches, vidéos, documents, devis, clients&nbsp;: on crée et on installe pour toi les agents IA dont ton activité a besoin.</span>
-      </p>
-      <div class="hero-ctas rv" style="--rd:.14s">
-        <a class="btn btn-primary btn-lg" href="#candidature"><span class="only-i">Demander un devis</span><span class="only-a">Candidater</span></a>
-        <a class="btn btn-ghost btn-lg" href="#parcours">Comment ça se passe</a>
-      </div>
-      <div class="hero-art rv" style="--rd:.2s" aria-hidden="true"><img src="./img/hero-agents.webp" alt=""></div>
-    </section>
-
-    <!-- LES AGENTS -->
-    <section class="sec sec-tint" id="agents" data-anchor>
-      <div class="sec-head">
-        <h2 class="rv">Ce que tes agents font pour&nbsp;toi</h2>
-        <p class="rv" style="--rd:.08s">Un agent par tâche. Pas un chatbot&nbsp;: il fait le travail, tu valides.</p>
-      </div>
-      <div class="agents agents5">
-        <article class="agc rv" style="--c:#c98a00">
-          <div class="agc-art"><img src="./img/agent-visuels.webp" alt="" loading="lazy"></div>
-          <h3>Visuels</h3>
-          <p>Affiches, flyers, identité visuelle, dans ta charte.</p>
-        </article>
-        <article class="agc rv" style="--c:#e0448a;--rd:.04s">
-          <div class="agc-art"><img src="./img/agent-videos.webp" alt="" loading="lazy"></div>
-          <h3>Vidéos</h3>
-          <p>Motion design, montage, sous-titres.</p>
-        </article>
-        <article class="agc rv" style="--c:#7c4dff;--rd:.08s">
-          <div class="agc-art"><img src="./img/agent-documents.webp" alt="" loading="lazy"></div>
-          <h3>Documents</h3>
-          <p>Présentations, rapports, tableaux.</p>
-        </article>
-        <article class="agc rv" style="--c:#0aa58b">
-          <div class="agc-art"><img src="./img/agent-gestion.webp" alt="" loading="lazy"></div>
-          <h3>Gestion</h3>
-          <p>Tâches, devis, factures, relances.</p>
-        </article>
-        <article class="agc rv" style="--c:#1d6bff;--rd:.04s">
-          <div class="agc-art"><img src="./img/agent-clientele.webp" alt="" loading="lazy"></div>
-          <h3>Clientèle</h3>
-          <p>Réponses aux clients sur WhatsApp ou ton site, rendez-vous.</p>
-        </article>
-        <article class="agc rv" style="--c:#4a4a55;--rd:.08s">
-          <div class="agc-art"><img src="./img/learn-veille.webp" alt="" loading="lazy"></div>
-          <h3>Veille</h3>
-          <p>Ton secteur et tes concurrents, résumés pour toi.</p>
-        </article>
-        <article class="agc rv" style="--c:#f59e0b">
-          <div class="agc-art"><img src="./img/learn-assist.webp" alt="" loading="lazy"></div>
-          <h3>Contenus</h3>
-          <p>Posts, scripts, newsletters, dans ton ton.</p>
-        </article>
-        <article class="agc agc-you rv" style="--c:#1d6bff;--rd:.04s">
-          <div class="agc-art agc-art-you"><span>+</span></div>
-          <h3>Le tien</h3>
-          <p>Une tâche propre à ton métier&nbsp;? Elle peut avoir son agent.</p>
-        </article>
+      <h1>On installe un agent&nbsp;IA dans <span class="flip"><span class="flip-word">ton entreprise</span></span></h1>
+      <p>Il répond à tes clients, prépare tes devis et relance tes factures.</p>
+      <a class="btn btn-primary btn-lg" href="#demande" data-va="installer">Demander un devis</a>
+      <div class="lieu" aria-hidden="true">
+        <img class="on" data-w="ton entreprise" src="./img/metier-entreprise.webp" alt="">
+        <img data-w="ton restaurant" src="./img/metier-restaurant.webp" alt="">
+        <img data-w="ta boutique" src="./img/metier-boutique.webp" alt="">
+        <img data-w="ton cabinet" src="./img/metier-cabinet.webp" alt="">
+        <img data-w="ton agence" src="./img/metier-agence.webp" alt="">
       </div>
     </section>
 
-    <!-- QUEL QUE SOIT TON TRAVAIL -->
-    <section class="sec" id="metiers" data-anchor>
-      <div class="sec-head">
-        <h2 class="rv">Quel que soit ton travail</h2>
+    <!-- L'AGENT AU TRAVAIL : trois scènes jouées par js/court.js -->
+    <section class="tv" id="travail">
+      <h2 class="rv">Regarde-le travailler</h2>
+      <div class="choix rv" role="group" aria-label="Exemples de tâches"><button aria-pressed="true">Tes clients</button><button aria-pressed="false">Tes devis</button><button aria-pressed="false">Tes factures</button></div>
+      <div class="scene rv">
+        <div class="tetes" aria-hidden="true"><span class="mz" data-m="m-nuage"></span><span class="mz" data-m="m-spark"></span><span class="mz" data-m="m-bloc"></span></div>
+        <div class="ecran"><header><b></b><time></time></header><div class="fil" aria-live="off"></div></div>
+        <p class="fait"><svg><use href="#check"/></svg><span></span></p>
       </div>
-      <div class="jobs">
-        <article class="job rv">
-          <div class="job-art"><img src="./img/metier-agence.webp" alt="" loading="lazy"></div>
-          <h3>Créatifs</h3><small>Graphiste, photographe, vidéaste, agence</small>
-          <ul><li>Déclinaisons d’une campagne</li><li>Montage et sous-titres</li><li>Propositions et devis</li></ul>
-        </article>
-        <article class="job rv" style="--rd:.05s">
-          <div class="job-art"><img src="./img/metier-boutique.webp" alt="" loading="lazy"></div>
-          <h3>Commerçants</h3><small>Boutique, restauration, vente en ligne</small>
-          <ul><li>Affiches de saison</li><li>Photos et fiches produits</li><li>Réponses aux clients</li></ul>
-        </article>
-        <article class="job rv" style="--rd:.1s">
-          <div class="job-art"><img src="./img/metier-cabinet.webp" alt="" loading="lazy"></div>
-          <h3>Indépendants</h3><small>Coach, consultant, formateur, artisan</small>
-          <ul><li>Devis, factures, relances</li><li>Supports de présentation</li><li>Posts de la semaine</li></ul>
-        </article>
-        <article class="job rv" style="--rd:.15s">
-          <div class="job-art"><img src="./img/metier-entreprise.webp" alt="" loading="lazy"></div>
-          <h3>Professionnels</h3><small>Cabinet, PME, cadre, manager</small>
-          <ul><li>Rapports et tableaux</li><li>Comptes rendus</li><li>Veille du secteur</li></ul>
-        </article>
-      </div>
+      <p class="autre rv">Tu as une autre tâche&nbsp;? <a href="#demande" data-va="installer">Dis-la-nous.</a></p>
     </section>
 
-    <!-- LE PARCOURS CHOISI -->
-    <section class="sec sec-tint path6" id="parcours" data-anchor>
-      <div class="path-top">
-        <div class="path-art rv">
-          <img class="only-a" src="./img/porte-apprendre.webp" alt="" loading="lazy">
-          <img class="only-i" src="./img/porte-installer.webp" alt="" loading="lazy">
-        </div>
-        <div class="path-txt">
-          <h2 class="rv"><span class="only-a">Tu crées tes agents, on t’accompagne</span><span class="only-i">On crée et on installe tes agents</span></h2>
-          <p class="path-lead rv">
-            <span class="only-a">Pendant 2 mois, tu construis tes agents un par un. Boris et Kévin te suivent personnellement jusqu’à ce qu’ils tournent.</span>
-            <span class="only-i">On part de ton activité, on construit les agents dont tu as besoin et on les branche à tes outils&nbsp;: WhatsApp, site, e-mail…</span>
-          </p>
-          <div class="path-tags only-i rv"><span>Agent clientèle sur WhatsApp</span><span>Tout agent présenté plus haut</span><span>Automatisations entre tes outils</span><span>Outils IA pour ton équipe</span><span>Ateliers</span></div>
-        </div>
-      </div>
-
-      <h3 class="path-h rv" data-anchor>Comment ça se passe</h3>
-      <ol class="road road4 rv only-a">
-        <li><span class="rd-dot">1</span><b>Tu choisis une tâche</b><p>Celle qui te prend le plus de temps.</p></li>
-        <li><span class="rd-dot">2</span><b>Tu construis l’agent</b><p>Avec nous et les ressources Parlons IA.</p></li>
-        <li><span class="rd-dot">3</span><b>On l’ajuste avec toi</b><p>Pendant ton point de la semaine.</p></li>
-        <li><span class="rd-dot rd-loop"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></span><b>Agent suivant</b><p>Jusqu’à ce que tes agents tournent.</p></li>
+    <section class="et3" id="etapes">
+      <h2 class="rv">Comment ça se passe</h2>
+      <ol>
+        <li class="rv"><img src="./img/q-point.webp" alt="" loading="lazy"><div><b>On t’appelle</b><p>Tu nous expliques la tâche et tes outils.</p></div></li>
+        <li class="rv" style="--rd:.08s"><img src="./img/e-candidature.webp" alt="" loading="lazy"><div><b>Tu reçois un devis</b><p>Le prix dépend de la tâche. Les frais de fonctionnement sont écrits dedans.</p></div></li>
+        <li class="rv" style="--rd:.16s"><img src="./img/offre-mise-en-place.webp" alt="" loading="lazy"><div><b>On l’installe</b><p>On te montre comment il marche, et on suit les premiers jours.</p></div></li>
       </ol>
-      <ol class="road road4 road-i rv only-i">
-        <li><span class="rd-dot">1</span><b>Appel détaillé</b><p>Ta tâche, tes outils, ton volume.</p></li>
-        <li><span class="rd-dot">2</span><b>Devis</b><p>Selon la complexité de l’agent.</p></li>
-        <li><span class="rd-dot">3</span><b>Mise en place</b><p>L’agent est construit et branché à tes outils.</p></li>
-        <li><span class="rd-dot">4</span><b>Prise en main</b><p>On te montre, puis on suit les premiers jours.</p></li>
-      </ol>
-
-      <div class="incl only-a">
-        <article class="bx rv">
-          <div class="bx-art"><img src="./img/accompagnement.webp" alt="" loading="lazy"></div>
-          <h3>Un point chaque semaine</h3>
-          <p>30 min avec Boris ou Kévin.</p>
-        </article>
-        <article class="bx rv" style="--rd:.05s">
-          <div class="bx-art"><div class="vo" aria-hidden="true"><span class="vo-play"></span><span class="vo-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em>1:42</em></div></div>
-          <h3>Des retours</h3>
-          <p>En vocal ou en vidéo sur WhatsApp.</p>
-        </article>
-        <article class="bx rv" style="--rd:.1s">
-          <div class="bx-art"><img src="./img/q-communaute.webp" alt="" loading="lazy"></div>
-          <h3>Le groupe</h3>
-          <p>Tes questions, au quotidien.</p>
-        </article>
-        <article class="bx rv" style="--rd:.15s">
-          <div class="bx-art"><img src="./img/offre-formation.webp" alt="" loading="lazy"></div>
-          <h3>Accès illimité</h3>
-          <p>Toutes les ressources Parlons IA, et les formations dès leur sortie.</p>
-        </article>
-      </div>
     </section>
 
-    <!-- L'OFFRE -->
-    <section class="sec" id="offre" data-anchor>
-      <div class="deal6 rv">
-        <div class="only-a">
-          <span class="pl-k">L’accompagnement</span>
-          <p class="pl-p">500 €<small>pour 2 mois</small></p>
-          <div class="places" data-places><div class="places-bar"><i></i></div><span class="places-t"><i class="places-dot" aria-hidden="true"></i><b data-places-text>3 places sur 5 déjà réservées</b><span class="places-left" data-places-left>il reste 2 places</span></span></div>
-          <p class="deal6-n">Prochaine cohorte en janvier 2027. Tu règles après l’appel, si ta candidature est acceptée.</p>
-          <a class="btn btn-primary btn-lg" href="#candidature">Candidater</a>
-        </div>
-        <div class="only-i">
-          <span class="pl-k">La mise en place</span>
-          <p class="pl-p">Sur devis<small>selon la complexité de l’agent</small></p>
-          <p class="deal6-n">Un agent a aussi des frais de fonctionnement (hébergement, numéro WhatsApp, IA)&nbsp;: on les détaille au devis.</p>
-          <a class="btn btn-primary btn-lg" href="#candidature">Demander un devis</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="sec sec-faq sec-tint" id="faq" data-anchor>
-      <span class="faq-m mz" data-m="m-spark" aria-hidden="true" style="--x:9%;--y:18%;--s:100px;--d:.2s"></span>
-      <span class="faq-m mz" data-m="m-bloc" aria-hidden="true" style="--x:85%;--y:50%;--s:96px;--d:.8s"></span>
-      <div class="sec-head"><h2 class="rv">Questions fréquentes</h2></div>
-      <div class="faq rv" style="--rd:.08s">
-        <details><summary>C’est quoi, un agent IA&nbsp;?</summary><p>Une IA à qui on a donné les compétences d’une tâche précise&nbsp;: tes modèles, tes règles, ta façon de faire. Elle prépare, tu valides.</p></details>
-        <details><summary>Avec quels outils&nbsp;?</summary><p>On part de Claude, une IA généraliste, et on y ajoute ce dont chaque agent a besoin.</p></details>
-        <details class="only-a"><summary>Faut-il savoir coder&nbsp;?</summary><p>Non. On avance pas à pas, avec toi, chaque semaine.</p></details>
-        <details class="only-a"><summary>Et après les 2 mois&nbsp;?</summary><p>Tes agents restent à toi. Pour continuer avec nous, on en parle au dernier point.</p></details>
-        <details class="only-a"><summary>Pourquoi 5 places maximum&nbsp;?</summary><p>Pour garder un vrai suivi individuel chaque semaine.</p></details>
-        <details class="only-i"><summary>Quand est-ce que je paie&nbsp;?</summary><p>Une fois le devis accepté, après l’appel détaillé.</p></details>
-        <details class="only-i"><summary>Et si je veux apprendre à le faire moi-même&nbsp;?</summary><p>Choisis «&nbsp;Je veux créer mes agents&nbsp;» en haut de la page.</p></details>
-      </div>
-    </section>
-
-    <!-- CANDIDATURE -->
-    <section class="sec" id="candidature" data-anchor>
-      <div class="sec-head">
-        <h2 class="rv only-i">Parle-nous de ton agent</h2>
-        <h2 class="rv only-a">Candidate pour le Cercle</h2>
-        <p class="rv" style="--rd:.08s">Quelques questions, puis dis-nous quand t’appeler.</p>
-      </div>
-      <form class="form rv" id="form" novalidate>
-        <p class="path-line" data-anchor><span>Ton choix&nbsp;: <b data-path-name>On les crée pour moi</b></span><button type="button" class="link" data-toggle-path>changer</button></p>
-        <p class="recap6 path-apprendre"><b>500 €</b> · accompagnement de 2 mois · réglé après l’appel, si ta candidature est acceptée</p>
-        <p class="recap6 path-installer"><b>Sur devis</b> · selon la complexité · frais de fonctionnement détaillés au devis</p>
+    <section class="dm" id="demande">
+      <h2 class="rv">Demande ton devis</h2>
+      <div data-place="installer">
+      <form class="form" id="form" novalidate>
         <div class="fields">
-          <label class="f" data-anchor><span>Prénom et nom</span><input name="nom" autocomplete="name"></label>
-          <label class="f path-apprendre"><span>Aujourd’hui, tu es plutôt</span>
-            <select name="profil"><option value="">Choisir</option><option>Entrepreneur ou indépendant</option><option>Dirigeant</option><option>Cadre ou manager</option><option>Salarié</option><option>Étudiant</option></select></label>
-          <label class="f"><span>Ton activité ou ton rôle</span><input name="activite"></label>
-          <label class="f"><span>Personnes avec toi</span>
-            <select name="equipe"><option value="">Choisir</option><option>Je travaille seul</option><option>2 à 5</option><option>6 à 20</option><option>Plus de 20</option></select></label>
-          <label class="f f-wide path-apprendre"><span>Ce que tu veux déléguer en premier</span>
-            <select name="premier"><option value="">Choisir</option><option>Mes visuels (affiches, identité visuelle)</option><option>Mes vidéos animées (motion design)</option><option>Le montage de mes vidéos</option><option>Mes documents et présentations</option><option>Mes tâches, devis et relances</option><option>Ma veille</option><option>Mes contenus (posts, scripts, newsletter)</option><option>Répondre à mes clients</option><option>Autre chose (je précise plus bas)</option></select></label>
+          <label class="f"><span>Prénom et nom</span><input name="nom" autocomplete="name"></label>
+          <label class="f"><span>Ton activité</span><input name="activite" placeholder="Ex. : restaurant, garage, cabinet"></label>
+          <label class="f f-wide"><span class="path-installer">Ce que l’agent doit faire</span><span class="path-apprendre">Ce que tu veux déléguer à tes agents</span><textarea name="tache" rows="3" placeholder="Ex. : répondre aux clients sur WhatsApp et prendre les rendez-vous"></textarea></label>
           <label class="f f-wide path-apprendre"><span>Combien de temps peux-tu consacrer chaque semaine à construire tes agents&nbsp;?</span>
             <small class="f-help">En dehors de ton point de 30 min avec nous.</small>
             <select name="temps"><option value="">Choisir</option><option>Moins d’1 h</option><option>1 à 2 h</option><option>2 à 4 h</option><option>Plus de 4 h</option></select></label>
-          <label class="f path-apprendre"><span>Déjà investi en IA&nbsp;? <small>(outil, formation, prestataire)</small></span>
-            <select name="invest"><option value="">Choisir</option><option>Oui</option><option>Non</option></select></label>
-          <label class="f f-wide path-installer"><span>L’agent que tu veux</span>
-            <select name="agent"><option value="">Choisir</option><option>Agent clientèle (WhatsApp, site)</option><option>Agent visuels</option><option>Agent vidéos</option><option>Agent documents</option><option>Agent gestion (devis, factures, relances)</option><option>Agent veille</option><option>Agent contenus</option><option>Automatisations entre mes outils</option><option>Outils IA pour mon équipe</option><option>Autre (je précise plus bas)</option></select></label>
-          <div class="f f-wide path-installer"><span>Tes outils actuels</span>
-            <div class="chips tools">
-              <label><input type="checkbox" name="outils" value="WhatsApp"><b>WhatsApp</b></label>
-              <label><input type="checkbox" name="outils" value="Site web"><b>Site web</b></label>
-              <label><input type="checkbox" name="outils" value="E-mail"><b>E-mail</b></label>
-              <label><input type="checkbox" name="outils" value="Réseaux sociaux"><b>Réseaux sociaux</b></label>
-              <label><input type="checkbox" name="outils" value="Google ou Microsoft"><b>Google ou Microsoft</b></label>
-              <label><input type="checkbox" name="outils" value="Logiciel de gestion ou de caisse"><b>Logiciel de gestion</b></label>
-              <label><input type="checkbox" name="outils" value="Autre"><b>Autre</b></label>
-            </div>
-          </div>
-          <label class="f path-installer"><span>Volume <small>(ex. messages clients par jour)</small></span>
-            <select name="volume"><option value="">Choisir</option><option>Moins de 10 par jour</option><option>10 à 50 par jour</option><option>50 à 200 par jour</option><option>Plus de 200 par jour</option><option>Je ne sais pas encore</option></select></label>
-          <label class="f path-installer"><span>Délai souhaité</span>
-            <select name="delai"><option value="">Choisir</option><option>Dès que possible</option><option>Dans le mois</option><option>Dans 2 à 3 mois</option><option>Pas pressé</option></select></label>
-          <div class="f f-wide dispo" data-anchor><span>Quand est-ce qu’on peut t’appeler&nbsp;? <small class="path-apprendre">(10-15 min)</small><small class="path-installer">(appel détaillé, 20-30 min)</small></span>
-            <p class="hint">Coche tous les créneaux qui t’arrangent&nbsp;: plus tu en coches, plus vite on t’appelle.</p>
-            <div class="slot">
+          <div class="f f-wide dispo"><span>Quand est-ce qu’on peut t’appeler&nbsp;? <small class="path-apprendre">(10-15 min)</small><small class="path-installer">(20-30 min)</small></span>
+                        <div class="slot">
               <div class="slot-h"><b>En semaine</b><i>lundi → vendredi</i></div>
               <div class="chips">
                 <label><input type="checkbox" name="semaine" value="18 h – 19 h"><b>18 h – 19 h</b></label>
@@ -297,48 +100,47 @@
                 <label><input type="checkbox" name="weekend" value="Le soir (18 h – 21 h)"><b>Le soir <small>18 h – 21 h</small></b></label>
               </div>
             </div>
-            <input class="slot-note" name="precision" placeholder="Une précision ? (facultatif)">
             <p class="tz"></p>
           </div>
-          <div class="f f-wide"><span>Envoyer à</span data-anchor>
+          <div class="f f-wide"><span>Qui t’appelle&nbsp;?</span>
             <div class="to">
               <label><input type="radio" name="to" value="boris" checked><img src="./img/boris.jpg" alt=""><b>Boris</b></label>
               <label><input type="radio" name="to" value="kevin"><img src="./img/kevin.jpg" alt=""><b>Kévin</b></label>
             </div>
           </div>
         </div>
-        <label class="f-q" for="tache" data-anchor><span class="path-apprendre">Qu’est-ce qui te prend le plus de temps chaque semaine&nbsp;?</span><span class="path-installer">Pour quelle tâche&nbsp;? Décris ce que l’agent doit faire</span></label>
-        <div class="composer composer-form glow">
-          <textarea id="tache" name="tache" rows="2" placeholder="Ex. : faire mes affiches, préparer les devis, répondre aux clients…"></textarea>
-          <button class="c-send" type="submit" aria-label="Envoyer"><svg viewBox="0 0 20 20"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
         <label class="engage path-apprendre"><input type="checkbox" name="budget"><i><svg><use href="#check"/></svg></i><span>Je confirme pouvoir investir <b>500 €</b> dès mon acceptation.</span></label>
         <label class="engage path-apprendre"><input type="checkbox" name="engage"><i><svg><use href="#check"/></svg></i><span>Je m’engage à avancer chaque semaine et à partager où j’en suis.</span></label>
         <label class="engage path-installer"><input type="checkbox" name="budgetInstall"><i><svg><use href="#check"/></svg></i><span>J’ai bien noté que la création d’un agent est <b>payante, sur devis</b>.</span></label>
         <p class="form-error" role="alert"></p>
-        <button class="btn btn-primary btn-wide" type="submit" data-anchor><span class="only-i">Envoyer ma demande</span><span class="only-a">Envoyer ma candidature</span></button>
-        <p class="form-foot">Ton message s’ouvre ensuite dans WhatsApp, prêt à envoyer.</p>
+        <button class="btn btn-primary btn-wide" type="submit"><span class="path-installer">Envoyer ma demande</span><span class="path-apprendre">Envoyer ma candidature</span></button>
+        <p class="form-foot">Ton message s’ouvre dans WhatsApp, prêt à envoyer.</p>
       </form>
+      </div>
+      <button class="btn btn-ghost btn-lg retour" type="button" data-va="installer" hidden>Demander un devis</button>
+    </section>
+
+    <section class="cc" id="cercle">
+      <div class="cc-p rv">
+        <div class="cc-t">
+          <span class="brand"><span class="brand-tile"><svg><use href="#seuil"/></svg></span><span class="brand-name">Le Cercle</span></span>
+          <h2>Tu préfères apprendre à les créer&nbsp;?</h2>
+          <p>Cinq personnes, deux mois. Tu construis tes agents, et on te suit chaque semaine.</p>
+          <p class="cc-x"><b>500&nbsp;€</b> pour 2 mois, à partir de janvier 2027</p>
+          <div class="places" data-places><div class="places-bar"><i></i></div><span class="places-t"><b data-places-text></b><span class="places-left" data-places-left></span></span></div>
+          <button class="btn btn-lg" type="button" data-va="apprendre">Candidater</button>
+        </div>
+        <img src="./img/porte-apprendre.webp" alt="" loading="lazy">
+      </div>
+      <div data-place="apprendre"></div>
     </section>
   </main>
 
-  <footer class="foot foot-dark">
-    <div class="foot-logo3d" aria-hidden="true" data-c1="#ffffff" data-c2="#c9d3e6" data-a1="#1d6bff" data-a2="#9cc4ff"><canvas></canvas></div>
-    <p class="foot-big">Mets tes agents IA<br><em>au travail.</em></p>
-    <div class="foot-row">
-      <a class="brand" href="#top"><span class="brand-tile"><svg><use href="#seuil"/></svg></span><span class="brand-name">Le Cercle <em>IA Business</em></span></a>
-      <span class="foot-by">Par Boris Koulevo &amp; Kévin Tiassou · <a href="../parlons-ia/">Parlons IA</a></span>
-      <a class="btn btn-primary btn-sm" href="#candidature"><span class="only-i">Demander un devis</span><span class="only-a">Candidater</span></a>
-    </div>
-  </footer>
+  <footer class="bas"><span>© 2026 Boris Koulevo &amp; Kévin Tiassou</span><a href="../parlons-ia/">Parlons IA</a><a href="../ressources/">Ressources gratuites</a></footer>
 
   <script src="./js/mascots.js?v=1"></script>
   <script src="./js/mascots-render.js?v=1"></script>
-  <script src="./js/page.js?v=16"></script>
-  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
-  <script type="module" src="./footer-logo.js?v=2"></script>
+  <script src="./js/court.js?v=1"></script>
   <script src="./inapp.js"></script>
-<script>(function(){var cs=[].slice.call(document.querySelectorAll('.sc'));function f(){cs.forEach(function(c,i){var n=cs[i+1];if(!n){c.style.transform='';return}var r=n.getBoundingClientRect(),top=parseFloat(getComputedStyle(c).top)||0,h=c.offsetHeight,p=Math.min(1,Math.max(0,1-(r.top-top)/h));c.style.transform='scale('+(1-p*0.06)+')';c.style.filter='brightness('+(1-p*0.06)+')'})}addEventListener('scroll',f,{passive:true});f();})();</script>
-<script>(function(){var fw=document.querySelector('.flip-word');if(!fw)return;var imgs=[].slice.call(document.querySelectorAll('.metier-ill img'));var cur='ton restaurant';new MutationObserver(function(){var t=fw.textContent.replace(/\u00a0/g,' ').trim();var hit=imgs.filter(function(im){return im.dataset.w===t})[0];if(hit&&t!==cur){cur=t;imgs.forEach(function(im){im.classList.toggle('on',im===hit)})}}).observe(fw,{childList:true,subtree:true,characterData:true});})();</script>
 </body>
 </html>
