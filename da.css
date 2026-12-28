@@ -33,7 +33,7 @@
 .tete .bt { background: #1d6bff; box-shadow: none; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 16px; }
 
 /* ---------- Mouvement (mouvement.js) ---------- */
-.mt { opacity: 0; transform: translateY(44px) scale(.97); }
+.mt { opacity: 0; transform: translateY(18px); }
 .mt.la { opacity: 1; transform: none; transition: opacity .6s calc(var(--i, 0) * 80ms), transform .95s calc(var(--i, 0) * 80ms) cubic-bezier(.2, 1, .3, 1); }
 .da main > section:first-child h1, .da .article-hero h1 { animation: monte .8s cubic-bezier(.2, 1, .3, 1) both; }
 .da main > section:first-child h1 + p, .da .article-hero .article-summary { animation: monte .8s .1s cubic-bezier(.2, 1, .3, 1) both; }

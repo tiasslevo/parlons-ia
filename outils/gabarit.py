@@ -2,13 +2,13 @@
 """Pose l'en-tête, la fin de page, le pied de page et la charte (da.css, da.js) sur toutes les pages
 de ressources, articles, skills et packs. À relancer après avoir ajouté une page ou changé un bloc ici :
     python3 outils/gabarit.py
-L'accueil (index.html) et le Cercle (cercle-ia-business/) ont leur propre mise en page : non touchés.
+L'accueil (index.html), les agents (agents/) et le Cercle (cercle-ia-business/) ont leur propre mise en page : non touchés.
 """
 import glob, os, re, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RACINE)
-V = "3"  # à augmenter quand da.css ou da.js change
+V = "4"  # à augmenter quand da.css ou da.js change
 CHAINE = "https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37"
 POLICES = "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&family=Montserrat:wght@400;700&display=swap"
 PAGES = sorted(
@@ -23,7 +23,7 @@ def entete(r, page):
   <header class="tete"><nav>
     <a class="lg" href="{r}"><img src="{r}assets/brand/parlons-ia-icon.svg" alt=""><span>Parlons <b>IA</b></span></a>
     <div class="nl"><a href="{r}ressources/"{ici}>Ressources</a><a class="ma" href="{r}parlons-ia/">La communauté</a><a class="ma" href="{CHAINE}" target="_blank" rel="noopener">La chaîne</a></div>
-    <a class="bt" href="{r}cercle-ia-business/">Agents IA</a>
+    <a class="bt" href="{r}agents/">Agents IA</a>
   </nav></header>
   <!-- /entete -->"""
 
@@ -32,9 +32,9 @@ def fin(r, page):
     return f"""<!-- fin -->
   <aside class="suite">
     <div><h2>Reçois la prochaine ressource <em>dès sa sortie.</em></h2><p>La chaîne WhatsApp est gratuite. Un message par ressource, avec le lien.</p><a class="bt" href="{CHAINE}" target="_blank" rel="noopener">Suivre la chaîne</a></div>
-    <div class="su2"><h2>Tu as <em>une entreprise&nbsp;?</em></h2><p>On crée un agent IA pour toi, et on l’installe.</p><a class="bt" href="{r}cercle-ia-business/">Voir les agents</a></div>
+    <div class="su2"><h2>Tu as <em>une entreprise&nbsp;?</em></h2><p>On crée un agent IA pour toi, et on l’installe.</p><a class="bt" href="{r}agents/">Voir les agents</a></div>
   </aside>
-  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="{r}">Accueil</a><a href="{r}ressources/">Ressources</a><a href="{r}parlons-ia/">La communauté</a><a href="{r}cercle-ia-business/">Agents IA</a><a href="{CHAINE}" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
+  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="{r}">Accueil</a><a href="{r}ressources/">Ressources</a><a href="{r}parlons-ia/">La communauté</a><a href="{r}agents/">Agents IA</a><a href="{CHAINE}" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
   <!-- /fin -->"""
 
 
@@ -77,7 +77,7 @@ def dessin(corps, r, page):
     d = DESSINS.get(page[:-len("index.html")])
     if d:
         i = corps.index("</p>", corps.index("</h1>")) + 4
-        corps = corps[:i] + f'\n        <div class="vi vh" style="background:{d[0]}"><res-dessin nom="{d[1]}"></res-dessin></div>' + corps[i:]
+        corps = corps[:i] + f'\n        <div class="vi vh" style="background:{d[0]}"><res-dessin joue nom="{d[1]}"></res-dessin></div>' + corps[i:]
     return corps
 
 

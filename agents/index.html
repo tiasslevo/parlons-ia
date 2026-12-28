@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un agent IA dans ton entreprise · Boris &amp; Kévin</title>
+  <meta name="description" content="On crée un agent IA et on l’installe dans ton entreprise. Il répond à tes clients, prépare tes devis et relance tes factures.">
+  <meta property="og:title" content="On installe un agent IA dans ton entreprise">
+  <meta property="og:description" content="Il répond à tes clients, prépare tes devis et relance tes factures. Sur devis.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../cercle-ia-business/brand/logos/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../cercle-ia-business/css/page.css?v=10">
+  <link rel="stylesheet" href="../cercle-ia-business/css/simple.css?v=4">
+  <link rel="stylesheet" href="../cercle-ia-business/css/agents.css?v=3">
+  <link rel="stylesheet" href="../cercle-ia-business/css/court.css?v=3">
+</head>
+<body data-path="installer">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="seuil" viewBox="14 12 40 46">
+      <path fill="none" stroke="currentColor" stroke-width="7.2" d="M18.10 54.00V30.00A16.40 16.40 0 0 1 50.90 30.00V54.00"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.28" d="M24.50 51.60V30.80A10.00 10.00 0 0 1 44.50 30.80V51.60"/>
+      <path d="M34.50 28.40Q35.40 33.10 40.10 34.00Q35.40 34.90 34.50 39.60Q33.60 34.90 28.90 34.00Q33.60 33.10 34.50 28.40Z"/>
+      <path d="M30.10 44.40H38.90L39.70 46.80H29.30Z"/>
+      <path d="M27.70 47.60H41.30L42.10 50.00H26.90Z"/>
+      <path d="M25.30 50.80H43.70L44.50 53.20H24.50Z"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 16 16"><path d="m4.2 8.3 2.5 2.5 5.1-5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cross" viewBox="0 0 16 16"><path d="m5 5 6 6M11 5l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="tt">
+    <a class="qui" href="../"><img src="../cercle-ia-business/img/boris.jpg" alt=""><img src="../cercle-ia-business/img/kevin.jpg" alt=""><span>Boris &amp; Kévin</span></a>
+    <a class="btn btn-primary" href="#demande">Demander un devis</a>
+  </header>
+
+  <main id="top">
+    <section class="he">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>On installe un agent&nbsp;IA dans <span class="flip"><span class="flip-word">ton entreprise</span></span></h1>
+      <p>Il répond à tes clients, prépare tes devis et relance tes factures.</p>
+      <a class="btn btn-primary btn-lg" href="#demande">Demander un devis</a>
+      <div class="lieu" aria-hidden="true">
+        <img class="on" data-w="ton entreprise" src="../cercle-ia-business/img/metier-entreprise.webp" alt="">
+        <img data-w="ton restaurant" src="../cercle-ia-business/img/metier-restaurant.webp" alt="">
+        <img data-w="ta boutique" src="../cercle-ia-business/img/metier-boutique.webp" alt="">
+        <img data-w="ton cabinet" src="../cercle-ia-business/img/metier-cabinet.webp" alt="">
+        <img data-w="ton agence" src="../cercle-ia-business/img/metier-agence.webp" alt="">
+      </div>
+    </section>
+
+    <!-- L'AGENT AU TRAVAIL : trois scènes jouées par js/court.js -->
+    <section class="tv" id="travail">
+      <h2 class="rv">Regarde-le travailler</h2>
+      <div class="choix rv" role="group" aria-label="Exemples de tâches"><button aria-pressed="true">Tes clients</button><button aria-pressed="false">Tes devis</button><button aria-pressed="false">Tes factures</button></div>
+      <p class="cadre"></p>
+      <div class="scene">
+        <div class="tetes" aria-hidden="true"><span class="mz" data-m="m-nuage"></span><span class="mz" data-m="m-spark"></span><span class="mz" data-m="m-bloc"></span></div>
+        <div class="ecran"><header><b></b><time></time></header><div class="fil" aria-live="off"></div></div>
+        <p class="fait"><svg><use href="#check"/></svg><span></span></p>
+      </div>
+      <p class="autre rv">Tu as une autre tâche&nbsp;? <a href="#demande">Dis-la-nous.</a></p>
+    </section>
+
+    <section class="et3" id="etapes">
+      <h2 class="rv">Comment ça se passe</h2>
+      <ol>
+        <li class="rv"><img src="../cercle-ia-business/img/q-point.webp" alt="" loading="lazy"><div><b>On t’appelle</b><p>Tu nous expliques la tâche et tes outils.</p></div></li>
+        <li class="rv" style="--rd:.08s"><img src="../cercle-ia-business/img/e-candidature.webp" alt="" loading="lazy"><div><b>Tu reçois un devis</b><p>Le prix dépend de la tâche. Les frais de fonctionnement sont écrits dedans.</p></div></li>
+        <li class="rv" style="--rd:.16s"><img src="../cercle-ia-business/img/offre-mise-en-place.webp" alt="" loading="lazy"><div><b>On l’installe</b><p>On te montre comment il marche, et on suit les premiers jours.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="dm" id="demande">
+      <h2 class="rv">Demande ton devis</h2>
+      <form class="form" id="form" novalidate>
+        <div class="fields">
+          <label class="f"><span>Prénom et nom</span><input name="nom" autocomplete="name"></label>
+          <label class="f"><span>Ton activité</span><input name="activite" placeholder="Ex. : restaurant, garage, cabinet"></label>
+          <label class="f f-wide"><span class="path-installer">Ce que l’agent doit faire</span><textarea name="tache" rows="3" placeholder="Ex. : répondre aux clients sur WhatsApp et prendre les rendez-vous"></textarea></label>
+          <div class="f f-wide dispo"><span>Quand est-ce qu’on peut t’appeler&nbsp;? <small class="path-installer">(20-30 min)</small></span>
+                        <div class="slot">
+              <div class="slot-h"><b>En semaine</b><i>lundi → vendredi</i></div>
+              <div class="chips">
+                <label><input type="checkbox" name="semaine" value="18 h – 19 h"><b>18 h – 19 h</b></label>
+                <label><input type="checkbox" name="semaine" value="19 h – 20 h"><b>19 h – 20 h</b></label>
+                <label><input type="checkbox" name="semaine" value="20 h – 21 h"><b>20 h – 21 h</b></label>
+                <label><input type="checkbox" name="semaine" value="21 h – 22 h"><b>21 h – 22 h</b></label>
+              </div>
+            </div>
+            <div class="slot">
+              <div class="slot-h"><b>Le week-end</b><i>samedi et dimanche</i></div>
+              <div class="chips">
+                <label><input type="checkbox" name="weekend" value="Le matin (9 h – 12 h)"><b>Le matin <small>9 h – 12 h</small></b></label>
+                <label><input type="checkbox" name="weekend" value="L’après-midi (14 h – 18 h)"><b>L’après-midi <small>14 h – 18 h</small></b></label>
+                <label><input type="checkbox" name="weekend" value="Le soir (18 h – 21 h)"><b>Le soir <small>18 h – 21 h</small></b></label>
+              </div>
+            </div>
+            <p class="tz"></p>
+          </div>
+          <div class="f f-wide"><span>Qui t’appelle&nbsp;?</span>
+            <div class="to">
+              <label><input type="radio" name="to" value="boris" checked><img src="../cercle-ia-business/img/boris.jpg" alt=""><b>Boris</b></label>
+              <label><input type="radio" name="to" value="kevin"><img src="../cercle-ia-business/img/kevin.jpg" alt=""><b>Kévin</b></label>
+            </div>
+          </div>
+        </div>
+        <label class="engage path-installer"><input type="checkbox" name="budgetInstall"><i><svg><use href="#check"/></svg></i><span>J’ai bien noté que la création d’un agent est <b>payante, sur devis</b>.</span></label>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-primary btn-wide" type="submit"><span class="path-installer">Envoyer ma demande</span></button>
+        <p class="form-foot">Ton message s’ouvre dans WhatsApp, prêt à envoyer.</p>
+      </form>
+    </section>
+
+    <p class="aussi">Tu préfères apprendre à créer tes agents&nbsp;? <a href="../cercle-ia-business/">Voir le Cercle</a></p>
+  </main>
+
+  <footer class="bas"><span>© 2026 Boris Koulevo &amp; Kévin Tiassou</span><a href="../parlons-ia/">Parlons IA</a><a href="../ressources/">Ressources gratuites</a></footer>
+
+  <script src="../cercle-ia-business/js/mascots.js?v=1"></script>
+  <script src="../cercle-ia-business/js/mascots-render.js?v=1"></script>
+  <script src="../cercle-ia-business/js/court.js?v=3"></script>
+  <script src="../cercle-ia-business/inapp.js"></script>
+</body>
+</html>

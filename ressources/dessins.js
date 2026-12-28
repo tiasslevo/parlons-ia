@@ -1,5 +1,5 @@
 // Les dessins des ressources, animés. Usage : <res-dessin nom="manuel"></res-dessin> dans un bloc positionné et coloré.
-// L'animation ne tourne que lorsque le dessin est à l'écran.
+// Au repos par défaut. L'attribut « joue » lance l'animation une fois, puis le dessin reste posé.
 (() => {
   const R = document.currentScript.src.replace(/ressources\/dessins\.js.*$/, "");
   const CSS = `*{box-sizing:border-box;margin:0}:host{position:absolute;inset:0;display:block;overflow:hidden;color:#111816;font-family:"Funnel Sans",sans-serif;text-align:left;line-height:1.2;pointer-events:none}
@@ -201,14 +201,21 @@ i{font-style:normal}
  "deux": "<div class=\"pap\" style=\"left:62px;top:60px;width:470px;height:610px;border-radius:14px;transform:rotate(3deg);padding:52px 46px\"><p style=\"font:600 58px/1.02 'Funnel Display';letter-spacing:-.035em\">Compte rendu</p><div class=\"li l1\" style=\"margin-top:36px\"></div><div class=\"li\" style=\"width:52%\"></div><div class=\"li l2\" style=\"margin-top:112px;width:92%\"></div><div class=\"li\"></div><div class=\"li\" style=\"width:40%\"></div></div>\n<div class=\"cu c1\" style=\"left:308px;top:290px\"><svg viewBox=\"0 0 24 26\"><path d=\"M3 2l17 10-8 2-4 8z\" fill=\"#0b8f55\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><b style=\"background:#0b8f55\">Toi</b></div>\n<div class=\"cu c2\" style=\"left:236px;top:508px\"><svg viewBox=\"0 0 24 26\"><path d=\"M3 2l17 10-8 2-4 8z\" fill=\"#e0632f\" stroke=\"#fff\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg><b style=\"background:#e0632f\">Claude</b></div>",
  "commandes": "<div style=\"overflow:hidden;left:104px;top:26px;width:392px;height:560px;object-fit:cover;object-position:50% 40%;border-radius:20px;box-shadow:0 40px 50px -18px #0008,0 12px 18px -8px #0004\"><img src=\"{R}ressources/commandes-chatgpt-images/img/ta-photo.webp\" class=\"cm\"><img src=\"{R}ressources/commandes-chatgpt-images/img/minimalposter.webp\" class=\"cm c9\"></div><div style=\"left:36px;top:520px;width:528px;height:128px;border-radius:66px;background:linear-gradient(#fff,#f1f3f7);box-shadow:0 34px 40px -14px #0008,0 10px 14px -6px #0004;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 42px;font:600 49px 'Funnel Sans';letter-spacing:-.03em\"><span class=\"tap\">/minimalposter</span><i class=\"go\" style=\"flex:none;width:88px;height:88px;border-radius:50%;background:#0b0f0d;display:grid;place-items:center\"><svg width=\"44\" height=\"44\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20V4M5 11l7-7 7 7\"/></svg></i></div>"
 };
-  const vu = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle("on", e.isIntersecting)), { rootMargin: "40px" });
+  const vu = new IntersectionObserver((l) => l.forEach(({ target: e, isIntersecting }) => {
+    if (!isIntersecting) return;
+    vu.unobserve(e); e.classList.add("on");
+    requestAnimationFrame(() => e.shadowRoot.getAnimations().forEach((a) => {
+      const fin = a.effect.getTiming().duration * (/^(ve|ro)$/.test(a.animationName) ? .71 : .84);
+      setTimeout(() => { a.pause(); a.currentTime = fin; }, fin);
+    }));
+  }), { threshold: .4 });
   const taille = new ResizeObserver((l) => l.forEach((e) => e.target.style.setProperty("--k", Math.min(e.contentRect.width / 600, e.contentRect.height / 750))));
   customElements.define("res-dessin", class extends HTMLElement {
     connectedCallback() {
       if (this.shadowRoot || !D[this.getAttribute("nom")]) return;
       this.setAttribute("aria-hidden", "true");
       this.attachShadow({ mode: "open" }).innerHTML = `<style>${CSS}</style><div class="o">${D[this.getAttribute("nom")].replaceAll("{R}", R)}</div>`;
-      vu.observe(this); taille.observe(this);
+      this.hasAttribute("joue") && vu.observe(this); taille.observe(this);
     }
   });
 })();

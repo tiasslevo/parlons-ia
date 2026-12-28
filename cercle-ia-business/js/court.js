@@ -14,7 +14,7 @@
 
   /* ---------- le lieu : le mot bascule, le dessin suit ---------- */
   const fw = $('.flip-word'), lieux = $$('.lieu img');
-  if (!reduce) (async () => {
+  if (fw && !reduce) (async () => {
     const pose = (w, cls) => { fw.textContent = ''; [...w].forEach((c, i) => { const s = document.createElement('span'); s.className = 'ch ' + cls; s.textContent = c === ' ' ? '\u00a0' : c; s.style.animationDelay = i * (cls === 'in' ? 28 : 14) + 'ms'; fw.append(s); }); };
     for (let i = 0; ; i = (i + 1) % lieux.length) {
       await wait(2900);
@@ -26,23 +26,23 @@
 
   /* ---------- l'agent au travail ---------- */
   // [qui, contenu, pause avant] ; qui : c = client, t = toi, a = agent, d = bloc de travail
-  const devis = [['Préparation des murs', '372 €'], ['Peinture, deux couches', '868 €'], ['Protection et nettoyage', '140 €'], ['Total', '1 380 €']];
+  const devis = [['Préparation des murs', '372 €'], ['Peinture, deux couches', '868 €'], ['Total', '1 240 €']];
   const SC = [
-    { h: 'WhatsApp de ta boutique', t: '21:47', l: [['c', 'Bonsoir, la veste verte existe en M ?'], ['a', 'Bonsoir ! Oui, il en reste deux, à 79 €. Je vous en garde une ?'], ['c', 'Oui, je passe demain'], ['a', 'C’est noté. On ouvre à 10 h, à demain !']], f: 'Une veste réservée' },
-    { h: 'Toi et ton agent', t: '14:05', l: [['t', 'Fais le devis de Mme Morel : 62 m² à peindre'], ['d', devis], ['a', 'Il est prêt. Je l’envoie ?'], ['t', 'Oui, envoie']], f: 'Devis envoyé à Mme Morel' },
-    { h: 'Factures en retard', t: '09:00', l: [['a', 'Deux factures sont en retard. Je m’en occupe.'], ['r', [['Garage Petit', '640 €', '12 jours'], ['Studio Nord', '1 200 €', '8 jours']]], ['a', 'Les deux clients sont relancés. Je te préviens dès qu’ils répondent.']], f: 'Deux relances envoyées' },
+    { k: 'Il est 21 h 47, ta boutique est fermée. Une cliente écrit.', q: { c: 'Ta cliente' }, h: 'WhatsApp de ta boutique', t: '21:47', l: [['c', 'Bonsoir, la veste verte existe en M ?'], ['a', 'Bonsoir ! Oui, il en reste deux, à 79 €. Je vous en garde une ?'], ['c', 'Oui, je passe demain'], ['a', 'C’est noté. On ouvre à 10 h, à demain !']], f: 'Une veste réservée' },
+    { k: 'Tu es sur un chantier. Tu demandes le devis par message.', q: { t: 'Toi' }, h: 'Toi et ton agent', t: '14:05', l: [['t', 'Devis pour Mme Morel, 62 m²'], ['d', devis], ['a', 'Il est prêt. Je l’envoie ?'], ['t', 'Oui, envoie']], f: 'Devis envoyé à Mme Morel' },
+    { k: 'Lundi, 9 h. Deux clients n’ont pas encore payé.', q: {}, h: 'Tes factures', t: '09:00', l: [['a', 'Deux factures sont en retard. Je m’en occupe.'], ['r', [['Garage Petit', '640 €', '12 jours'], ['Studio Nord', '1 200 €', '8 jours']]], ['a', 'Les deux clients sont relancés. Je te préviens dès qu’ils répondent.']], f: 'Deux relances envoyées' },
   ];
   const sc = $('.scene'), fil = $('.fil'), bt = $$('.choix button'), fait = $('.fait'), tetes = $$('.tetes .mz');
-  let tour = 0;
+  let tour = 0, noms = {};
   const bulle = ([q, c]) => {
     const d = document.createElement('div'); d.className = 'm ' + q;
     if (q === 'd') d.innerHTML = '<b>Devis</b>' + c.map(([a, b], i) => `<p style="--i:${i}"><span>${a}</span><span>${b}</span></p>`).join('');
     else if (q === 'r') d.innerHTML = c.map(([a, b, j], i) => `<p style="--i:${i}"><span><b>${a}</b><small>${b}, ${j} de retard</small></span><em>Relancé</em></p>`).join('');
-    else d.textContent = c;
+    else { const s = document.createElement('small'); s.textContent = noms[q] || 'Ton agent'; d.append(s, c); }
     return d;
   };
   async function joue(k) {
-    const moi = ++tour, S = SC[k];
+    const moi = ++tour, S = SC[k]; noms = S.q; $('.cadre').textContent = S.k;
     const p = async (ms) => { await wait(ms); while (!visible.has(sc) && moi === tour) await wait(250); return moi === tour; };
     bt.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
     tetes.forEach((e, i) => e.classList.toggle('la', i === k));
@@ -56,11 +56,10 @@
       if (m[0] === 'd' || m[0] === 'r') { if (!await p(2200)) return; }
     }
     if (!await p(700)) return;
-    fait.classList.add('on'); tetes[k].classList.remove('saute'); void tetes[k].offsetWidth; tetes[k].classList.add('saute');
-    if (await p(4200)) joue((k + 1) % SC.length);
+    fait.classList.add('on');
   }
   bt.forEach((b, i) => b.addEventListener('click', () => joue(i)));
-  joue(0);
+  if (sc) { io.observe(sc); joue(0); }
 
   /* ---------- formulaire ---------- */
   const NUMBERS = { boris: '33782988589', kevin: '33781270587' };
@@ -83,34 +82,17 @@
   $$('[data-places-left]').forEach((el) => { const n = PLACES.total - PLACES.reserved; el.textContent = n > 1 ? `il reste ${n} places` : n === 1 ? 'il reste 1 place' : 'complet'; });
   $$('[data-places] .places-bar i').forEach((el) => (el.style.width = `${Math.round((PLACES.reserved / PLACES.total) * 100)}%`));
 
-  /* ---------- un seul formulaire : sous « Demande ton devis », ou sous le Cercle ---------- */
-  let formSync = null;
-  function va(p, saut) {
-    document.body.dataset.path = p;
-    $(`[data-place="${p}"]`).append($('#form'));
-    $('.retour').hidden = p === 'installer';
-    formSync && formSync();
-    if (saut) $(p === 'installer' ? '#demande' : '[data-place="apprendre"]').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  }
-  $$('[data-va]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); va(b.dataset.va, true); }));
+  // anciens liens : le parcours « installer » du Cercle est devenu la page des agents
+  if (new URLSearchParams(location.search).get('parcours') === 'installer' && document.body.dataset.path === 'apprendre') location.replace('../agents/');
 
   const form = $('#form');
   if (form) {
     const err = $('.form-error', form);
     const path = () => (document.body.dataset.path === 'installer' ? 'installer' : 'apprendre');
-    const sync = () => {
-      const p = path();
-      $$('.path-apprendre', form).forEach((el) => (el.style.display = p === 'apprendre' ? '' : 'none'));
-      $$('.path-installer', form).forEach((el) => (el.style.display = p === 'installer' ? '' : 'none'));
-      err.textContent = '';
-    };
-    formSync = () => sync();
     $$('select', form).forEach((s) => {
       const paint = () => (s.style.color = s.value ? '' : 'var(--ink3)');
       s.addEventListener('change', paint); paint();
     });
-    va(new URLSearchParams(location.search).get('parcours') === 'apprendre' ? 'apprendre' : 'installer');
-    if (path() === 'apprendre') addEventListener('load', () => $('#cercle').scrollIntoView());
     const tz = $('.dispo .tz', form);
     if (tz) tz.textContent = DIFF === 0 ? `Heures de ${CITY}, là où tu es.` : `Heures de ${CITY}, là où tu es (${DIFF > 0 ? '+' : '−'}${Math.abs(DIFF)} h à Paris).`;
     form.addEventListener('submit', (ev) => {
@@ -160,7 +142,7 @@
         const extra = (learn ? [
           `Parcours : apprendre`,
           `Temps/semaine pour construire ses agents (hors point de 30 min) : ${v('temps')}`,
-          `Confirme pouvoir investir 500 € : ${form.budget.checked ? 'oui' : 'non'}`,
+          `Confirme pouvoir investir 500 € : ${form.elements.budget.checked ? 'oui' : 'non'}`,
         ] : [
           `Parcours : mise en place`,
           `A noté que c’est payant, sur devis : ${form.budgetInstall.checked ? 'oui' : 'non'}`,
@@ -172,7 +154,7 @@
           to: NAMES[to], intention: PATHS[p].label,
           // nouvelles clés (à lire dans l'Apps Script quand il sera mis à jour)
           parcours: p, offre: PATHS[p].offre, tacheSeule: v('tache'),
-          premier: learn ? v('premier') : '', temps: learn ? v('temps') : '', budget500: learn ? (form.budget.checked ? 'oui' : 'non') : '', engage: learn ? (form.engage.checked ? 'oui' : 'non') : '',
+          premier: learn ? v('premier') : '', temps: learn ? v('temps') : '', budget500: learn ? (form.elements.budget.checked ? 'oui' : 'non') : '', engage: learn ? (form.engage.checked ? 'oui' : 'non') : '',
           agent: learn ? '' : v('agent'), outils: '', volume: learn ? '' : v('volume'), delai: learn ? '' : v('delai'),
           budgetMiseEnPlace: learn ? '' : (form.budgetInstall.checked ? 'oui' : 'non') };
         try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data) }); } catch (e) {}
@@ -200,7 +182,7 @@
       <div class="cf-card cfx">
         <div class="cfx-body">
           <div class="cfx-head">
-            <span class="cfx-art"><img src="./img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
+            <span class="cfx-art"><img src="${learn ? './' : '../cercle-ia-business/'}img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
             <div><span class="cfx-k" id="cf-title">${learn ? 'Le Cercle' : 'Ton agent IA'}</span><p class="cfx-t">Avant d’envoyer ${learn ? 'ta candidature' : 'ta demande'}</p></div>
           </div>
           ${price}

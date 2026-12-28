@@ -18,17 +18,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="../da.js?v=3"></script>
+  <script src="../da.js?v=4"></script>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="./liste.css?v=4">
-  <link rel="stylesheet" href="../da.css?v=3">
+  <link rel="stylesheet" href="./liste.css?v=6">
+  <link rel="stylesheet" href="../da.css?v=4">
 </head>
 <body class="da min-h-screen flex flex-col antialiased">
   <!-- entete -->
   <header class="tete"><nav>
     <a class="lg" href="../"><img src="../assets/brand/parlons-ia-icon.svg" alt=""><span>Parlons <b>IA</b></span></a>
     <div class="nl"><a href="../ressources/" aria-current="page">Ressources</a><a class="ma" href="../parlons-ia/">La communauté</a><a class="ma" href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">La chaîne</a></div>
-    <a class="bt" href="../cercle-ia-business/">Agents IA</a>
+    <a class="bt" href="../agents/">Agents IA</a>
   </nav></header>
   <!-- /entete -->
 
@@ -37,40 +37,25 @@
       <div class="mx-auto max-w-4xl px-4 text-center">
         <h1 class="editorial-title">Tout ce qu’on montre <em>dans les vidéos.</em></h1>
         <p class="mt-4">Tu ouvres, tu copies, tu obtiens ton résultat. Tout est gratuit, sauf les quatre packs.</p>
-        <nav class="so" aria-label="Thèmes">
-          <a style="--i:0" href="#images"><span class="" style="background:#cfe0ff"><img src="./vignettes/portrait-rouge.webp" alt=""></span>Images</a>
-          <a style="--i:1" href="#packs"><span class="" style="background:#2f35d8"><img src="../accueil/f/krok2.jpg" alt=""></span>Packs</a>
-          <a style="--i:2" href="#textes"><span class="c" style="background:#ff8fb8"><img src="./vignettes/o-humain.webp" alt=""></span>Textes</a>
-          <a style="--i:3" href="#decisions"><span class="c" style="background:#7b61ff"><img src="./vignettes/o-conseil.webp" alt=""></span>Décisions</a>
-          <a style="--i:4" href="#ia"><span class="c" style="background:#12a565"><img src="./vignettes/o-caveman.webp" alt=""></span>Ton IA</a>
-          <a style="--i:5" href="#sites"><span class="c" style="background:#8d76ff"><img src="./vignettes/o-front.webp" alt=""></span>Ton site</a>
-        </nav>
+        <div class="th" role="group" aria-label="Thèmes"><button type="button" data-theme="" aria-pressed="true">Tout</button><button type="button" data-theme="images" aria-pressed="false">Images</button><button type="button" data-theme="textes" aria-pressed="false">Textes</button><button type="button" data-theme="decisions" aria-pressed="false">Décisions</button><button type="button" data-theme="ia" aria-pressed="false">Ton IA</button><button type="button" data-theme="sites" aria-pressed="false">Ton site</button><button type="button" data-theme="packs" aria-pressed="false">Packs</button></div>
       </div>
     </section>
 
     <!-- Toutes les cartes viennent de liste.js, la plus récente en premier -->
-    <div class="rs">
-      <a class="ve" data-vedette href="./manuel-avion/"></a>
-      <section id="images"><h2>Tes images</h2><p>Affiches, photos, portraits et logos, à partir de ce que tu as déjà.</p><div class="rg" data-liste="images"></div></section>
-      <section id="packs"><h2>Les packs</h2><p>La méthode complète, le guide PDF et les messages à copier. Tu paies une seule fois.</p><div class="rg" data-liste="packs"></div></section>
-      <section id="textes"><h2>Tes textes et documents</h2><p>Des textes qui te ressemblent, et de vrais fichiers.</p><div class="rg" data-liste="textes"></div></section>
-      <section id="decisions"><h2>Tes décisions</h2><p>Pour trouver ce qui cloche avant de te lancer.</p><div class="rg" data-liste="decisions"></div></section>
-      <section id="ia"><h2>Ton IA, mieux réglée</h2><p>Tu la règles une fois. Ensuite, elle travaille mieux.</p><div class="rg" data-liste="ia"></div></section>
-      <section id="sites"><h2>Ton site et tes réseaux</h2><p>Des pages soignées, et des posts qui te ressemblent.</p><div class="rg" data-liste="sites"></div></section>
-    </div>
+    <div class="rs"><div class="rg" data-liste></div></div>
   </main>
 
   <!-- fin -->
   <aside class="suite">
     <div><h2>Reçois la prochaine ressource <em>dès sa sortie.</em></h2><p>La chaîne WhatsApp est gratuite. Un message par ressource, avec le lien.</p><a class="bt" href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">Suivre la chaîne</a></div>
-    <div class="su2"><h2>Tu as <em>une entreprise&nbsp;?</em></h2><p>On crée un agent IA pour toi, et on l’installe.</p><a class="bt" href="../cercle-ia-business/">Voir les agents</a></div>
+    <div class="su2"><h2>Tu as <em>une entreprise&nbsp;?</em></h2><p>On crée un agent IA pour toi, et on l’installe.</p><a class="bt" href="../agents/">Voir les agents</a></div>
   </aside>
-  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../ressources/">Ressources</a><a href="../parlons-ia/">La communauté</a><a href="../cercle-ia-business/">Agents IA</a><a href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
+  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="../">Accueil</a><a href="../ressources/">Ressources</a><a href="../parlons-ia/">La communauté</a><a href="../agents/">Agents IA</a><a href="https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
   <!-- /fin -->
 
-  <script src="./liste.js?v=4"></script>
+  <script src="./liste.js?v=5"></script>
   <script src="../script.js"></script>
-  <script src="../ressources/dessins.js?v=3"></script>
-  <script src="../mouvement.js?v=3"></script>
+  <script src="../ressources/dessins.js?v=4"></script>
+  <script src="../mouvement.js?v=4"></script>
 </body>
 </html>
