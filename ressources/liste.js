@@ -3,10 +3,10 @@
 //   theme : images | packs | textes | decisions | ia | sites
 //   type  : ce que la personne trouve en ouvrant (« Prompt à copier », « Skill à installer »…) ; pour un pack, son prix
 //   visuel, au choix :
-//     photo: "canard"                fichier de ressources/vignettes, plein cadre (600 x 750)
-//     fond + photos: [a, b, c]       trois photos en éventail
-//     fond + objet: "manuel"         dessin animé de ressources/dessins.js
-//     fond + film ou affiches        les packs, images de accueil/f
+//     photo: "canard"                fichier de ressources/vignettes (600 x 750), posé en petit au centre de la case
+//     photos ou affiches: [a, b, c]  seule celle du milieu est montrée
+//     objet: "manuel"                dessin de ressources/dessins.js
+//     film: "koya"                   les packs, image de accueil/f
 window.RESSOURCES = [
   { theme: "ia", titre: "Écris comme un manuel d’avion", texte: "Une ligne dans tes instructions, et ton IA répond court et clair.", type: "Ligne à copier", lien: "ressources/manuel-avion/", fond: "#8fcbff", objet: "manuel" },
   { theme: "images", titre: "Tes portraits de studio, sans studio", texte: "Ta photo, un prompt, et ton visage reste le tien.", type: "Prompts à copier", lien: "ressources/portraits-ia/", fond: "#cfe0ff", photos: ["portrait-nb", "portrait-rouge", "portrait-rue"] },
@@ -41,13 +41,12 @@ window.RESSOURCES = [
   const racine = document.currentScript.src.replace(/ressources\/liste\.js.*$/, "");
   const V = racine + "ressources/vignettes/", F = racine + "accueil/f/", R = window.RESSOURCES;
   const img = (src, c, tot) => `<img class="${c}" src="${src}" alt=""${tot ? "" : ' loading="lazy"'}>`;
-  const eventail = (l) => l.map((s, i) => img(s, "e e" + (i + 1))).join("");
-  const visuel = (r, tot) => `<span class="vi" style="background:${r.fond || "#e4f6ec"}">${
+  const visuel = (r, tot) => `<span class="vi">${
     r.photo ? img(`${V}${r.photo}.webp`, "ph", tot)
-    : r.photos ? eventail(r.photos.map((p) => `${V}${p}.webp`))
-    : r.affiches ? eventail(r.affiches.map((p) => `${F}${p}.jpg`))
+    : r.photos ? img(`${V}${r.photos[1]}.webp`, "ph", tot)
+    : r.affiches ? img(`${F}${r.affiches[1]}.jpg`, "ph")
     : r.film ? img(`${F}${r.film}.jpg`, "te")
-    : `<res-dessin nom="${r.objet}"></res-dessin>`}</span>`;
+    : `<span class="ob"><res-dessin nom="${r.objet}"></res-dessin></span>`}</span>`;
 
   // une seule grille, toutes les cartes de la même taille ; les boutons du haut filtrent par thème
   const z = document.querySelector("[data-liste]"), b = [...document.querySelectorAll("[data-theme]")];
