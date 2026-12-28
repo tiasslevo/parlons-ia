@@ -94,7 +94,7 @@ a:hover .arrow{transform:translateX(3px)}
 .act-sm .act-t small{font-size:12px}
 .a-chan{padding:12px 14px}
 .a-chan .act-t b{font-size:16px}
-.duo-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.duo-btns{display:grid;gap:8px}
 .b2{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .4s var(--ease)}
 .b2:active{transform:scale(.97)}
 .b2 svg{width:19px;height:19px;flex:none}

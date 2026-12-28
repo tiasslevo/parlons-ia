@@ -213,15 +213,15 @@
   const WAIT_S = 10; // secondes de lecture avant de pouvoir confirmer
   const PATHS = {
     apprendre: { label: 'Cercle – apprendre', offre: '500 € · accompagnement de 2 mois' },
-    installer: { label: 'Cercle – mise en place', offre: 'Mise en place à partir de 500 €, sur devis' },
+    installer: { label: 'Cercle – mise en place', offre: 'Mise en place, sur devis' },
   };
   /* ---------- compteur de places (réglé par PLACES en haut du fichier) ---------- */
   $$('[data-places-text]').forEach((el) => (el.textContent = `${PLACES.reserved} places sur ${PLACES.total} déjà réservées`));
   $$('[data-places-left]').forEach((el) => { const n = PLACES.total - PLACES.reserved; el.textContent = n > 1 ? `il reste ${n} places` : n === 1 ? 'il reste 1 place' : 'complet'; });
   $$('[data-places] .places-bar i').forEach((el) => (el.style.width = `${Math.round((PLACES.reserved / PLACES.total) * 100)}%`));
 
-  /* ---------- parcours choisi : « apprendre » (défaut) ou « installer » ---------- */
-  // mémorisé dans l'URL (?parcours=installer) et dans localStorage
+  /* ---------- parcours choisi : « installer » (défaut) ou « apprendre » ---------- */
+  // mémorisé dans l'URL (?parcours=apprendre) et dans localStorage
   let formSync = null;
   const PATH_KEY = 'cercle-parcours';
   const validPath = (p) => (p === 'installer' || p === 'apprendre' ? p : null);
@@ -248,7 +248,7 @@
     return best;
   };
   function setPath(p, first) {
-    p = validPath(p) || 'apprendre';
+    p = validPath(p) || 'installer';
     const changed = document.body.dataset.path !== p;
     const anchor = changed && !first ? pickAnchor() : null;
     const before = anchor ? anchor.getBoundingClientRect().top : 0;
@@ -258,7 +258,7 @@
     placeSwitches();
     try { localStorage.setItem(PATH_KEY, p); } catch (e) {}
     const u = new URL(location.href);
-    if (p === 'apprendre') u.searchParams.delete('parcours'); else u.searchParams.set('parcours', p);
+    if (p === 'installer') u.searchParams.delete('parcours'); else u.searchParams.set('parcours', p);
     history.replaceState(null, '', u);
     if (formSync) formSync(p);
     if (anchor) {
@@ -274,7 +274,7 @@
   addEventListener('resize', placeSwitches);
   document.fonts?.ready.then(placeSwitches);
   let stored = null; try { stored = localStorage.getItem(PATH_KEY); } catch (e) {}
-  setPath(validPath(new URLSearchParams(location.search).get('parcours')) || validPath(stored) || 'apprendre', true);
+  setPath(validPath(new URLSearchParams(location.search).get('parcours')) || validPath(stored) || 'installer', true);
   // l'interrupteur du menu apparaît une fois celui du hero dépassé
   const heroSwitch = $('.hero .pswitch');
   const navTick = () => {
@@ -321,7 +321,7 @@
       if (!sem.length && !we.length) { err.textContent = 'Coche au moins un créneau pour qu’on puisse t’appeler.'; return; }
       if (learn && !form.budget.checked) { err.textContent = 'L’accompagnement coûte 500 € : coche la case pour confirmer que tu peux investir cette somme dès ton acceptation.'; return; }
       if (learn && !form.engage.checked) { err.textContent = 'Coche l’engagement à avancer chaque semaine.'; return; }
-      if (!learn && !form.budgetInstall.checked) { err.textContent = 'Une mise en place commence à 500 € : coche la case pour confirmer ce budget.'; return; }
+      if (!learn && !form.budgetInstall.checked) { err.textContent = 'La création d’un agent est payante, sur devis : coche la case pour confirmer que c’est noté.'; return; }
       err.textContent = '';
       const to = form.to.value;
       const lines = (learn ? [
@@ -348,7 +348,6 @@
         `Mes outils : ${outils.join(', ')}`,
         `Volume : ${v('volume')}`,
         `Délai souhaité : ${v('delai')}`,
-        'Je confirme un budget à partir de 500 € pour la mise en place.',
       ]).concat([
         '',
         `Disponible pour un appel (heure de ${CITY}) :`,
@@ -356,7 +355,7 @@
         we.length ? `• Le week-end : ${we.join(', ')}` : null,
         v('precision') ? `• Précision : ${v('precision')}` : null,
         '',
-        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai bien noté : à partir de 500 €, sur devis, avec des frais de fonctionnement à prévoir.',
+        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai bien noté : c’est payant, sur devis, avec des frais de fonctionnement à prévoir.',
       ]).filter((l) => l !== null);
       // Le Sheet ne lit que les anciennes clés : les réponses propres au parcours partent sous leurs clés
       // ET sont recopiées dans « tache » (colonne « Ce qui prend du temps »).
@@ -373,7 +372,7 @@
           `Outils : ${outils.join(', ')}`,
           `Volume : ${v('volume')}`,
           `Délai : ${v('delai')}`,
-          `Confirme budget à partir de 500 € : ${form.budgetInstall.checked ? 'oui' : 'non'}`,
+          `A noté que c’est payant, sur devis : ${form.budgetInstall.checked ? 'oui' : 'non'}`,
         ]).join(' · ');
         const data = { nom: v('nom'), profil: learn ? v('profil') : '', activite: v('activite'), equipe: v('equipe'), invest: learn ? v('invest') : '',
           tache: `${v('tache')}\n— ${extra}`,
@@ -399,19 +398,19 @@
     o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'cf-title');
     const price = learn
       ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois d’accompagnement</span></div><em>Réglé après l’appel, si ta candidature est acceptée</em></div>`
-      : `<div class="cfx-price"><div><span>à partir de</span><b>500 €</b><span>sur devis</span></div><em>Selon la complexité. Les frais de fonctionnement (hébergement, numéro WhatsApp, IA) sont détaillés au devis.</em></div>`;
+      : `<div class="cfx-price"><div><b>Sur devis</b></div><em>Selon la complexité. Les frais de fonctionnement (hébergement, numéro WhatsApp, IA) sont détaillés au devis.</em></div>`;
     const intro = learn
       ? 'On t’accompagne personnellement pendant 2 mois, jusqu’à ce que tes agents tournent.'
       : 'On crée ton agent et on l’installe dans tes outils.';
     const items = learn
-      ? ['Créer tes agents IA, un par travail à déléguer', 'Un point individuel de 30 min chaque semaine', 'Des retours sur ton travail et le groupe', 'Accès illimité aux formations et ressources Parlons IA']
+      ? ['Créer tes agents IA, un par travail à déléguer', 'Un point individuel de 30 min chaque semaine', 'Des retours sur ton travail et le groupe', 'Toutes les ressources Parlons IA, et les formations dès leur sortie']
       : ['Un appel détaillé sur ton besoin', 'Un devis clair, selon la complexité', 'Ton agent construit et installé dans tes outils', 'La prise en main, puis un suivi des premiers jours'];
     o.innerHTML = `
       <div class="cf-card cfx">
         <div class="cfx-body">
           <div class="cfx-head">
             <span class="cfx-art"><img src="./img/${learn ? 'porte-apprendre' : 'porte-installer'}.webp" alt=""></span>
-            <div><span class="cfx-k" id="cf-title">${learn ? 'Créer mes agents' : 'On les crée pour moi'}</span><p class="cfx-t">Avant d’envoyer ta candidature</p></div>
+            <div><span class="cfx-k" id="cf-title">${learn ? 'Créer mes agents' : 'On les crée pour moi'}</span><p class="cfx-t">Avant d’envoyer ${learn ? 'ta candidature' : 'ta demande'}</p></div>
           </div>
           ${price}
           <p class="cfx-s">${intro}</p>
@@ -433,8 +432,8 @@
         note.innerHTML = `Le bouton s’active dans <b>${left} s</b>, le temps de tout lire.`;
       } else {
         ok.disabled = false;
-        lab.textContent = 'C’est bon, j’envoie ma candidature';
-        note.textContent = 'Tu peux envoyer ta candidature.';
+        lab.textContent = `C’est bon, j’envoie ma ${learn ? 'candidature' : 'demande'}`;
+        note.textContent = `Tu peux envoyer ta ${learn ? 'candidature' : 'demande'}.`;
       }
     };
     paint();

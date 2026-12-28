@@ -48,12 +48,12 @@ function setupInAppNotice() {
   overlay.setAttribute("aria-labelledby", "inapp-title");
   overlay.innerHTML = `
     <div class="inapp-card">
-      <h2 id="inapp-title">Ouvrez cette page dans votre navigateur</h2>
-      <p>Vous êtes dans le navigateur de ${app}. Les liens WhatsApp (chaîne, communauté, contact) ne s'y ouvrent pas.</p>
+      <h2 id="inapp-title">Ouvre cette page dans ton navigateur</h2>
+      <p>Tu es dans le navigateur de ${app}. Les liens WhatsApp (chaîne, communauté, contact) ne s'y ouvrent pas.</p>
       <button type="button" class="inapp-btn inapp-primary" data-inapp-copy>Copier le lien</button>
-      <p class="inapp-after">Puis collez-le dans Chrome ou Safari.</p>
+      <p class="inapp-after">Puis colle-le dans Chrome ou Safari.</p>
       <div class="inapp-steps">
-        Autre solution : appuyez sur <strong>•••</strong> en haut à droite, puis <strong>« Ouvrir dans le navigateur »</strong>.
+        Autre solution : appuie sur <strong>•••</strong> en haut à droite, puis <strong>« Ouvrir dans le navigateur »</strong>.
       </div>
     </div>`;
   document.body.appendChild(overlay);
