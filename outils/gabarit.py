@@ -8,7 +8,7 @@ import glob, os, re, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RACINE)
-V = "2"  # à augmenter quand da.css ou da.js change
+V = "3"  # à augmenter quand da.css ou da.js change
 CHAINE = "https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37"
 POLICES = "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&family=Montserrat:wght@400;700&display=swap"
 PAGES = sorted(
@@ -22,8 +22,8 @@ def entete(r, page):
     return f"""<!-- entete -->
   <header class="tete"><nav>
     <a class="lg" href="{r}"><img src="{r}assets/brand/parlons-ia-icon.svg" alt=""><span>Parlons <b>IA</b></span></a>
-    <div class="nl"><a href="{r}ressources/"{ici}>Ressources</a><a class="ma" href="{r}#agents">Un agent pour toi</a><a class="ma" href="{r}#chaine">La chaîne</a></div>
-    <a class="bt" href="{r}cercle-ia-business/">Le Cercle</a>
+    <div class="nl"><a href="{r}ressources/"{ici}>Ressources</a><a class="ma" href="{r}parlons-ia/">La communauté</a><a class="ma" href="{CHAINE}" target="_blank" rel="noopener">La chaîne</a></div>
+    <a class="bt" href="{r}cercle-ia-business/">Agents IA</a>
   </nav></header>
   <!-- /entete -->"""
 
@@ -32,9 +32,9 @@ def fin(r, page):
     return f"""<!-- fin -->
   <aside class="suite">
     <div><h2>Reçois la prochaine ressource <em>dès sa sortie.</em></h2><p>La chaîne WhatsApp est gratuite. Un message par ressource, avec le lien.</p><a class="bt" href="{CHAINE}" target="_blank" rel="noopener">Suivre la chaîne</a></div>
-    <div class="su2"><h2>Et si un agent IA <em>s’en occupait&nbsp;?</em></h2><p>Au Cercle, on crée l’agent de ton activité. Ou on t’apprend à le créer.</p><a class="bt" href="{r}cercle-ia-business/">Voir le Cercle</a></div>
+    <div class="su2"><h2>Tu as <em>une entreprise&nbsp;?</em></h2><p>On crée un agent IA pour toi, et on l’installe.</p><a class="bt" href="{r}cercle-ia-business/">Voir les agents</a></div>
   </aside>
-  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="{r}">Accueil</a><a href="{r}ressources/">Ressources</a><a href="{r}cercle-ia-business/">Le Cercle</a><a href="{CHAINE}" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
+  <footer class="pied"><div><span>© 2026 Parlons IA · Boris &amp; Kévin</span><nav aria-label="Pied de page"><a href="{r}">Accueil</a><a href="{r}ressources/">Ressources</a><a href="{r}parlons-ia/">La communauté</a><a href="{r}cercle-ia-business/">Agents IA</a><a href="{CHAINE}" target="_blank" rel="noopener">La chaîne</a></nav></div></footer>
   <!-- /fin -->"""
 
 
@@ -65,6 +65,20 @@ def ote_carte(t, repere):
                 break
         t = t[:a].rstrip() + "\n" + t[j:].lstrip("\n")
     return t
+
+
+LISTE = open("ressources/liste.js", encoding="utf-8").read()
+DESSINS = {m[0]: (m[1], m[2]) for m in re.findall(r'lien: "([^"]+)", fond: "([^"]+)", objet: "([^"]+)"', LISTE)}
+
+
+def dessin(corps, r, page):
+    """Pose en haut de la page le dessin animé de sa carte (voir ressources/liste.js)."""
+    corps = re.sub(r'\s*<div class="vi vh".*?</div>', "", corps, flags=re.S)
+    d = DESSINS.get(page[:-len("index.html")])
+    if d:
+        i = corps.index("</p>", corps.index("</h1>")) + 4
+        corps = corps[:i] + f'\n        <div class="vi vh" style="background:{d[0]}"><res-dessin nom="{d[1]}"></res-dessin></div>' + corps[i:]
+    return corps
 
 
 def ote_pastilles(t):
@@ -110,10 +124,13 @@ for page in PAGES:
     a, z = t.index("<main"), t.index("</main>")
     corps = ote_carte(t[a:z], "data-community-url")
     corps = ote_carte(corps, 'class="dc-cercle"')
-    corps = ote_pastilles(corps)
+    corps = dessin(ote_pastilles(corps), r, page)
     t = t[:a] + corps + t[z:]
     u = bloc(t, "fin", fin(r, page), r"<footer.*?</footer>")
     t = u or t.replace("</main>", "</main>\n\n  " + fin(r, page), 1)
+    t = re.sub(r'\s*<script src="[./]*(?:mouvement|ressources/dessins)\.js[^>]*></script>', "", t)
+    scripts = f'  <script src="{r}ressources/dessins.js?v={V}"></script>\n  <script src="{r}mouvement.js?v={V}"></script>\n'
+    t = t.replace("</body>", scripts + "</body>", 1)
     if t != avant:
         open(page, "w", encoding="utf-8").write(t)
         print("mis à jour :", page)

@@ -5,18 +5,19 @@
 //   visuel, au choix :
 //     photo: "canard"                fichier de ressources/vignettes, plein cadre (600 x 750)
 //     fond + photos: [a, b, c]       trois photos en éventail
-//     fond + objet: "manuel"         dessin détouré, ressources/vignettes/o-manuel.webp (fabriqué par outils/dessins)
+//     photo + suite: ["a", "b"]      les photos se découvrent l'une après l'autre (avant, puis après)
+//     fond + objet: "manuel"         dessin animé de ressources/dessins.js
 //     fond + film ou affiches        les packs, images de accueil/f
 window.RESSOURCES = [
   { theme: "ia", titre: "Écris comme un manuel d’avion", texte: "Une ligne dans tes instructions, et ton IA répond court et clair.", type: "Ligne à copier", lien: "ressources/manuel-avion/", fond: "#8fcbff", objet: "manuel" },
   { theme: "images", titre: "Tes portraits de studio, sans studio", texte: "Ta photo, un prompt, et ton visage reste le tien.", type: "Prompts à copier", lien: "ressources/portraits-ia/", fond: "#cfe0ff", photos: ["portrait-nb", "portrait-rouge", "portrait-rue"] },
   { theme: "decisions", titre: "Trouve la faille de ton projet", texte: "Ton IA attaque ton idée, puis te donne le plan de la semaine.", type: "Prompts à copier", lien: "ressources/decider-avec-ia/", fond: "#ffc93c", objet: "faille" },
   { theme: "images", titre: "301 commandes pour tes images", texte: "Tu importes ta photo, tu tapes la commande.", type: "Commandes à copier", lien: "ressources/commandes-chatgpt-images/", fond: "#2f35d8", objet: "commandes" },
-  { theme: "images", titre: "Refais une affiche vue sur Pinterest", texte: "ChatGPT la refait avec ton produit et tes infos.", type: "Prompt à copier", lien: "articles/affiche-pinterest/", photo: "canard" },
-  { theme: "images", titre: "Un logo sans les clichés de l’IA", texte: "Le skill, puis ton logo mis en situation.", type: "Skill à installer", lien: "articles/logo-sans-cliches/", photo: "devanture" },
-  { theme: "images", titre: "Ta photo produit en visuel pub", texte: "Une photo au téléphone, l’étiquette reste intacte.", type: "Prompt à copier", lien: "articles/product-photo-prompt/", photo: "karite" },
-  { theme: "images", titre: "Tes photos stylées, sans studio", texte: "Une photo Pinterest, ton selfie, la même scène.", type: "Prompt à copier", lien: "articles/photos-stylees/", photo: "foule" },
-  { theme: "images", titre: "Des affiches propres et lisibles", texte: "Un modèle à remplir, pour chaque affiche.", type: "Prompt à copier", lien: "articles/poster-prompt/", photo: "assiette" },
+  { theme: "images", titre: "Refais une affiche vue sur Pinterest", texte: "ChatGPT la refait avec ton produit et tes infos.", type: "Prompt à copier", lien: "articles/affiche-pinterest/", photo: "boeuf", suite: ["canard"] },
+  { theme: "images", titre: "Un logo sans les clichés de l’IA", texte: "Le skill, puis ton logo mis en situation.", type: "Skill à installer", lien: "articles/logo-sans-cliches/", photo: "logo", suite: ["devanture", "camion"] },
+  { theme: "images", titre: "Ta photo produit en visuel pub", texte: "Une photo au téléphone, l’étiquette reste intacte.", type: "Prompt à copier", lien: "articles/product-photo-prompt/", photo: "karite-avant", suite: ["karite"] },
+  { theme: "images", titre: "Tes photos stylées, sans studio", texte: "Une photo Pinterest, ton selfie, la même scène.", type: "Prompt à copier", lien: "articles/photos-stylees/", photo: "selfie", suite: ["foule"] },
+  { theme: "images", titre: "Des affiches propres et lisibles", texte: "Un modèle à remplir, pour chaque affiche.", type: "Prompt à copier", lien: "articles/poster-prompt/", photo: "assiette", suite: ["epices", "affiche-karite"] },
   { theme: "decisions", titre: "Cinq conseillers pour ton idée", texte: "Ils se disputent, se relisent à l’aveugle, et un président tranche.", type: "Prompt à copier", lien: "skills/conseil/", fond: "#7b61ff", objet: "conseil" },
   { theme: "decisions", titre: "Un vrai plan avant de te lancer", texte: "L’IA t’interroge une question à la fois, avec une réponse déjà proposée.", type: "Skill à installer", lien: "skills/grill-me/", fond: "#ffb8d2", objet: "grill" },
   { theme: "decisions", titre: "Creuse une idée avant d’écrire", texte: "Claude te pose les bonnes questions avant de produire quoi que ce soit.", type: "Skill à installer", lien: "skills/brainstorming-fr/", fond: "#d3f3e1", objet: "brain" },
@@ -43,11 +44,11 @@ window.RESSOURCES = [
   const img = (src, c, tot) => `<img class="${c}" src="${src}" alt=""${tot ? "" : ' loading="lazy"'}>`;
   const eventail = (l) => l.map((s, i) => img(s, "e e" + (i + 1))).join("");
   const visuel = (r, tot) => `<span class="vi" style="background:${r.fond || "#e4f6ec"}">${
-    r.photo ? img(`${V}${r.photo}.webp`, "ph", tot)
+    r.photo ? img(`${V}${r.photo}.webp`, "ph", tot) + (r.suite || []).map((p, i) => img(`${V}${p}.webp`, `ph s${r.suite.length}${i}`)).join("")
     : r.photos ? eventail(r.photos.map((p) => `${V}${p}.webp`))
     : r.affiches ? eventail(r.affiches.map((p) => `${F}${p}.jpg`))
-    : r.film ? img(`${F}${r.film}.jpg`, "te")
-    : img(`${V}o-${r.objet}.webp`, "ob", tot)}</span>`;
+    : r.film ? `<video class="te" src="${F}${r.film}.mp4" poster="${F}${r.film}.jpg" data-film muted loop playsinline preload="none"></video>`
+    : `<res-dessin nom="${r.objet}"></res-dessin>`}</span>`;
 
   // la plus récente, en grand
   document.querySelectorAll("[data-vedette]").forEach((v) => {

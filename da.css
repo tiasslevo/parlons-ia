@@ -1,3 +1,6 @@
+@view-transition { navigation: auto; }
+::view-transition-group(visuel) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .9, .2, 1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 /* Parlons IA : charte « Funnel » pour les ressources, articles, skills et packs.
    Chargée en dernier dans chaque page (body.da). L'accueil a sa propre feuille : accueil/accueil.css.
    L'en-tête, la fin de page et le pied de page sont posés par outils/gabarit.py. */
@@ -27,7 +30,17 @@
 .bt:active { transform: scale(.98); }
 .bt.s { background: #fff; color: var(--n); box-shadow: inset 0 0 0 1.5px var(--l); }
 .bt.s:hover { filter: none; box-shadow: inset 0 0 0 1.5px var(--v); }
-.tete .bt { min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 16px; }
+.tete .bt { background: #1d6bff; box-shadow: none; min-height: 44px; padding: 0 17px; border-radius: 14px; font-size: 16px; }
+
+/* ---------- Mouvement (mouvement.js) ---------- */
+.mt { opacity: 0; transform: translateY(44px) scale(.97); }
+.mt.la { opacity: 1; transform: none; transition: opacity .6s calc(var(--i, 0) * 80ms), transform .95s calc(var(--i, 0) * 80ms) cubic-bezier(.2, 1, .3, 1); }
+.da main > section:first-child h1, .da .article-hero h1 { animation: monte .8s cubic-bezier(.2, 1, .3, 1) both; }
+.da main > section:first-child h1 + p, .da .article-hero .article-summary { animation: monte .8s .1s cubic-bezier(.2, 1, .3, 1) both; }
+@keyframes monte { from { opacity: 0; transform: translateY(26px); } }
+.vh { position: relative; display: block; width: 100%; max-width: 760px; height: min(88vw, 420px); margin: 28px auto 0; border-radius: 30px; overflow: hidden; view-transition-name: visuel; }
+.tete { view-transition-name: tete; }
+@media (prefers-reduced-motion: reduce) { .da h1, .da h1 + p, .da .article-summary { animation: none !important; } }
 
 /* ---------- Titres et textes ---------- */
 .da .editorial-title, .da .article-title, .da .display-section, .da .display-hero, .da .article-section-title, .da .pack-title, .da .font-serif, .da .dc-prompt-title, .da .join-title, .da .article-modal-title, .da .pack-price, .da .stat-number, .da .guide-body h1, .da .guide-body h2, .da .guide-body h3, .da .contest-stat-card strong {
@@ -225,10 +238,10 @@
 .suite h2 { font: 500 clamp(28px, 7.4vw, 38px)/1.07 "Funnel Display", sans-serif; letter-spacing: -.03em; text-wrap: balance; }
 .suite p { margin: 12px 0 22px; font-size: 17.5px; color: var(--g); text-wrap: pretty; }
 .suite .bt { width: 100%; margin-top: auto; }
-.suite .su2 { background: radial-gradient(90% 80% at 86% 104%, #5546c9, #0000 70%), linear-gradient(160deg, #2a2168, #1b1550); color: #fff; }
-.da .suite .su2 em { background-image: linear-gradient(95deg, #a9a4ff, #ffc9e6); }
-.suite .su2 p { color: #d3cff2; }
-.suite .su2 .bt { background: #fff; color: #17123f; box-shadow: none; }
+.suite .su2 { background: radial-gradient(90% 90% at 88% 108%, #7db2ff, #0000 70%), linear-gradient(160deg, #1d6bff, #1552d6); color: #fff; }
+.da .suite .su2 em { background-image: linear-gradient(95deg, #cfe2ff, #fff); }
+.suite .su2 p { color: #e0ebff; }
+.suite .su2 .bt { background: #fff; color: #1552d6; box-shadow: none; }
 
 /* ---------- Pied de page ---------- */
 .pied { font-size: 15px; color: var(--g); }
