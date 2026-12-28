@@ -28,10 +28,10 @@ window.RESSOURCES = [
   { groupe: "claude", titre: "Ton compte Instagram avec Claude", texte: "13 skills : idées, Reels, légendes, planning, commentaires.", lien: "skills/instagram-agent/" },
   { groupe: "claude", titre: "Un CV adapté à chaque offre", texte: "Ton CV réécrit pour le poste que tu vises.", lien: "skills/tailored-resume-generator/" },
   { groupe: "claude", titre: "Écrire un document à deux", texte: "Propositions, comptes rendus, guides : Claude structure avec toi.", lien: "skills/doc-coauthoring/" },
-  { groupe: "packs", titre: "Ta marque et tes affiches", texte: "Ta charte, puis toutes tes affiches dans ton style.", lien: "articles/branding-chatgpt/", prix: "5 000 FCFA", euros: "7,60 €", fond: "#2f35d8", affiches: ["krok3", "krok2", "krok1"] },
-  { groupe: "packs", titre: "Ton film animé", texte: "Ton produit ou ton service, présenté par un vrai film.", lien: "articles/pub-motion-design-claude/", prix: "6 500 FCFA", euros: "9,90 €", fond: "#ffb39c", film: "koya" },
-  { groupe: "packs", titre: "Tes vidéos montées", texte: "Tu te filmes, Claude coupe, habille et rythme.", lien: "articles/skill-montage/", prix: "6 500 FCFA", euros: "9,90 €", fond: "#cfe0ff", film: "montage" },
-  { groupe: "packs", titre: "Ton personnage dessiné", texte: "Il explique à ta place, d’une vidéo à l’autre.", lien: "articles/video-faceless/", prix: "5 000 FCFA", euros: "7,60 €", fond: "#ffd966", film: "faceless" }
+  { groupe: "packs", titre: "Ta marque et tes affiches", texte: "Ta charte, puis toutes tes affiches dans ton style.", lien: "articles/branding-chatgpt/", euros: "7,60 €", fond: "#2f35d8", affiches: ["krok3", "krok2", "krok1"] },
+  { groupe: "packs", titre: "Ton film animé", texte: "Ton produit ou ton service, présenté par un vrai film.", lien: "articles/pub-motion-design-claude/", euros: "9,90 €", fond: "#ffb39c", film: "koya" },
+  { groupe: "packs", titre: "Tes vidéos montées", texte: "Tu te filmes, Claude coupe, habille et rythme.", lien: "articles/skill-montage/", euros: "9,90 €", fond: "#cfe0ff", film: "montage" },
+  { groupe: "packs", titre: "Ton personnage dessiné", texte: "Il explique à ta place, d’une vidéo à l’autre.", lien: "articles/video-faceless/", euros: "7,60 €", fond: "#ffd966", film: "faceless" }
 ];
 
 (() => {
@@ -47,7 +47,7 @@ window.RESSOURCES = [
     const anime = z.hasAttribute("data-anime"), f = racine + "accueil/f/";
     z.innerHTML = un("packs").map((r) => `<a href="${racine + r.lien}"><span class="vi" style="background:${r.fond}">${r.film
       ? (anime ? `<video data-v src="${f + r.film}.mp4" poster="${f + r.film}.jpg" muted loop playsinline preload="none"></video>` : `<img class="te" src="${f + r.film}.jpg" alt="" loading="lazy">`)
-      : r.affiches.map((a, i) => `<img class="a${i + 1}" src="${f + a}.jpg" alt="" loading="lazy">`).join("")}</span><b>${r.titre}</b><small>${r.texte}</small><em>${r.euros} <i>· ${r.prix}</i></em></a>`).join("");
+      : r.affiches.map((a, i) => `<img class="a${i + 1}" src="${f + a}.jpg" alt="" loading="lazy">`).join("")}</span><b>${r.titre}</b><small>${r.texte}</small><em>${r.euros}</em></a>`).join("");
   });
 
   // la dernière ressource : pastille de l'accueil et grande carte de la page Ressources
