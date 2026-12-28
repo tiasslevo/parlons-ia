@@ -8,7 +8,7 @@ import glob, os, re, sys
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RACINE)
-V = "1"  # à augmenter quand da.css ou da.js change
+V = "2"  # à augmenter quand da.css ou da.js change
 CHAINE = "https://whatsapp.com/channel/0029VbCaX96EgGfOFW6Isc37"
 POLICES = "https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600;700&family=Montserrat:wght@400;700&display=swap"
 PAGES = sorted(
@@ -67,6 +67,21 @@ def ote_carte(t, repere):
     return t
 
 
+def ote_pastilles(t):
+    """Retire les petites pastilles posées au-dessus des titres (Pack, Ressource gratuite, Prompt…)."""
+    motif = re.compile(r'<span class="(?:article-kicker|[^"]*rounded-full[^"]*uppercase)[^"]*"[^>]*>')
+    while (m := motif.search(t)):
+        prof = 0
+        for s in re.finditer(r"<span\b|</span>", t[m.start():]):
+            prof += 1 if s.group(0) != "</span>" else -1
+            if prof == 0:
+                t = t[:m.start()].rstrip() + "\n" + t[m.start() + s.end():].lstrip("\n")
+                break
+        else:
+            return t
+    return t
+
+
 for page in PAGES:
     t = avant = open(page, encoding="utf-8").read()
     r = "../" * page.count("/")
@@ -95,6 +110,7 @@ for page in PAGES:
     a, z = t.index("<main"), t.index("</main>")
     corps = ote_carte(t[a:z], "data-community-url")
     corps = ote_carte(corps, 'class="dc-cercle"')
+    corps = ote_pastilles(corps)
     t = t[:a] + corps + t[z:]
     u = bloc(t, "fin", fin(r, page), r"<footer.*?</footer>")
     t = u or t.replace("</main>", "</main>\n\n  " + fin(r, page), 1)

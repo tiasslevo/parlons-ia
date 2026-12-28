@@ -1,65 +1,63 @@
-// La liste des ressources : une seule source pour la page Ressources et l'accueil.
-// Nouvelle ressource : l'ajouter EN PREMIER. Elle s'affiche alors en grand sur la page Ressources
-// et dans la pastille « Vu en vidéo » de l'accueil (champ court).
-//   groupe : images | decisions | claude | packs      lien et image : depuis la racine du site
-//   image : fichier de ressources/vignettes (600 x 750) ; sans image, mettre « exemple » si elle passe en premier
+// Les ressources du site : une seule liste, dont vient toute la page Ressources.
+// Nouvelle ressource : l'ajouter EN PREMIER. Elle passe alors en grand, tout en haut de la page.
+//   theme : images | packs | textes | decisions | ia | sites
+//   type  : ce que la personne trouve en ouvrant (« Prompt à copier », « Skill à installer »…) ; pour un pack, son prix
+//   visuel, au choix :
+//     photo: "canard"                fichier de ressources/vignettes, plein cadre (600 x 750)
+//     fond + photos: [a, b, c]       trois photos en éventail
+//     fond + objet: "manuel"         dessin détouré, ressources/vignettes/o-manuel.webp (fabriqué par outils/dessins)
+//     fond + film ou affiches        les packs, images de accueil/f
 window.RESSOURCES = [
-  { groupe: "decisions", court: "Le manuel d’avion", titre: "Écris comme un manuel d’avion", texte: "Une ligne dans tes instructions, et ton IA répond court et clair.", lien: "ressources/manuel-avion/", temps: "2 min",
-    exemple: { q: "Comment relancer un client qui ne m’a pas payé ?", r: ["Rappel poli aujourd’hui.", "Date limite : 7 jours.", "Sans réponse, tu appelles."] } },
-  { groupe: "images", court: "Portraits de studio", titre: "Tes portraits de studio, sans studio", texte: "Ta photo, un prompt, et ton visage reste le tien.", lien: "ressources/portraits-ia/", temps: "3 min", image: "portrait-rouge" },
-  { groupe: "decisions", court: "Red Team + OODA", titre: "Trouver la faille de ton projet", texte: "Ton IA attaque ton idée, puis te donne le plan de la semaine.", lien: "ressources/decider-avec-ia/", temps: "3 min" },
-  { groupe: "images", court: "301 commandes", titre: "301 commandes pour tes images", texte: "Tu importes ta photo, tu tapes la commande.", lien: "ressources/commandes-chatgpt-images/", temps: "2 min", mots: ["/packshot", "/fashionmodel", "/minimalposter"] },
-  { groupe: "images", titre: "Refaire une affiche vue sur Pinterest", texte: "ChatGPT la refait avec ton produit et tes infos.", lien: "articles/affiche-pinterest/", temps: "4 min", image: "canard" },
-  { groupe: "images", titre: "Un logo sans les clichés de l’IA", texte: "Le skill, puis ton logo mis en situation.", lien: "articles/logo-sans-cliches/", temps: "4 min", image: "devanture" },
-  { groupe: "images", titre: "Ta photo produit en visuel pub", texte: "Une photo au téléphone, l’étiquette reste intacte.", lien: "articles/product-photo-prompt/", temps: "4 min", image: "karite" },
-  { groupe: "images", titre: "Tes photos stylées, sans studio", texte: "Une photo Pinterest, ton selfie, la même scène.", lien: "articles/photos-stylees/", temps: "3 min", image: "foule" },
-  { groupe: "images", titre: "Des affiches propres et lisibles", texte: "Un modèle à remplir, pour chaque affiche.", lien: "articles/poster-prompt/", temps: "3 min", image: "assiette" },
-  { groupe: "decisions", titre: "Cinq conseillers pour ton idée", texte: "Ils se disputent, se relisent à l’aveugle, et un président tranche.", lien: "skills/conseil/" },
-  { groupe: "decisions", titre: "Un vrai plan avant de te lancer", texte: "L’IA t’interroge une question à la fois, avec une réponse déjà proposée.", lien: "skills/grill-me/" },
-  { groupe: "decisions", titre: "Creuser une idée avant d’écrire", texte: "Claude te pose les bonnes questions avant de produire quoi que ce soit.", lien: "skills/brainstorming-fr/" },
-  { groupe: "claude", titre: "Il apprend pendant que tu dors", texte: "Chaque soir, Claude relit ta journée et te propose de nouvelles règles.", lien: "skills/nuit/" },
-  { groupe: "claude", titre: "Des textes qui sonnent humains", texte: "Humanizer FR réécrit tes textes comme une vraie personne.", lien: "skills/humanizer-fr/" },
-  { groupe: "claude", titre: "Écrire sans les tics de l’IA", texte: "NoSlop FR retire les tournures qui trahissent ChatGPT.", lien: "skills/no-slop-fr/" },
-  { groupe: "claude", titre: "Tes PDF, Word, Excel et PowerPoint", texte: "Le pack de skills pour que Claude te rende de vrais fichiers.", lien: "skills/file-skills/" },
-  { groupe: "claude", titre: "Utiliser Claude plus longtemps", texte: "Caveman raccourcit les réponses et ménage ton quota.", lien: "skills/caveman/" },
-  { groupe: "claude", titre: "Quatre questions qui élèvent le niveau", texte: "Claude relit son travail comme un pro, puis le refait.", lien: "skills/ambition/" },
-  { groupe: "claude", titre: "Des sites plus soignés", texte: "Les règles de design d’Apple, et l’audit de ton site.", lien: "skills/apple-design/" },
-  { groupe: "claude", titre: "Des pages qui ne font pas IA", texte: "Frontend Design, le skill d’Anthropic pour tes interfaces.", lien: "skills/frontend-design/" },
-  { groupe: "claude", titre: "Ton compte Instagram avec Claude", texte: "13 skills : idées, Reels, légendes, planning, commentaires.", lien: "skills/instagram-agent/" },
-  { groupe: "claude", titre: "Un CV adapté à chaque offre", texte: "Ton CV réécrit pour le poste que tu vises.", lien: "skills/tailored-resume-generator/" },
-  { groupe: "claude", titre: "Écrire un document à deux", texte: "Propositions, comptes rendus, guides : Claude structure avec toi.", lien: "skills/doc-coauthoring/" },
-  { groupe: "packs", titre: "Ta marque et tes affiches", texte: "Ta charte, puis toutes tes affiches dans ton style.", lien: "articles/branding-chatgpt/", euros: "7,60 €", fond: "#2f35d8", affiches: ["krok3", "krok2", "krok1"] },
-  { groupe: "packs", titre: "Ton film animé", texte: "Ton produit ou ton service, présenté par un vrai film.", lien: "articles/pub-motion-design-claude/", euros: "9,90 €", fond: "#ffb39c", film: "koya" },
-  { groupe: "packs", titre: "Tes vidéos montées", texte: "Tu te filmes, Claude coupe, habille et rythme.", lien: "articles/skill-montage/", euros: "9,90 €", fond: "#cfe0ff", film: "montage" },
-  { groupe: "packs", titre: "Ton personnage dessiné", texte: "Il explique à ta place, d’une vidéo à l’autre.", lien: "articles/video-faceless/", euros: "7,60 €", fond: "#ffd966", film: "faceless" }
+  { theme: "ia", titre: "Écris comme un manuel d’avion", texte: "Une ligne dans tes instructions, et ton IA répond court et clair.", type: "Ligne à copier", lien: "ressources/manuel-avion/", fond: "#8fcbff", objet: "manuel" },
+  { theme: "images", titre: "Tes portraits de studio, sans studio", texte: "Ta photo, un prompt, et ton visage reste le tien.", type: "Prompts à copier", lien: "ressources/portraits-ia/", fond: "#cfe0ff", photos: ["portrait-nb", "portrait-rouge", "portrait-rue"] },
+  { theme: "decisions", titre: "Trouve la faille de ton projet", texte: "Ton IA attaque ton idée, puis te donne le plan de la semaine.", type: "Prompts à copier", lien: "ressources/decider-avec-ia/", fond: "#ffc93c", objet: "faille" },
+  { theme: "images", titre: "301 commandes pour tes images", texte: "Tu importes ta photo, tu tapes la commande.", type: "Commandes à copier", lien: "ressources/commandes-chatgpt-images/", fond: "#2f35d8", objet: "commandes" },
+  { theme: "images", titre: "Refais une affiche vue sur Pinterest", texte: "ChatGPT la refait avec ton produit et tes infos.", type: "Prompt à copier", lien: "articles/affiche-pinterest/", photo: "canard" },
+  { theme: "images", titre: "Un logo sans les clichés de l’IA", texte: "Le skill, puis ton logo mis en situation.", type: "Skill à installer", lien: "articles/logo-sans-cliches/", photo: "devanture" },
+  { theme: "images", titre: "Ta photo produit en visuel pub", texte: "Une photo au téléphone, l’étiquette reste intacte.", type: "Prompt à copier", lien: "articles/product-photo-prompt/", photo: "karite" },
+  { theme: "images", titre: "Tes photos stylées, sans studio", texte: "Une photo Pinterest, ton selfie, la même scène.", type: "Prompt à copier", lien: "articles/photos-stylees/", photo: "foule" },
+  { theme: "images", titre: "Des affiches propres et lisibles", texte: "Un modèle à remplir, pour chaque affiche.", type: "Prompt à copier", lien: "articles/poster-prompt/", photo: "assiette" },
+  { theme: "decisions", titre: "Cinq conseillers pour ton idée", texte: "Ils se disputent, se relisent à l’aveugle, et un président tranche.", type: "Prompt à copier", lien: "skills/conseil/", fond: "#7b61ff", objet: "conseil" },
+  { theme: "decisions", titre: "Un vrai plan avant de te lancer", texte: "L’IA t’interroge une question à la fois, avec une réponse déjà proposée.", type: "Skill à installer", lien: "skills/grill-me/", fond: "#ffb8d2", objet: "grill" },
+  { theme: "decisions", titre: "Creuse une idée avant d’écrire", texte: "Claude te pose les bonnes questions avant de produire quoi que ce soit.", type: "Skill à installer", lien: "skills/brainstorming-fr/", fond: "#d3f3e1", objet: "brain" },
+  { theme: "textes", titre: "Tes PDF, Word, Excel et PowerPoint", texte: "Claude te rend de vrais fichiers, prêts à envoyer.", type: "Skills à installer", lien: "skills/file-skills/", fond: "#b9d4ff", objet: "fichiers" },
+  { theme: "textes", titre: "Des textes qui sonnent humains", texte: "Tes textes réécrits comme une vraie personne.", type: "Skill à installer", lien: "skills/humanizer-fr/", fond: "#ff8fb8", objet: "humain" },
+  { theme: "textes", titre: "Écris sans les tics de l’IA", texte: "Il retire les tournures qui trahissent ChatGPT.", type: "Skill à installer", lien: "skills/no-slop-fr/", fond: "#ffd84d", objet: "slop" },
+  { theme: "textes", titre: "Un CV adapté à chaque offre", texte: "Ton CV réécrit pour le poste que tu vises.", type: "Skill à installer", lien: "skills/tailored-resume-generator/", fond: "#2f6bff", objet: "cv" },
+  { theme: "textes", titre: "Écris un document à deux", texte: "Propositions, comptes rendus, guides : Claude structure avec toi.", type: "Skill à installer", lien: "skills/doc-coauthoring/", fond: "#a5e8c6", objet: "deux" },
+  { theme: "ia", titre: "Elle apprend pendant que tu dors", texte: "Chaque soir, Claude relit ta journée et te propose de nouvelles règles.", type: "Guide à suivre", lien: "skills/nuit/", fond: "#1d1660", objet: "nuit" },
+  { theme: "ia", titre: "Quatre questions qui élèvent le niveau", texte: "Ton IA relit son travail comme un pro, puis le refait.", type: "Questions à copier", lien: "skills/ambition/", fond: "#5b8cff", objet: "niveau" },
+  { theme: "ia", titre: "Utilise Claude plus longtemps", texte: "Des réponses plus courtes, qui ménagent ton quota.", type: "Skill à installer", lien: "skills/caveman/", fond: "#12a565", objet: "caveman" },
+  { theme: "sites", titre: "Ton compte Instagram avec Claude", texte: "Idées, Reels, légendes, planning, commentaires.", type: "13 skills à installer", lien: "skills/instagram-agent/", fond: "#ffc2d8", objet: "insta" },
+  { theme: "sites", titre: "Un site plus soigné", texte: "Les règles de design d’Apple, et l’audit de ton site.", type: "Skill à installer", lien: "skills/apple-design/", fond: "#ff8f73", objet: "apple" },
+  { theme: "sites", titre: "Des pages qui ne font pas IA", texte: "Le skill d’Anthropic pour tes pages web.", type: "Skill à installer", lien: "skills/frontend-design/", fond: "#7b61ff", objet: "front" },
+  { theme: "packs", titre: "Ta marque et tes affiches", texte: "Ta charte, puis toutes tes affiches dans ton style.", type: "7,60 €", lien: "articles/branding-chatgpt/", fond: "#2f35d8", affiches: ["krok3", "krok1", "krok2"] },
+  { theme: "packs", titre: "Ton film animé", texte: "Ton produit ou ton service, présenté par un vrai film.", type: "9,90 €", lien: "articles/pub-motion-design-claude/", fond: "#ffb39c", film: "koya" },
+  { theme: "packs", titre: "Tes vidéos montées", texte: "Tu te filmes, Claude coupe, habille et rythme.", type: "9,90 €", lien: "articles/skill-montage/", fond: "#cfe0ff", film: "montage" },
+  { theme: "packs", titre: "Ton personnage dessiné", texte: "Il explique à ta place, d’une vidéo à l’autre.", type: "7,60 €", lien: "articles/video-faceless/", fond: "#ffd966", film: "faceless" }
 ];
 
 (() => {
   const racine = document.currentScript.src.replace(/ressources\/liste\.js.*$/, "");
-  const R = window.RESSOURCES, un = (g) => R.filter((r) => r.groupe === g), tous = (s) => document.querySelectorAll(s);
-  const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const visuel = (r) => r.image ? `<img src="${racine}ressources/vignettes/${r.image}.webp" width="600" height="750" alt="" loading="lazy">`
-    : r.mots ? `<span class="mo">${r.mots.map((m) => `<i>${m}</i>`).join("")}</span>`
-    : `<span class="ex"><i class="q">${r.exemple.q}</i><i class="r">${r.exemple.r.map((l, i) => `<u>${i + 1}. ${l}</u>`).join("")}</i></span>`;
+  const V = racine + "ressources/vignettes/", F = racine + "accueil/f/", R = window.RESSOURCES, [derniere] = R;
+  const img = (src, c, tot) => `<img class="${c}" src="${src}" alt=""${tot ? "" : ' loading="lazy"'}>`;
+  const eventail = (l) => l.map((s, i) => img(s, "e e" + (i + 1))).join("");
+  const visuel = (r, tot) => `<span class="vi" style="background:${r.fond || "#e4f6ec"}">${
+    r.photo ? img(`${V}${r.photo}.webp`, "ph", tot)
+    : r.photos ? eventail(r.photos.map((p) => `${V}${p}.webp`))
+    : r.affiches ? eventail(r.affiches.map((p) => `${F}${p}.jpg`))
+    : r.film ? img(`${F}${r.film}.jpg`, "te")
+    : img(`${V}o-${r.objet}.webp`, "ob", tot)}</span>`;
 
-  // les packs, avec leur prix (accueil et page Ressources)
-  tous('[data-liste="packs"]').forEach((z) => {
-    const anime = z.hasAttribute("data-anime"), f = racine + "accueil/f/";
-    z.innerHTML = un("packs").map((r) => `<a href="${racine + r.lien}"><span class="vi" style="background:${r.fond}">${r.film
-      ? (anime ? `<video data-v src="${f + r.film}.mp4" poster="${f + r.film}.jpg" muted loop playsinline preload="none"></video>` : `<img class="te" src="${f + r.film}.jpg" alt="" loading="lazy">`)
-      : r.affiches.map((a, i) => `<img class="a${i + 1}" src="${f + a}.jpg" alt="" loading="lazy">`).join("")}</span><b>${r.titre}</b><small>${r.texte}</small><em>${r.euros}</em></a>`).join("");
+  // la plus récente, en grand
+  document.querySelectorAll("[data-vedette]").forEach((v) => {
+    v.href = racine + derniere.lien;
+    v.innerHTML = `${visuel(derniere, true)}<span class="tx"><small>La dernière ressource</small><b>${derniere.titre}</b><span>${derniere.texte}</span><i class="bt">Ouvrir la ressource</i></span>`;
   });
 
-  // la dernière ressource : pastille de l'accueil et grande carte de la page Ressources
-  const d = R[0];
-  tous("[data-derniere]").forEach((p) => { p.href = racine + d.lien; p.querySelector("b").textContent = d.court || d.titre; });
-  tous("[data-vedette]").forEach((v) => {
-    v.href = racine + d.lien;
-    v.innerHTML = `<span class="tx"><small>La dernière ressource</small><b>${d.titre}</b><span>${d.texte}</span><i class="bt">Ouvrir la ressource</i></span><span class="vi">${visuel(d)}</span>`;
+  // les autres, par thème ; une ligne incomplète est comblée par des cartes larges (l2 : téléphone, l4 : ordinateur)
+  document.querySelectorAll("[data-liste]").forEach((z) => {
+    const l = R.filter((r) => r.theme === z.dataset.liste && r !== derniere);
+    z.innerHTML = l.map((r, i) => `<a class="${i < l.length % 2 ? "l2 " : ""}${i < (4 - l.length % 4) % 4 ? "l4" : ""}" href="${racine + r.lien}">${visuel(r)}<b>${r.titre}</b><small>${r.texte}</small><em>${r.type}</em></a>`).join("");
   });
-  tous('[data-liste="images"]').forEach((z) => { z.innerHTML = un("images").map((r) => `<a href="${racine + r.lien}"><span class="vi">${visuel(r)}</span><b>${r.titre}</b><small>${r.texte}</small></a>`).join(""); });
-  tous('[data-liste="decisions"],[data-liste="claude"]').forEach((z) => { z.innerHTML = un(z.dataset.liste).map((r) => `<a href="${racine + r.lien}"><b>${r.titre}</b><span>${r.texte}</span>${fleche}</a>`).join(""); });
-
-  // les filtres : on descend jusqu'au bon groupe
-  tous("[data-vers]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.vers).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })));
 })();
