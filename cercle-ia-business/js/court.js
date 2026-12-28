@@ -133,7 +133,7 @@
         sem.length ? `• En semaine : ${sem.join(', ')}` : null,
         we.length ? `• Le week-end : ${we.join(', ')}` : null,
         '',
-        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai un budget d’au moins 500 €. J’ai noté que le prix peut monter selon la complexité, avec des frais de fonctionnement en plus.',
+        learn ? 'J’ai bien noté : 500 € pour 2 mois d’accompagnement.' : 'J’ai un budget d’au moins 500 €. J’ai noté que le prix peut monter selon la complexité.',
       ]).filter((l) => l !== null);
       // Le Sheet ne lit que les anciennes clés : les réponses propres au parcours partent sous leurs clés
       // ET sont recopiées dans « tache » (colonne « Ce qui prend du temps »).
@@ -172,11 +172,11 @@
     const titre = learn ? 'Es-tu sûr de vouloir candidater ?' : 'Es-tu sûr de vouloir demander un devis ?';
     const price = learn
       ? `<div class="cfx-price"><div><b>500 €</b><span>pour 2 mois</span></div><em>À régler après l’appel, si on accepte ta candidature.</em></div>`
-      : `<div class="cfx-price"><div><b>500 €</b><span>minimum</span></div><em>Selon la complexité, un agent peut coûter bien plus cher. Il y a aussi des frais de fonctionnement : hébergement, numéro WhatsApp, IA.</em></div>`;
+      : `<div class="cfx-price"><div><b>500 €</b><span>minimum</span></div><em>Selon la complexité, un agent peut coûter <strong style="white-space:nowrap">bien plus cher</strong>.</em></div>`;
     const intro = `N’envoie ta ${learn ? 'candidature' : 'demande'} que si :`;
     const items = learn
-      ? ['tu peux payer 500 € dès ton acceptation', 'tu as du temps chaque semaine, en plus du point de 30 min', 'tu veux construire tes agents toi-même', 'tu sais déjà quelle tâche tu veux déléguer']
-      : ['tu as une entreprise ou un commerce', 'tu peux mettre au moins 500 €', 'tu sais quelle tâche tu veux confier à l’agent', 'tu seras disponible pour l’appel'];
+      ? ['tu peux payer 500 € dès ton acceptation', 'tu veux construire tes agents toi-même', 'tu sais déjà quelle tâche tu veux déléguer']
+      : ['tu peux mettre au moins 500 €', 'tu sais quelle tâche tu veux confier à l’agent', 'tu seras disponible pour l’appel'];
     o.innerHTML = `
       <div class="cf-card cfx">
         <div class="cfx-body">
